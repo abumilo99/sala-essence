@@ -11,7 +11,7 @@ Estimates assume part-time work and are indicative, not contractual.
 
 | | |
 |---|---|
-| **Status** | AWAITING OWNER REVIEW |
+| **Status** | APPROVED (19 Nov 2026) |
 | **Objectives** | Inspect assets and environment; propose stack, schema, security, image workflow, 3D strategy, costs. |
 | **Implementation** | Read-only inspection; asset copy + checksums; documentation set. |
 | **Files** | `PROJECT.md`, `README.md`, `docs/*`, `public/**` asset copies, `.env.example`, `.gitignore` |
@@ -27,7 +27,7 @@ Estimates assume part-time work and are indicative, not contractual.
 
 | | |
 |---|---|
-| **Status** | NOT STARTED |
+| **Status** | AWAITING OWNER REVIEW |
 | **Objectives** | Turn the logo and yellow/black identity into a documented design system and a responsive shell. |
 | **Implementation** | Install Next.js 15 + TS + Tailwind v4 on Node 22; design tokens (colour, type scale, spacing, radii, shadows, motion); typography selection (licensed or open-source, logo untouched); button/input/badge/card/sheet components; header, mobile nav, footer, announcement bar; page shell, empty/loading/error states; accessibility baseline; copy deck v1 for homepage, categories, About, delivery — **presented for approval**. |
 | **Files** | `package.json`, `next.config.ts`, `src/app/**`, `src/styles/**`, `src/components/ui/**`, `src/lib/design-tokens.ts`, `docs/DESIGN_SYSTEM.md`, `docs/CONTENT_AND_COPY_PLAN.md`, `docs/content/homepage-copy-v1.md` |

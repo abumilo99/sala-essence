@@ -1,0 +1,114 @@
+import Image from "next/image";
+import Link from "next/link";
+import { cn } from "@/lib/cn";
+
+export type ProductCardData = {
+  name: string;
+  size: string;
+  note: string;
+  image: string;
+  imageAlt: string;
+  position?: string;
+};
+
+export function ProductCard({ product }: { product: ProductCardData }) {
+  return (
+    <article className="group">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-sand">
+        <Image
+          src={product.image}
+          alt={product.imageAlt}
+          fill
+          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 45vw, 90vw"
+          className="object-cover transition-transform duration-[900ms] ease-[var(--ease-out-soft)] group-hover:scale-[1.04]"
+          style={product.position ? { objectPosition: product.position } : undefined}
+        />
+        <span className="absolute left-3 top-3 rounded-sm bg-cream/95 px-2.5 py-1 text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-black">
+          Hair care
+        </span>
+      </div>
+      <div className="mt-4 flex items-start justify-between gap-4">
+        <div>
+          <h3 className="font-display text-xl leading-tight">{product.name}</h3>
+          <p className="mt-1 text-xs text-muted">{product.note}</p>
+        </div>
+        <p className="shrink-0 text-xs font-semibold uppercase tracking-[0.12em]">{product.size}</p>
+      </div>
+      <p className="mt-3 text-[0.6875rem] uppercase tracking-[0.14em] text-muted">
+        Price confirmed at launch
+      </p>
+    </article>
+  );
+}
+
+export function CollectionTile({
+  index,
+  title,
+  copy,
+  href,
+  image,
+  imageAlt,
+  tone,
+}: {
+  index: string;
+  title: string;
+  copy: string;
+  href?: string;
+  image?: string;
+  imageAlt?: string;
+  tone: "dark" | "brand" | "sand";
+}) {
+  const body = (
+    <>
+      {image ? (
+        <Image
+          src={image}
+          alt={imageAlt ?? ""}
+          fill
+          sizes="(min-width: 1024px) 33vw, 90vw"
+          className="object-cover transition-transform duration-[900ms] ease-[var(--ease-out-soft)] group-hover:scale-[1.03]"
+        />
+      ) : null}
+      <div
+        className={cn(
+          "absolute inset-0",
+          image
+            ? "bg-gradient-to-t from-black/90 via-black/45 to-black/5"
+            : tone === "brand"
+              ? "bg-brand"
+              : "bg-sand",
+        )}
+        aria-hidden="true"
+      />
+      <div
+        className={cn(
+          "relative flex h-full flex-col justify-between p-6 md:p-7",
+          image || tone === "dark" ? "text-cream" : "text-black",
+        )}
+      >
+        <span className={image ? "eyebrow text-brand" : "eyebrow opacity-70"}>{index}</span>
+        <div>
+          <h3 className="font-display text-3xl leading-none md:text-[2rem]">{title}</h3>
+          <p className={cn("mt-3 max-w-[22ch] text-sm leading-relaxed", image ? "text-cream/75" : "text-black/65")}>
+            {copy}
+          </p>
+          <span className="mt-5 inline-flex items-center gap-2 text-[0.6875rem] font-semibold uppercase tracking-[0.18em]">
+            {href ? "View the range" : "Collection preview"}
+            <span aria-hidden="true">→</span>
+          </span>
+        </div>
+      </div>
+    </>
+  );
+
+  return href ? (
+    <Link
+      href={href}
+      className="group relative block aspect-[4/5] overflow-hidden rounded-sm focus-visible:outline-2"
+    >
+      {body}
+    </Link>
+  ) : (
+    <div className="group relative block aspect-[4/5] overflow-hidden rounded-sm">{body}</div>
+  );
+}

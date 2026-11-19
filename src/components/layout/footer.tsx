@@ -1,0 +1,103 @@
+import Image from "next/image";
+import { formatWhatsApp, site, whatsappLink } from "@/lib/site";
+
+export function Footer() {
+  const orderLink = whatsappLink(
+    "Hello SÀLÀ ESSENCE, I would like to ask about your products.",
+  );
+  const whatsappLabel = formatWhatsApp(site.whatsappDigits);
+
+  return (
+    <footer className="bg-ink text-cream">
+      <div className="container-sala grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr] md:py-20">
+        <div>
+          <div className="relative inline-block bg-brand p-3">
+            <Image
+              src="/brand/sala-logo-black.jpg"
+              alt="SÀLÀ ESSENCE"
+              width={72}
+              height={98}
+              className="h-24 w-auto mix-blend-multiply"
+            />
+          </div>
+          <p className="mt-5 max-w-xs text-sm leading-relaxed text-cream/65">
+            Hair care, fragrance and skincare — with delivery across Nigeria.
+          </p>
+          <p className="mt-6 text-[0.6875rem] uppercase tracking-[0.2em] text-brand">
+            Beauty &amp; Lifestyle
+          </p>
+        </div>
+
+        <nav aria-label="Footer">
+          <h2 className="eyebrow text-brand">Explore</h2>
+          <ul className="mt-5 space-y-3 text-sm text-cream/75">
+            <li><a className="hover:text-brand" href="#collections">Collections</a></li>
+            <li><a className="hover:text-brand" href="#featured">Hair care</a></li>
+            <li><a className="hover:text-brand" href="#story">Our story</a></li>
+            <li><a className="hover:text-brand" href="#delivery">Delivery &amp; ordering</a></li>
+            <li><a className="hover:text-brand" href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 className="eyebrow text-brand">Contact</h2>
+          <ul className="mt-5 space-y-3 text-sm text-cream/75">
+            {orderLink ? (
+              <li>
+                <a
+                  className="hover:text-brand"
+                  href={orderLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  WhatsApp {whatsappLabel}
+                </a>
+              </li>
+            ) : (
+              <li className="text-cream/50">WhatsApp line to be published</li>
+            )}
+            {site.contactEmail ? (
+              <li>
+                <a className="break-all hover:text-brand" href={`mailto:${site.contactEmail}`}>
+                  {site.contactEmail}
+                </a>
+              </li>
+            ) : null}
+            <li>
+              <a
+                className="hover:text-brand"
+                href={site.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Instagram
+              </a>
+            </li>
+            {site.tiktokUrl ? (
+              <li>
+                <a
+                  className="hover:text-brand"
+                  href={site.tiktokUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  TikTok
+                </a>
+              </li>
+            ) : null}
+          </ul>
+          <p className="mt-6 text-xs leading-relaxed text-cream/45">
+            {site.locations.join(" · ")}
+          </p>
+        </div>
+      </div>
+
+      <div className="border-t border-cream/10">
+        <div className="container-sala flex flex-col gap-2 py-6 text-[0.6875rem] uppercase tracking-[0.16em] text-cream/45 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} SÀLÀ ESSENCE. All rights reserved.</p>
+          <p>Phase 1 design preview — not a live shop.</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

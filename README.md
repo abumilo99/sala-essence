@@ -4,10 +4,27 @@ Premium e-commerce website for **SÀLÀ ESSENCE** — hair care, perfumes and sk
 nationwide delivery in Nigeria. Orders are placed through WhatsApp; there is no online payment
 gateway in this version.
 
-> **Current state: PHASE 0 (discovery & architecture) — not yet an application.**
-> The repository contains the project structure, documentation and a verified copy of the
-> owner's brand/product assets. No framework, dependencies or application code have been
-> installed. Phase 1 begins only after owner approval.
+> **Current state: PHASE 1 (brand system & UI foundation) — awaiting owner review.**
+> The homepage shell and design system are built and run locally. There is no catalogue,
+> cart, checkout, admin dashboard or database connection yet. Each arrives in its own
+> approved phase.
+
+## Run locally
+
+Requires **Node 22 LTS** (the system Node 18 is end-of-life and not supported).
+
+```bash
+export PATH="$HOME/.local/node22/bin:$PATH"
+npm install
+cp .env.example .env.local   # then fill in the public values
+npm run dev                  # http://localhost:3000
+npm run build && npm start   # production check
+npm run typecheck
+npm run lint
+```
+
+`.env.local` is gitignored. Without `NEXT_PUBLIC_BUSINESS_WHATSAPP`, the interface hides the
+WhatsApp call-to-action instead of showing a broken link.
 
 ## Repository layout
 

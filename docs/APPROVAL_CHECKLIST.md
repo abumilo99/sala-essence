@@ -9,7 +9,9 @@ any next-phase work begins.
 
 ## Phase 0 — Discovery & architecture
 
-**State: AWAITING OWNER REVIEW**
+**State: APPROVED (19 November 2026)** — owner approved the stack, database, security model,
+image workflow, 3D approach and running cost. Decisions A7 (launch scope) and A8 (WhatsApp
+confirmation) remain open and are being carried into Phase 1.
 
 ### Deliverables to review
 
@@ -25,12 +27,12 @@ any next-phase work begins.
 
 | # | Decision | Owner answer |
 |---|---|---|
-| A1 | Approve the technology stack (Next.js + Supabase + Vercel) | ☐ Approve ☐ Revise |
-| A2 | Approve the database design | ☐ Approve ☐ Revise |
-| A3 | Approve the security model (admin MFA, RLS, no customer accounts) | ☐ Approve ☐ Revise |
-| A4 | Approve the image workflow and approval gate | ☐ Approve ☐ Revise |
-| A5 | Approve the 3D approach (photography-led, no fabricated models) | ☐ Approve ☐ Revise |
-| A6 | Approve the monthly running cost (~$45–65) | ☐ Approve ☐ Revise |
+| A1 | Approve the technology stack (Next.js + Supabase + Vercel) | ☑ Approve |
+| A2 | Approve the database design | ☑ Approve |
+| A3 | Approve the security model (admin MFA, RLS, no customer accounts) | ☑ Approve |
+| A4 | Approve the image workflow and approval gate | ☑ Approve |
+| A5 | Approve the 3D approach (photography-led, no fabricated models) | ☑ Approve |
+| A6 | Approve the monthly running cost (~$45–65) | ☑ Approve |
 | A7 | Launch scope | ☐ Hair care only ☐ All three categories |
 | A8 | Confirm WhatsApp `+234 708 400 3218` | ☐ Yes ☐ No → correct number: ______ |
 
@@ -57,18 +59,22 @@ any next-phase work begins.
 
 ## Phase 1 — Brand system & UI foundation
 
-**State: NOT STARTED**
+**State: AWAITING OWNER REVIEW**
 
-- [ ] Design tokens documented and visible in a style reference page
-- [ ] Logo used unmodified in every placement
-- [ ] Components keyboard-accessible and focus-visible
-- [ ] Layout verified at 360 / 390 / 768 / 1024 / 1440 px
-- [ ] Homepage copy deck presented as DRAFT
-- [ ] Category intros presented as DRAFT
-- [ ] About section presented as DRAFT
-- [ ] Delivery & ordering copy presented as DRAFT
-- [ ] No lorem ipsum, no invented business facts
+- [x] Design tokens documented and visible at `/design-system` and in `docs/DESIGN_SYSTEM.md`
+- [x] Logo used unmodified in every placement (header, hero, footer)
+- [x] Components keyboard-accessible and focus-visible (code review; full audit in Phase 7)
+- [ ] Layout verified at 360 / 390 / 768 / 1024 / 1440 px — **captured at 390 and 1440 only**
+- [x] Homepage copy deck presented as DRAFT (`docs/content/copy-deck-v1.md`)
+- [x] Category intros presented as DRAFT (hair care; perfume/skincare blocked)
+- [x] About section presented as DRAFT and marked not approvable without owner facts
+- [x] Delivery & ordering copy presented as DRAFT, pending policy
+- [x] No lorem ipsum, no invented business facts, no fake controls
 - [ ] Owner sign-off recorded
+
+**Known limits at this review:** no cart/search/product routes yet (deliberately deferred);
+`/design-system` is an internal page; the transparent logo is still missing; WhatsApp number
+and email are shown from the owner's own profile screenshot and still need confirmation.
 
 ---
 

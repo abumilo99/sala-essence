@@ -5,6 +5,59 @@ remains open.
 
 ---
 
+## 2026-11-19 — Phase 1: brand system & UI foundation
+
+**State:** AWAITING OWNER REVIEW
+
+### Completed
+
+- Recorded Phase 0 approval in `docs/APPROVAL_CHECKLIST.md` (stack, database, security, image
+  workflow, 3D strategy, cost).
+- Installed Node **22.23.5 LTS** in user space at `~/.local/node22` (system Node 18 untouched).
+- Scaffolded Next.js **15.5.29** + React 19.3.1 + TypeScript 5 + Tailwind CSS 4.3.5.
+- Built design tokens: brand yellow `#FFDE59`, ink, cream, sand, muted, hairline; type scale;
+  spacing; radii; shadows; motion curve.
+- Selected Instrument Serif (display) and Manrope (body) via `next/font`, self-hosted by Next.
+- Built UI primitives: `Button`, `ButtonLink`; layout: announcement strip, sticky header with
+  accessible mobile disclosure, footer with contact block.
+- Built the homepage shell: hero, collections, featured hair care, highlights, story, delivery,
+  contact. No invented products, prices, testimonials or policies.
+- Built `/design-system` as an internal token/component reference.
+- Wrote `docs/DESIGN_SYSTEM.md` and `docs/content/copy-deck-v1.md` (all copy marked DRAFT).
+- Added 404 page and skip link.
+
+### Verified
+
+- `npm run build` passes (static routes; 112 kB first-load JS).
+- `npx tsc --noEmit` passes.
+- `npm run lint` passes with no errors or warnings.
+- Visual captures at **390 px** and **1440 px** reviewed; one contrast problem on the collection
+  image tile was found and fixed (stronger scrim, yellow index label).
+- Header/footer contact links resolve to real destinations; no dead buttons.
+
+### Not done / not claimed
+
+- Not verified at 360 / 768 / 1024 px (only 390 and 1440 captured).
+- No Lighthouse or axe run yet — the "a11y ≥ 95" acceptance target is **not** claimed.
+- No automated tests yet (business logic does not exist in this phase).
+- Cart, search, catalogue routes, checkout and admin remain unbuilt by design.
+
+### Open issues
+
+1. Transparent/vector logo still missing; header logo uses the JPEG with
+   `mix-blend-multiply` on cream, which is acceptable but not ideal.
+2. WhatsApp number and public email are taken from the owner's profile screenshot and still
+   need explicit confirmation (A8, B3).
+3. Brand story, delivery policy, prices and perfume/skincare data remain outstanding.
+4. Footer and contact block show the number/email only because they are in `.env.local`;
+   unsetting the variables removes them cleanly.
+
+### Next
+
+Owner review of the Phase 1 preview. Phase 2 (3D/animated hero) does not start until approval.
+
+---
+
 ## 2026-11-19 — Phase 0: discovery & architecture
 
 **State:** AWAITING OWNER REVIEW

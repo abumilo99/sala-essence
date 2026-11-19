@@ -109,3 +109,11 @@ Framer Motion.
 Playwright for browse → cart → checkout → order and for admin journeys.
 **Consequence:** Business logic is tested without a browser; critical journeys are tested with
 one.
+
+### D-16 — Node 22 LTS, installed in user space
+**Date:** 2026-11-19 · **Status:** accepted
+**Context:** The machine ships Node 18.19.1 (end-of-life) and Next.js 16 requires Node ≥ 20.9.
+**Decision:** Install Node 22.23.5 LTS under `~/.local/node22`, pin it in `.nvmrc` and
+`package.json` engines, and use Next.js 15.5.29 (the current 15.x line) for stability.
+**Consequence:** No system-wide change and no sudo. The system Node remains untouched; every
+command in the docs prefixes it with the 22.x binary path.

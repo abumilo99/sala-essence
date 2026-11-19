@@ -1,0 +1,39 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# builds
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# environment / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# private, personally identifiable material (never commit or serve)
+private/
+public/testimonials/pending/
+public/uploads/pending/
+
+# generated image derivatives (regenerate from originals + approval manifest)
+public/products/thumbnails/*
+!public/products/thumbnails/.gitkeep
+public/products/processed/*
+!public/products/processed/.gitkeep
+
+# test / tooling output
+coverage/
+playwright-report/
+test-results/
+.vercel
+*.log
+.DS_Store
+Thumbs.db

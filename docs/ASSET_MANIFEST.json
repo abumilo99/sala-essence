@@ -1,0 +1,247 @@
+[
+  {
+    "path": "public/brand/sala-logo-black.jpg",
+    "bytes": 45226,
+    "width": 591,
+    "height": 800,
+    "sha256": "7587eb93c4aad90815ecf7c46a857f8b05accc821ae2a5f9622e409384bfdff7"
+  },
+  {
+    "path": "public/brand/sala-logo-transparent-as-supplied.jpg",
+    "bytes": 5666,
+    "width": 822,
+    "height": 1104,
+    "sha256": "3108155dc90b3e0ec3e90d76f0ae6577982421c070096142614e5f168ff4f391"
+  },
+  {
+    "path": "public/brand/sala-logo-yellow.jpg",
+    "bytes": 37542,
+    "width": 1280,
+    "height": 1280,
+    "sha256": "c1a66d734ec84dd82041be81ecfbc83c4ae9ed794c929082ab9a50eb236a5ad8"
+  },
+  {
+    "path": "public/products/original/hair-care/IMG-20261118-WA0047.jpg",
+    "bytes": 124385,
+    "width": 720,
+    "height": 1280,
+    "sha256": "030e96b6511e57d57d44d804050aae28fba18ef53e0f3f35bbdce26f399a6088"
+  },
+  {
+    "path": "public/products/original/hair-care/IMG-20261118-WA0048.jpg",
+    "bytes": 99741,
+    "width": 720,
+    "height": 1280,
+    "sha256": "2d215bcddbfc52a2d6044ec19eb242f711fc0d77131eb5e0c07503cec3098271"
+  },
+  {
+    "path": "public/products/original/hair-care/IMG-20261118-WA0049.jpg",
+    "bytes": 117425,
+    "width": 720,
+    "height": 1280,
+    "sha256": "1fe3b078205be33f9aefcb8ddcebcf115b80d22259a13ac3480249ff37172816"
+  },
+  {
+    "path": "public/products/original/hair-care/IMG-20261118-WA0050.jpg",
+    "bytes": 115632,
+    "width": 720,
+    "height": 1280,
+    "sha256": "94ccb84b7937cd89f5fea5912bfeba64b0cbbc212f43bcc8d36815dc0cfcf277"
+  },
+  {
+    "path": "public/products/original/hair-care/IMG-20261118-WA0051.jpg",
+    "bytes": 136197,
+    "width": 842,
+    "height": 1280,
+    "sha256": "4abd974cdeac91c411487075b7a14d4d20a1be8725850262e1c1cbed07eaf3e9"
+  },
+  {
+    "path": "public/products/original/hair-care/IMG-20261118-WA0052.jpg",
+    "bytes": 120933,
+    "width": 720,
+    "height": 1280,
+    "sha256": "2362b21298520050dc6fcdce2dbaa8de4b742c21ed6cec3d222de6c900c7f7f8"
+  },
+  {
+    "path": "public/products/original/hair-care/IMG-20261118-WA0053.jpg",
+    "bytes": 81609,
+    "width": 720,
+    "height": 1280,
+    "sha256": "3e632a070452f05de998521b57e34f6d1cbdb34be4f7601f77fc905e7ca6fb88"
+  },
+  {
+    "path": "public/products/original/hair-care/IMG-20261119-WA0002.jpg",
+    "bytes": 216937,
+    "width": 1280,
+    "height": 1118,
+    "sha256": "980d245cecc519e973da172739bb916a1d9998fe5c8480cc7b32339665ee9831"
+  },
+  {
+    "path": "public/products/original/hair-care/IMG-20261119-WA0003.jpg",
+    "bytes": 208078,
+    "width": 1280,
+    "height": 1106,
+    "sha256": "3f22f3167b30ad358965475e1f8478e35d47b9e31b9a3d0ffcd72488c8b12c7e"
+  },
+  {
+    "path": "public/products/original/hair-care/IMG-20261119-WA0005.jpg",
+    "bytes": 92183,
+    "width": 720,
+    "height": 1280,
+    "sha256": "e39222f53fc38c0d1ce6650405775e9005a3f125ce388e83bb73ff3929ed3ff6"
+  },
+  {
+    "path": "public/products/original/hair-care/IMG-20261119-WA0006.jpg",
+    "bytes": 100549,
+    "width": 720,
+    "height": 1280,
+    "sha256": "40109fc79532b357a2dd0f43d2e3f4ebf89d9b0d55b4f52ead324d30c0bfc9ef"
+  },
+  {
+    "path": "public/products/original/hair-care/IMG-20261119-WA0007.jpg",
+    "bytes": 75647,
+    "width": 720,
+    "height": 1280,
+    "sha256": "39599495bf24c7abe50bfce47605ad84e214037436eda4beb161ebaf432be39a"
+  },
+  {
+    "path": "public/products/original/hair-care/IMG-20261119-WA0008.jpg",
+    "bytes": 81603,
+    "width": 720,
+    "height": 1280,
+    "sha256": "372d367a8a6cae8c64b4767e6877adf5d17e6d9bbf4dba8150e31be765455dd9"
+  },
+  {
+    "path": "public/products/original/hair-care/IMG-20261119-WA0009.jpg",
+    "bytes": 92783,
+    "width": 720,
+    "height": 1280,
+    "sha256": "99d669d110a1114908b3a038d8af151610b17e046405dc3871e7b9b95c481195"
+  },
+  {
+    "path": "public/products/original/hair-care/IMG-20261119-WA0010.jpg",
+    "bytes": 98182,
+    "width": 720,
+    "height": 1280,
+    "sha256": "acaac4dfd7d4aad634befc7e7f6deaef379cd26e7df5eb6e3e9276f94e1dd7b5"
+  },
+  {
+    "path": "public/products/original/hair-care/IMG-20261119-WA0011.jpg",
+    "bytes": 81796,
+    "width": 720,
+    "height": 1280,
+    "sha256": "2184365b533d512305fc528ceb6bed90d4be933502f60dda34e4739224a2235a"
+  },
+  {
+    "path": "public/products/original/hair-care/IMG-20261119-WA0012.jpg",
+    "bytes": 88438,
+    "width": 720,
+    "height": 1280,
+    "sha256": "14ee2ef0aa22e49c9ba86097160d4577556af6b357a6cabc8ed536e2608aeed9"
+  },
+  {
+    "path": "public/products/original/hair-care/IMG-20261119-WA0013.jpg",
+    "bytes": 92446,
+    "width": 720,
+    "height": 1280,
+    "sha256": "fdaf067841fff04ac501d455689f40ce5988d4c744ea8966ce3e08ba5c217059"
+  },
+  {
+    "path": "public/products/original/hair-care/IMG-20261119-WA0014.jpg",
+    "bytes": 85175,
+    "width": 720,
+    "height": 1280,
+    "sha256": "4701f1262afc113bcf285a7b722e144383b6f04ac7b359595683cd997014f51b"
+  },
+  {
+    "path": "public/products/original/hair-care/IMG-20261119-WA0015.jpg",
+    "bytes": 69377,
+    "width": 720,
+    "height": 1280,
+    "sha256": "d5813ca1515bbcbf92fb082bb27443f928cd66ab0f2c339a3563bab27dd5e545"
+  },
+  {
+    "path": "public/products/original/hair-care/IMG-20261119-WA0016.jpg",
+    "bytes": 74155,
+    "width": 720,
+    "height": 1280,
+    "sha256": "c17d44b0ba7f363bf5195da8f7f9abd2c682604871851a8d1343134d2fc8ba69"
+  },
+  {
+    "path": "private/owner-details.jpg",
+    "bytes": 90178,
+    "width": 606,
+    "height": 1280,
+    "sha256": "33dfd6fa88f2bb493d9b0ee3018072e5b4b2002f3091eeeb713da2a45bb6f925"
+  },
+  {
+    "path": "private/whatsapp-catalog-reference.jpg",
+    "bytes": 107317,
+    "width": 606,
+    "height": 1280,
+    "sha256": "58462a79553e6182dc0fd673c048e8d91d91da5495ea0a1ec47e6188abe158ee"
+  },
+  {
+    "path": "private/testimonials/original/IMG-20261119-WA0018.jpg",
+    "bytes": 115243,
+    "width": 1030,
+    "height": 1280,
+    "sha256": "dc330d9bab3dec1b9963006d598289b52b18e90879f7db6ae6f7b2ffb6fb9590"
+  },
+  {
+    "path": "private/testimonials/original/IMG-20261119-WA0019.jpg",
+    "bytes": 80032,
+    "width": 590,
+    "height": 1280,
+    "sha256": "f9e4ca35e60ac3595ade9db7d0155fde0d9dd216a5db9866ea4a3e537c7b16d1"
+  },
+  {
+    "path": "private/testimonials/original/IMG-20261119-WA0020.jpg",
+    "bytes": 120384,
+    "width": 590,
+    "height": 1280,
+    "sha256": "b5046932c584255c3ef7820b60559b7eed691c21cdcd0dc47a3b61ad2903006f"
+  },
+  {
+    "path": "private/testimonials/original/IMG-20261119-WA0021.jpg",
+    "bytes": 85271,
+    "width": 590,
+    "height": 1280,
+    "sha256": "47ea58e601afd9b049058e3296dda866059308844d603c8de29dd433848cd668"
+  },
+  {
+    "path": "private/testimonials/original/IMG-20261119-WA0022.jpg",
+    "bytes": 96545,
+    "width": 590,
+    "height": 1280,
+    "sha256": "d0084757babb89b12156d9cd0d7be9af08a773d763dc09036d45af0442a66a2e"
+  },
+  {
+    "path": "private/testimonials/original/IMG-20261119-WA0023.jpg",
+    "bytes": 57921,
+    "width": 590,
+    "height": 1280,
+    "sha256": "65303d58d255a204a543bc2f35abfc6d58fd04672070e9b1f62ae649e2249d5a"
+  },
+  {
+    "path": "private/testimonials/original/IMG-20261119-WA0024.jpg",
+    "bytes": 130394,
+    "width": 686,
+    "height": 1280,
+    "sha256": "7310097a60d55d8fa808476473a804b8f6bdd48adf4b6e31d57a2f6b7c4cdc1c"
+  },
+  {
+    "path": "private/testimonials/original/IMG-20261119-WA0025.jpg",
+    "bytes": 101718,
+    "width": 590,
+    "height": 1280,
+    "sha256": "80e679a3594efb7dfbdc1c53bf8d53fd137691250a5026ac9f016ee53981327c"
+  },
+  {
+    "path": "private/testimonials/original/IMG-20261119-WA0026.jpg",
+    "bytes": 55723,
+    "width": 590,
+    "height": 1280,
+    "sha256": "e70d0bfe9d38f49c7a456f67437bf58219900c10a8cd94d5e74042b76045659a"
+  }
+]

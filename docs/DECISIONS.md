@@ -1,0 +1,111 @@
+# SÀLÀ ESSENCE — Architecture Decisions
+
+Format: decision, context, consequence. New decisions append; superseded ones are struck
+through, never deleted.
+
+---
+
+### D-01 — Next.js 15 App Router with TypeScript
+**Date:** 2026-11-19 · **Status:** proposed
+**Context:** Needs SEO, fast mobile pages, a storefront and a private admin in one codebase.
+**Decision:** Next.js 15 + TypeScript, Server Components for reads, Server Actions for writes.
+**Consequence:** One deploy target and no hand-built API. Requires Node 22 LTS (current machine
+runs EOL Node 18 — upgrade is a Phase 1 prerequisite).
+
+### D-02 — Supabase for database, auth and file storage
+**Date:** 2026-11-19 · **Status:** proposed
+**Context:** Small business, small catalogue, one administrator, image uploads, must be cheap
+and maintainable.
+**Decision:** PostgreSQL + Auth + Storage on Supabase Pro.
+**Consequence:** RLS and backups are managed; no server to patch. ~$25/month. Public anon key is
+safe; service-role key stays server-side only.
+
+### D-03 — WhatsApp click-to-chat, no payment gateway
+**Date:** 2026-11-19 · **Status:** confirmed by brief
+**Context:** The brief explicitly excludes OPay or any gateway in this version.
+**Decision:** Orders are persisted, then a `wa.me` link carries a message generated from the
+saved order.
+**Consequence:** The business confirms every sale manually. The UI must never imply payment or
+confirmation. If WhatsApp is not installed, the page shows the message and number to copy.
+
+### D-04 — Money as integer kobo
+**Date:** 2026-11-19 · **Status:** accepted
+**Context:** Floating-point money causes rounding errors.
+**Decision:** Store integers; format with `Intl.NumberFormat('en-NG', {currency:'NGN'})`.
+**Consequence:** All calculations are integer maths; tests assert kobo values.
+
+### D-05 — Client cart holds identifiers only
+**Date:** 2026-11-19 · **Status:** accepted
+**Context:** Client-side prices can be tampered with.
+**Decision:** Cart stores `productId`, `variantId`, `quantity`. Prices are re-resolved on the
+server at checkout.
+**Consequence:** A stale price in the browser is never honoured; the server response is final.
+
+### D-06 — Order status model
+**Date:** 2026-11-19 · **Status:** proposed
+**Decision:** `pending_confirmation → confirmed → processing → fulfilled`, with `cancelled`
+reachable before fulfilment. `whatsapp_opened_at` is recorded separately as non-authoritative.
+**Consequence:** Analytics can distinguish "customer started WhatsApp" from "owner confirmed",
+and no false paid/confirmed claims leak into the UI.
+
+### D-07 — Stock decremented on owner confirmation, not at checkout
+**Date:** 2026-11-19 · **Status:** proposed
+**Context:** Abandoned WhatsApp chats would otherwise lock stock indefinitely.
+**Decision:** Validate availability at creation; decrement transactionally on confirmation and
+re-check stock then.
+**Consequence:** Rare oversell window between chat and confirmation. The dashboard blocks
+confirmation if stock is insufficient and asks the owner to adjust the order. If overselling is
+observed in practice, Phase 7 adds a 24-hour soft reservation.
+
+### D-08 — Single admin role, MFA required
+**Date:** 2026-11-19 · **Status:** proposed
+**Decision:** One `owner` role in `admin_users`, allowlisted by email, TOTP MFA enforced.
+**Consequence:** No role-management UI. The owner can add a second trusted person later via SQL
+documented in the handover guide.
+
+### D-09 — No customer accounts
+**Date:** 2026-11-19 · **Status:** confirmed by brief
+**Decision:** Guests only. Order lookup uses reference + phone last 4 digits.
+**Consequence:** No password support burden. Repeat customers retype details; Phase 7 may add
+local device autofill of the customer's own details.
+
+### D-10 — No fabricated product 3D models
+**Date:** 2026-11-19 · **Status:** accepted
+**Context:** No verified GLB models of SÀLÀ ESSENCE packaging exist, and the brief forbids
+presenting an approximation as the real product.
+**Decision:** Use genuine photography with depth, parallax, float and light effects. Any abstract
+3D is clearly decorative.
+**Consequence:** The 3D budget goes into art direction and motion quality, not fake geometry.
+
+### D-11 — Derived images are non-generative and approval-gated
+**Date:** 2026-11-19 · **Status:** accepted
+**Decision:** Background work uses cut-out/compositing and tonal correction. Every derivative is
+recorded in `product_images` with `approval_status = pending` and cannot be served until an
+admin approves it.
+**Consequence:** The product on the site is always traceable to a real photograph.
+
+### D-12 — One motion library
+**Date:** 2026-11-19 · **Status:** proposed
+**Decision:** GSAP + ScrollTrigger for choreography, CSS for hover/press feedback. No
+Framer Motion.
+**Consequence:** Smaller bundle, one mental model, fewer version conflicts.
+
+### D-13 — Tailwind CSS v4 with brand tokens
+**Date:** 2026-11-19 · **Status:** proposed
+**Decision:** Tokens `--brand-yellow #FFDE59`, `--ink #000000`, `--cream`, `--sand`; Tailwind v4
+`@theme` mapping. No second CSS framework.
+**Consequence:** Consistent palette; yellow restricted to surfaces and accent blocks for contrast.
+
+### D-14 — Owner-editable copy via `site_settings`
+**Date:** 2026-11-19 · **Status:** proposed
+**Context:** Section 15 requires editable content where possible.
+**Decision:** Homepage and policy copy stored as validated JSON by key; product copy lives in
+`products`.
+**Consequence:** The owner edits wording without a deploy; the schema prevents arbitrary HTML.
+
+### D-15 — Testing split
+**Date:** 2026-11-19 · **Status:** proposed
+**Decision:** Vitest for money, stock, status transitions and WhatsApp message construction;
+Playwright for browse → cart → checkout → order and for admin journeys.
+**Consequence:** Business logic is tested without a browser; critical journeys are tested with
+one.

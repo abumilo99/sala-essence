@@ -1,0 +1,298 @@
+# SÀLÀ ESSENCE — Database Design
+
+**Engine:** PostgreSQL 15 (Supabase) · **Status:** proposal, awaiting approval
+**Conventions:** `snake_case`, UUID primary keys (`gen_random_uuid()`), `timestamptz` in UTC,
+money stored as **integer kobo** (₦1 = 100 kobo), soft-delete via `archived_at`.
+
+---
+
+## 1. Entity overview
+
+```
+categories ──< products ──< product_variants
+                  │  │
+                  │  └──< product_images
+                  │
+                  ├──< reviews ──< review_images
+                  │
+                  └──< testimonials
+
+orders ──< order_items >── products / product_variants
+   └────< order_events
+
+admin_users        (allowlist, 1:1 with auth.users)
+site_settings      (homepage/delivery/contact copy, key → jsonb)
+rate_limit_events  (abuse counters)
+```
+
+---
+
+## 2. Tables
+
+### 2.1 `categories`
+
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid PK | |
+| slug | text UNIQUE | `perfumes`, `hair-care`, `skincare` |
+| name | text | Perfumes / Hair Care Solutions / Skincare |
+| intro | text | Approved category copy |
+| hero_image_path | text NULL | |
+| sort_order | smallint | |
+| is_active | boolean default true | |
+| created_at / updated_at | timestamptz | |
+
+Additional categories can be inserted later without code changes.
+
+### 2.2 `products`
+
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid PK | |
+| slug | text UNIQUE | SEO URL |
+| name | text | As approved by owner |
+| category_id | uuid FK → categories | `on delete restrict` |
+| short_description | text | Card copy |
+| description | text | Full copy |
+| details | text NULL | Extra approved details |
+| ingredients | text NULL | **Only if supplied** |
+| usage_instructions | text NULL | **Only if supplied** |
+| size_label | text NULL | e.g. `250 ml` |
+| price_kobo | integer | `> 0`, CHECK |
+| compare_at_price_kobo | integer NULL | Only if a real original price exists |
+| sku | text UNIQUE | |
+| stock_quantity | integer default 0 | `>= 0`, CHECK |
+| low_stock_threshold | integer default 3 | |
+| is_active | boolean default true | Visible in shop |
+| is_featured | boolean default false | Homepage |
+| archived_at | timestamptz NULL | Soft delete |
+| search_vector | tsvector generated | name + description + category |
+| created_at / updated_at | timestamptz | |
+
+Availability shown to customers is **derived**, never manually toggled:
+`in_stock` (`stock_quantity > 0`), `low_stock` (≤ threshold), `sold_out`.
+`is_active = false` also hides the product.
+
+Indexes: `(category_id, is_active)`, `(is_featured)` partial where active, GIN on `search_vector`.
+
+### 2.3 `product_variants`
+
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid PK | |
+| product_id | uuid FK → products | `on delete cascade` |
+| name | text | e.g. `50 ml` / `100 ml` |
+| sku | text UNIQUE | |
+| price_kobo | integer | Overrides product price when present |
+| stock_quantity | integer | |
+| is_active | boolean | |
+| sort_order | smallint | |
+
+A product with no variants uses its own price/stock. A product with variants requires a
+selection before "Add to cart".
+
+### 2.4 `product_images`
+
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid PK | |
+| product_id | uuid FK | |
+| storage_path | text | Supabase Storage object key |
+| kind | enum(`original`,`processed`,`thumbnail`) | |
+| alt_text | text | Required for published images |
+| width / height | integer | |
+| sha256 | text | Ties derivative to `ASSET_MANIFEST.json` |
+| source_image_id | uuid FK → product_images NULL | Derivative lineage |
+| approval_status | enum(`pending`,`approved`,`rejected`) default `pending` | |
+| approved_at | timestamptz NULL | |
+| sort_order | smallint | |
+| is_cover | boolean default false | One per product (partial unique index) |
+
+**Rule:** public pages read only `approval_status = 'approved'`.
+
+### 2.5 `orders`
+
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid PK | |
+| reference | text UNIQUE | `SE-YYMMDD-XXXX`, generated server-side |
+| customer_name | text | |
+| phone | text | E.164-normalised |
+| address | text | |
+| city | text | |
+| state | text NULL | |
+| delivery_notes | text NULL | |
+| subtotal_kobo | integer | Server-computed |
+| delivery_fee_kobo | integer NULL | Only if an approved fee applies |
+| total_kobo | integer | subtotal + fee |
+| status | enum (see below) | default `pending_confirmation` |
+| payment_status | enum(`unpaid`,`paid_on_delivery`,`paid_transfer`) default `unpaid` | Owner-set only |
+| whatsapp_opened_at | timestamptz NULL | Best-effort client beacon, non-authoritative |
+| confirmed_at | timestamptz NULL | |
+| fulfilled_at | timestamptz NULL | |
+| cancelled_at | timestamptz NULL | |
+| cancellation_reason | text NULL | |
+| admin_notes | text NULL | Never public |
+| created_at / updated_at | timestamptz | |
+
+Status enum and allowed transitions:
+
+```
+pending_confirmation → confirmed → processing → fulfilled
+        │                 │            │
+        └─────────────────┴────────────┴──► cancelled
+```
+
+`payment_status` is **never** set by the checkout flow. The confirmation page shows
+"Order created — awaiting confirmation", never "paid".
+
+Indexes: `(status, created_at desc)`, `(phone)`, full-text on `reference`, `customer_name`, `phone`.
+
+### 2.6 `order_items`
+
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid PK | |
+| order_id | uuid FK | `on delete cascade` |
+| product_id | uuid FK | `on delete restrict` |
+| variant_id | uuid FK NULL | |
+| product_name_snapshot | text | Immutable copy at purchase |
+| variant_name_snapshot | text NULL | |
+| unit_price_kobo | integer | Snapshot |
+| quantity | integer | `> 0` |
+| line_total_kobo | integer | `unit × quantity` |
+
+Snapshots mean later price or name edits never rewrite history.
+
+### 2.7 `order_events`
+
+Append-only audit trail: `order_id`, `event` (`created`,`whatsapp_opened`,`confirmed`,
+`processing`,`fulfilled`,`cancelled`,`note`), `actor` (`system`,`owner`), `note`, `created_at`.
+Powers the order timeline in the dashboard.
+
+### 2.8 `reviews`
+
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid PK | |
+| product_id | uuid FK | |
+| customer_name | text | Display name only |
+| phone | text NULL | **Private**, used for verified-purchase matching |
+| rating | smallint | CHECK 1–5 |
+| body | text | 20–1500 chars |
+| status | enum(`pending`,`approved`,`rejected`,`hidden`) default `pending` | |
+| verified_purchase | boolean default false | Set only by server match against a confirmed order |
+| moderation_note | text NULL | |
+| ip_hash | text | Rate limiting, not reversible |
+| created_at / published_at | timestamptz | |
+
+Only `approved` reviews are public. No review is auto-published. `verified_purchase` is never
+set from client input.
+
+### 2.9 `review_images`
+
+`review_id`, `storage_path`, `status` (`pending`,`approved`,`rejected`), `sha256`, `created_at`.
+Stored privately until approved, then copied to the public bucket.
+
+### 2.10 `testimonials`
+
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid PK | |
+| product_id | uuid FK NULL | Optional association |
+| caption | text NULL | Owner-written |
+| original_path | text | **Private** bucket, PII-bearing |
+| public_path | text NULL | Redacted derivative |
+| consent_confirmed | boolean default false | Must be true to publish |
+| status | enum(`draft`,`published`,`hidden`) default `draft` | |
+| display_order | smallint | |
+| created_at / published_at | timestamptz | |
+
+Publishing requires `consent_confirmed = true` **and** `public_path` present; enforced by a
+CHECK constraint and by the server action.
+
+### 2.11 `admin_users`
+
+| Column | Type | Notes |
+|---|---|---|
+| user_id | uuid PK FK → auth.users | |
+| email | text | Display only |
+| role | enum(`owner`) default `owner` | |
+| is_active | boolean default true | |
+| created_at | timestamptz | |
+
+No public sign-up. Rows are inserted by the owner (or by a one-time setup script), never by the
+app. Authorisation = valid session **AND** matching active row, checked server-side.
+
+### 2.12 `site_settings`
+
+`key text PK`, `value jsonb`, `updated_at`. Holds editable copy blocks: hero headline,
+supporting line, brand intro, delivery copy, contact links, announcement bar. Lets the owner
+change wording without a deploy. Keys are validated against a Zod schema, so arbitrary
+structures cannot be stored.
+
+### 2.13 `rate_limit_events`
+
+`id`, `bucket` (`review`,`order`,`login`), `key_hash`, `created_at`. Sliding-window counts with
+a scheduled cleanup. Protects public forms without adding a vendor.
+
+---
+
+## 3. Row Level Security
+
+RLS is **enabled on every table**. Default posture: deny.
+
+| Table | anon / authenticated (public) | service role |
+|---|---|---|
+| categories | SELECT active only | full |
+| products | SELECT where `is_active` and not archived | full |
+| product_variants | SELECT active, parent visible | full |
+| product_images | SELECT `approval_status='approved'` and parent visible | full |
+| product/_variant stock | read-only column exposure via view | full |
+| orders / order_items / order_events | **no access** | full |
+| reviews | SELECT `status='approved'`; INSERT through server action only | full |
+| review_images | SELECT approved only | full |
+| testimonials | SELECT `status='published'` and consent | full |
+| admin_users / site_settings writes | **no access** | full |
+| rate_limit_events | no access | full |
+
+Public order lookup (`/order/[reference]`) is served by a server route that requires the
+reference **and** the phone's last 4 digits, returns a redacted view, and rate-limits attempts.
+
+Storage buckets:
+
+| Bucket | Public | Contents |
+|---|---|---|
+| `product-images` | yes | approved processed images + thumbnails |
+| `review-uploads` | **no** | pending customer photos, signed URLs for admin |
+| `testimonial-originals` | **no** | raw WhatsApp screenshots |
+| `testimonial-public` | yes | redacted, published testimonials |
+
+---
+
+## 4. Integrity rules enforced in the database
+
+- `price_kobo > 0`, `stock_quantity >= 0`, `rating between 1 and 5`, `quantity > 0`.
+- `total_kobo = subtotal_kobo + coalesce(delivery_fee_kobo, 0)`.
+- One cover image per product (partial unique index).
+- `reference` immutable once created (trigger).
+- `order_items` immutable after insert (trigger); corrections are new orders or documented notes.
+- `published` testimonial requires consent + public path.
+- Deleting a product with order history is blocked (`restrict`); archive instead.
+
+---
+
+## 5. Seed data
+
+Only categories and `site_settings` keys are seeded. **No products, prices, reviews or
+testimonials are seeded with invented content.** Products are entered by the owner or imported
+from an owner-approved spreadsheet in Phase 3.
+
+---
+
+## 6. Migration & backup
+
+- SQL migrations in `supabase/migrations/`, applied in order.
+- Supabase Pro daily backups + point-in-time recovery.
+- Before any destructive migration: export `orders`, `order_items`, `products`.
+- A restore rehearsal is part of Phase 8 handover.

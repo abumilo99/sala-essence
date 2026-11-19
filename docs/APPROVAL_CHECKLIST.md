@@ -70,11 +70,14 @@ confirmation) remain open and are being carried into Phase 1.
 - [x] About section presented as DRAFT and marked not approvable without owner facts
 - [x] Delivery & ordering copy presented as DRAFT, pending policy
 - [x] No lorem ipsum, no invented business facts, no fake controls
+- [x] Own-brand vs resale distinction visible on every collection and product card
 - [ ] Owner sign-off recorded
 
 **Known limits at this review:** no cart/search/product routes yet (deliberately deferred);
 `/design-system` is an internal page; the transparent logo is still missing; WhatsApp number
 and email are shown from the owner's own profile screenshot and still need confirmation.
+Perfume and skincare prices are **authorised placeholders**, not real prices; all five skincare
+entries are sample data with CC0 lifestyle images and must not be published.
 
 ---
 

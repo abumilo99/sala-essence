@@ -52,6 +52,8 @@ Additional categories can be inserted later without code changes.
 | slug | text UNIQUE | SEO URL |
 | name | text | As approved by owner |
 | category_id | uuid FK → categories | `on delete restrict` |
+| ownership | enum(`own_brand`,`resale`) | Default `own_brand`; drives the public label |
+| manufacturer_name | text NULL | **Required for `resale`**; never replaced by SÀLÀ ESSENCE |
 | short_description | text | Card copy |
 | description | text | Full copy |
 | details | text NULL | Extra approved details |
@@ -74,6 +76,19 @@ Availability shown to customers is **derived**, never manually toggled:
 `is_active = false` also hides the product.
 
 Indexes: `(category_id, is_active)`, `(is_featured)` partial where active, GIN on `search_vector`.
+
+**Ownership rules (brief §Business ownership):**
+
+- `own_brand` — produced/developed by SÀLÀ ESSENCE (the hair care line). Displayed as
+  "SÀLÀ ESSENCE · Own line".
+- `resale` — sourced from an external manufacturer/supplier (perfumes, skincare, future
+  categories). Displayed as "Curated selection · {manufacturer_name}". The manufacturer's
+  name and packaging are preserved; SÀLÀ ESSENCE is never shown as the maker.
+- The classification is per product, not per category, so a future category can contain both.
+- Constraint: `CHECK (ownership = 'own_brand' OR manufacturer_name IS NOT NULL)`.
+- Public product pages, cards, cart lines, order items and WhatsApp messages inherit the label
+  from `ownership`, so the distinction cannot drift between screens.
+- Admin dashboard exposes a required "Product type" control with plain-language help text.
 
 ### 2.3 `product_variants`
 
@@ -158,6 +173,8 @@ Indexes: `(status, created_at desc)`, `(phone)`, full-text on `reference`, `cust
 | variant_id | uuid FK NULL | |
 | product_name_snapshot | text | Immutable copy at purchase |
 | variant_name_snapshot | text NULL | |
+| ownership_snapshot | enum(`own_brand`,`resale`) | Preserves how the item was presented at purchase |
+| manufacturer_snapshot | text NULL | For resale items |
 | unit_price_kobo | integer | Snapshot |
 | quantity | integer | `> 0` |
 | line_total_kobo | integer | `unit × quantity` |

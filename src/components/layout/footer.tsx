@@ -21,7 +21,7 @@ export function Footer() {
             />
           </div>
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-cream/65">
-            Hair care, fragrance and skincare — with delivery across Nigeria.
+            Our own hair care, plus curated perfume and skincare — delivered across Nigeria.
           </p>
           <p className="mt-6 text-[0.6875rem] uppercase tracking-[0.2em] text-brand">
             Beauty &amp; Lifestyle

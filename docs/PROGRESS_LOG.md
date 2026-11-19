@@ -5,6 +5,50 @@ remains open.
 
 ---
 
+## 2026-11-19 — Phase 1 revision: ownership labels, perfume photos, preview catalogue
+
+**State:** AWAITING OWNER REVIEW
+
+### Completed
+
+- Implemented the own-brand / resale distinction across the preview: "Own brand" on hair care,
+  "Curated resale" on perfume and skincare, plus explanatory copy that SÀLÀ ESSENCE does not
+  manufacture resale products.
+- Received 15 perfume photographs in `Documents/SALA/perfume`, copied them unchanged into
+  `public/products/original/perfume/` and added their checksums to `ASSET_MANIFEST.json`
+  (50 verified assets total).
+- Perfume collection tile now uses a genuine stock photo; added a "Curated selections" section
+  with three perfume cards. Names and brands are read from the owner's photographs.
+- Added the resale rule to the database design (`products.ownership`, `manufacturer_name`,
+  order snapshots) and to `DECISIONS.md` (D-17).
+- Added five CC0 skincare placeholder images and a five-card skincare layout. Every card is
+  marked "Sample" and the section states the entries are not real stock. Licensing recorded in
+  `docs/PLACEHOLDER_ASSETS.md`.
+- Added clearly labelled preview prices for perfume and skincare, per owner instruction.
+- Re-captured at 390, 820 and 1440 px; fixed a tablet nav crowding risk by moving the desktop
+  nav to the `lg` breakpoint.
+
+### Verified
+
+- `npm run build`, `npx tsc --noEmit` and `npm run lint` pass.
+- Prices format correctly as ₦ with `Intl.NumberFormat("en-NG")`.
+- Images render on mobile after load; an initial blank capture was a headless timing artefact,
+  not a page defect.
+
+### Not real / not claimed
+
+- **Perfume prices are invented placeholders.** The owner must supply the real price list.
+- **Skincare names, prices and images are samples.** No skincare product data or photography
+  exists yet; these must not be published.
+- Perfume names are read from packaging in the photos but have not been confirmed as the exact
+  catalogue spellings.
+
+### Next
+
+Owner review. Phase 2 still does not start until Phase 1 is approved.
+
+---
+
 ## 2026-11-19 — Phase 1: brand system & UI foundation
 
 **State:** AWAITING OWNER REVIEW

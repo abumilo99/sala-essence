@@ -117,3 +117,14 @@ one.
 `package.json` engines, and use Next.js 15.5.29 (the current 15.x line) for stability.
 **Consequence:** No system-wide change and no sudo. The system Node remains untouched; every
 command in the docs prefixes it with the 22.x binary path.
+
+### D-17 — Own-brand vs resale classification
+**Date:** 2026-11-19 · **Status:** accepted (owner instruction)
+**Context:** Hair care is developed by SÀLÀ ESSENCE; perfumes and skincare are sourced from
+external manufacturers for resale. Presenting them identically would misrepresent who made them.
+**Decision:** Add `products.ownership` (`own_brand` | `resale`) plus `manufacturer_name` for
+resale items. The label propagates to cards, product pages, cart, order snapshots and the
+WhatsApp message. The admin product form makes the choice explicit and blocks resale products
+without a manufacturer.
+**Consequence:** Two honest presentation modes, one catalogue. Future categories inherit the
+same field without code changes. No resale item may use SÀLÀ ESSENCE as its maker.

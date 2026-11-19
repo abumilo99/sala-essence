@@ -22,9 +22,9 @@ export function Hero() {
           </h1>
 
           <p className="mt-6 max-w-lg text-[0.9375rem] leading-relaxed text-cream/70">
-            SÀLÀ ESSENCE brings considered beauty essentials to your routine. Start with our
-            hair care range — made for HIM &amp; HER and for all hair types — and order in a few
-            simple steps on WhatsApp.
+            SÀLÀ ESSENCE makes its own hair care line and curates perfume and skincare from
+            external brands. Start with our hair care — made for HIM &amp; HER and for all hair
+            types — and order in a few simple steps on WhatsApp.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">

@@ -30,9 +30,9 @@ Items marked **[OWNER INPUT]** must be supplied or confirmed before launch.
 > Hair care, perfume and skincare — *made for everyday elegance.*
 
 **Supporting line**
-> SÀLÀ ESSENCE brings considered beauty essentials to your routine. Start with our hair care
-> range — made for HIM & HER and for all hair types — and order in a few simple steps on
-> WhatsApp.
+> SÀLÀ ESSENCE makes its own hair care line and curates perfume and skincare from external
+> brands. Start with our hair care — made for HIM & HER and for all hair types — and order in a
+> few simple steps on WhatsApp.
 
 **Primary CTA:** Explore hair care
 **Secondary CTA:** Talk to us on WhatsApp
@@ -48,27 +48,31 @@ though their catalogue pages are not yet built.
 **Eyebrow:** Collections
 **Heading:** Shop by collection
 **Intro**
-> Three parts of the SÀLÀ ESSENCE house. Hair care is ready to explore now; fragrance and
-> skincare open as their collections are confirmed.
+> Our own hair care line sits alongside a curated selection of perfumes and skincare from
+> external brands. Each collection is presented for what it is.
 
-**Hair Care Solutions**
-> Shampoo, conditioner, leave-in, oil, spray and butter — a routine for all hair types.
+**Hair Care Solutions** — badge: *Own brand*
+> Our own line: shampoo, conditioner, leave-in, oil, spray and butter — a routine for all hair
+> types.
 
-**Perfumes**
-> Fragrance belongs to the SÀLÀ ESSENCE house. This collection page opens with confirmed stock.
+**Perfumes** — badge: *Curated resale*
+> A curated selection sourced from external perfume houses. Original brands and packaging are
+> preserved.
 
-**Skincare**
-> Skincare is part of the SÀLÀ ESSENCE range. This collection page opens with confirmed stock.
+**Skincare** — badge: *Curated resale*
+> A curated selection of skincare sourced from external brands, presented with their original
+> manufacturer branding.
 
 **Products needed:** **[OWNER INPUT]** full perfume and skincare catalogue, or approval to
 launch with hair care only.
 
 ### 2.3 Featured hair care — DRAFT
 
-**Eyebrow:** The hair care edit
+**Eyebrow:** Our own line · Hair care
 **Heading:** Everyday care, from cleanse to finish
 **Intro**
-> Four steps from the range, each made for HIM & HER and for all hair types.
+> Made by SÀLÀ ESSENCE for HIM & HER and for all hair types. Perfume and skincare are curated
+> from external brands and labelled separately.
 
 **Cards** (names, sizes and taglines are taken from the packs)
 
@@ -137,6 +141,36 @@ placeholder and is removed before launch.
 **Details shown:** WhatsApp `+234 708 400 3218`, Orelopesalamat@gmail.com, Instagram
 `@sala_essence_`, Ilorin (Kwara State) and Oríle Iganmu (Lagos).
 **[OWNER INPUT]** confirm the number and email are for public use; supply the full TikTok URL.
+
+### 2.8 Curated selections — DRAFT / PREVIEW DATA
+
+**Eyebrow:** Curated selections
+**Heading:** Perfume and skincare, sourced with care
+**Intro**
+> These are resale products from external brands, not made by SÀLÀ ESSENCE. Original brands and
+> packaging are always preserved.
+
+**Perfume cards shown in the preview**
+
+| Name | Brand | Price shown |
+|---|---|---|
+| Qaed Al Fursan Unlimited | Lattafa | ₦38,500 *(placeholder)* |
+| Fakhar | Lattafa | ₦42,000 *(placeholder)* |
+| Bade'e Al Oud Sublime | Lattafa | ₦35,000 *(placeholder)* |
+
+**[OWNER INPUT]** confirm exact product names, sizes, real prices and stock. The prices above
+were authorised as temporary placeholders and are labelled "Preview price" on the page.
+
+**Skincare cards shown in the preview**
+Five sample cards ("Facial serum — sample" etc.) with CC0 lifestyle images. They are labelled
+"Sample" and "Placeholder image — not real stock".
+**[OWNER INPUT]** real skincare products, brands, prices, stock and photography.
+
+**Preview notice displayed on the page**
+> Preview data. Perfume prices are placeholders pending the owner's price list. Skincare entries
+> and imagery are samples used to show the layout — they are not real stock and are removed
+> before launch. Product names, stock and prices will be entered and approved in the owner
+> dashboard.
 
 ---
 

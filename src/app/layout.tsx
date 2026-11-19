@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s | SÀLÀ ESSENCE",
   },
   description:
-    "Hair care solutions, perfumes and skincare from SÀLÀ ESSENCE, with nationwide delivery across Nigeria.",
+    "SÀLÀ ESSENCE makes its own hair care line and curates perfume and skincare, with nationwide delivery across Nigeria.",
   robots: { index: false, follow: false },
   openGraph: {
     title: "SÀLÀ ESSENCE — Hair Care, Perfume & Skincare",

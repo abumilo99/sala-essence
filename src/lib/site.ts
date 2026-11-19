@@ -13,7 +13,7 @@ export const site = {
   name: "SÀLÀ ESSENCE",
   shortName: "SÀLÀ",
   description:
-    "Hair care solutions, perfumes and skincare from SÀLÀ ESSENCE, with nationwide delivery across Nigeria.",
+    "SÀLÀ ESSENCE makes its own hair care line and curates perfume and skincare, with nationwide delivery across Nigeria.",
   whatsappDigits,
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() ?? "",
   instagramUrl:
@@ -39,6 +39,7 @@ export function whatsappLink(message?: string): string | null {
 export const navigation = [
   { label: "Collections", href: "#collections" },
   { label: "Hair care", href: "#featured" },
+  { label: "Perfume & skincare", href: "#curated" },
   { label: "Our story", href: "#story" },
   { label: "Delivery", href: "#delivery" },
   { label: "Contact", href: "#contact" },

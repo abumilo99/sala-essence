@@ -243,5 +243,169 @@
     "width": 590,
     "height": 1280,
     "sha256": "e70d0bfe9d38f49c7a456f67437bf58219900c10a8cd94d5e74042b76045659a"
+  },
+  {
+    "path": "public/products/original/perfume/IMG-20261119-WA0045.jpg",
+    "bytes": 70642,
+    "width": 960,
+    "height": 1280,
+    "sha256": "f6676e004a97a952bcf45d5b4bced861a857926b5f289bae829a5227c494a9ac"
+  },
+  {
+    "path": "public/products/original/perfume/IMG-20261119-WA0046.jpg",
+    "bytes": 96731,
+    "width": 960,
+    "height": 1280,
+    "sha256": "7c402938efdf69a6920a1ebb156d99a6254506e3b837701300d398cc592a86d0"
+  },
+  {
+    "path": "public/products/original/perfume/IMG-20261119-WA0047.jpg",
+    "bytes": 91540,
+    "width": 960,
+    "height": 1280,
+    "sha256": "69a04a57a966472dff663c70dc767b61da21fdbed6e857b422a4053732ca302c"
+  },
+  {
+    "path": "public/products/original/perfume/IMG-20261119-WA0048.jpg",
+    "bytes": 109527,
+    "width": 960,
+    "height": 1280,
+    "sha256": "2ba6d13eee819223d402ff91b4b424968d72b551eb82bf59c39cb6ba2c507555"
+  },
+  {
+    "path": "public/products/original/perfume/IMG-20261119-WA0049.jpg",
+    "bytes": 97912,
+    "width": 960,
+    "height": 1280,
+    "sha256": "117699a39b870a705f3bfe612b6a7937683eab3a1e2f15895f1c7d8639926fb4"
+  },
+  {
+    "path": "public/products/original/perfume/IMG-20261119-WA0050.jpg",
+    "bytes": 65077,
+    "width": 958,
+    "height": 1280,
+    "sha256": "1a412f623c8ac5658750b59e9828e68b807db52cda9e00ff00f6d85a152ff5b4"
+  },
+  {
+    "path": "public/products/original/perfume/IMG-20261119-WA0051.jpg",
+    "bytes": 113827,
+    "width": 960,
+    "height": 1280,
+    "sha256": "a71e69d3e4d27ab6ccca25d129336036323aef7c712e07d6f481533629a0710c"
+  },
+  {
+    "path": "public/products/original/perfume/IMG-20261119-WA0052.jpg",
+    "bytes": 84168,
+    "width": 960,
+    "height": 1280,
+    "sha256": "e380bf6e9e8bb5e8cc564af375abcfcff35e9f85822a0772ce18ffdc6dac4ad4"
+  },
+  {
+    "path": "public/products/original/perfume/IMG-20261119-WA0053.jpg",
+    "bytes": 106770,
+    "width": 960,
+    "height": 1280,
+    "sha256": "7d07f1c3660889131e34b55df8b8faac6bf0768b01ba5bd16c12cf56f2957375"
+  },
+  {
+    "path": "public/products/original/perfume/IMG-20261119-WA0054.jpg",
+    "bytes": 99897,
+    "width": 960,
+    "height": 1280,
+    "sha256": "dca580ff8567382635ccdae66891016972fc9d01a9ef45cf26dddd692943a15c"
+  },
+  {
+    "path": "public/products/original/perfume/IMG-20261119-WA0055.jpg",
+    "bytes": 106174,
+    "width": 960,
+    "height": 1280,
+    "sha256": "1bf87e2c26aa61a4a7ff3e33693605840539754126f30b62cd8c13655e3a58ba"
+  },
+  {
+    "path": "public/products/original/perfume/IMG-20261119-WA0056.jpg",
+    "bytes": 58462,
+    "width": 960,
+    "height": 1280,
+    "sha256": "f96ad8bac3cd563b477fa22d3c8a8af7770f7a634065f0dceedd9a95b7a30177"
+  },
+  {
+    "path": "public/products/original/perfume/IMG-20261119-WA0057.jpg",
+    "bytes": 141875,
+    "width": 960,
+    "height": 1280,
+    "sha256": "b54d7996d3f6360e7d6c17368a35ed725a43f1a259dd747a5ee929bb98db9581"
+  },
+  {
+    "path": "public/products/original/perfume/IMG-20261119-WA0058.jpg",
+    "bytes": 106764,
+    "width": 960,
+    "height": 1280,
+    "sha256": "62989c2a1c2fed7421bda783bd195c2a88b3e446453833c931143fd25b2911d9"
+  },
+  {
+    "path": "public/products/original/perfume/IMG-20261119-WA0059.jpg",
+    "bytes": 98378,
+    "width": 960,
+    "height": 1280,
+    "sha256": "31b2789036de4b4ed5372c9805b892bbea5435830b33f3cd0736270aefd5f934"
+  },
+  {
+    "path": "public/products/placeholder/skincare/0Q23V7QFR8.jpg",
+    "bytes": 426211,
+    "width": 960,
+    "height": 640,
+    "sha256": "fc8acd65956dd9fc1b02a16e72c167739e5b500b8b02154cb4aabdb92f0021b8",
+    "placeholder": true,
+    "license": "CC0-1.0",
+    "source": "StockSnap.io"
+  },
+  {
+    "path": "public/products/placeholder/skincare/LRSAT4NCLS.jpg",
+    "bytes": 508205,
+    "width": 960,
+    "height": 640,
+    "sha256": "295b86bc890eb23b782dc88a9a5deb71857cff999bd75b8f1193482e5cb6ac2a",
+    "placeholder": true,
+    "license": "CC0-1.0",
+    "source": "StockSnap.io"
+  },
+  {
+    "path": "public/products/placeholder/skincare/PBIACLTCLJ.jpg",
+    "bytes": 470566,
+    "width": 960,
+    "height": 640,
+    "sha256": "f93658ab9231b475db4b2c67ce69e580851946f9feee87c45375e2f691423a31",
+    "placeholder": true,
+    "license": "CC0-1.0",
+    "source": "StockSnap.io"
+  },
+  {
+    "path": "public/products/placeholder/skincare/QGRV9ZQ8U6.jpg",
+    "bytes": 535675,
+    "width": 960,
+    "height": 640,
+    "sha256": "948520b9d4728abd1fabbd0fe89f4ea1bf64dc9826195a12d6196401ab8f14df",
+    "placeholder": true,
+    "license": "CC0-1.0",
+    "source": "StockSnap.io"
+  },
+  {
+    "path": "public/products/placeholder/skincare/U5MEPX1OVV.jpg",
+    "bytes": 540467,
+    "width": 960,
+    "height": 640,
+    "sha256": "26600365ed51c7078b12f8126e1ac3a9f62e5e2f08adadb593c2c87812480d04",
+    "placeholder": true,
+    "license": "CC0-1.0",
+    "source": "StockSnap.io"
+  },
+  {
+    "path": "public/products/processed/perfume/badee-al-oud-sublime-crop.jpg",
+    "bytes": 63722,
+    "width": 460,
+    "height": 660,
+    "sha256": "78b266b44bd3159e4ed30ee5cfdca013280643d29b8f73782c47f5f28c8e47fe",
+    "derived_from": "public/products/original/perfume/IMG-20261119-WA0045.jpg",
+    "note": "Crop showing only the Bade'e Al Oud Sublime bottle; original untouched."
   }
 ]

@@ -50,8 +50,8 @@ export function Collections() {
             </h2>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-muted">
-            Three parts of the SÀLÀ ESSENCE house. Hair care is ready to explore now; fragrance
-            and skincare open as their collections are confirmed.
+            Our own hair care line sits alongside a curated selection of perfumes and skincare
+            from external brands. Each collection is presented for what it is.
           </p>
         </div>
 
@@ -59,23 +59,29 @@ export function Collections() {
           <CollectionTile
             index="01"
             title="Hair Care Solutions"
-            copy="Shampoo, conditioner, leave-in, oil, spray and butter — a routine for all hair types."
+            copy="Our own line: shampoo, conditioner, leave-in, oil, spray and butter — a routine for all hair types."
             href="#featured"
             image="/products/original/hair-care/IMG-20261119-WA0003.jpg"
             imageAlt="The SÀLÀ ESSENCE hair care range arranged together"
             tone="dark"
+            label="Own brand"
           />
           <CollectionTile
             index="02"
             title="Perfumes"
-            copy="Fragrance belongs to the SÀLÀ ESSENCE house. This collection page opens with confirmed stock."
-            tone="brand"
+            copy="A curated selection sourced from external perfume houses. Original brands and packaging are preserved."
+            image="/products/original/perfume/IMG-20261119-WA0057.jpg"
+            imageAlt="A Lattafa Fakhar perfume bottle and its gold box"
+            imagePosition="50% 58%"
+            tone="dark"
+            label="Curated resale"
           />
           <CollectionTile
             index="03"
             title="Skincare"
-            copy="Skincare is part of the SÀLÀ ESSENCE range. This collection page opens with confirmed stock."
+            copy="A curated selection of skincare sourced from external brands, presented with their original manufacturer branding."
             tone="sand"
+            label="Curated resale"
           />
         </div>
       </div>
@@ -89,13 +95,14 @@ export function Featured() {
       <div className="container-sala">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="eyebrow text-muted">The hair care edit</p>
+            <p className="eyebrow text-muted">Our own line · Hair care</p>
             <h2 className="mt-4 max-w-2xl font-display text-4xl leading-[1.05] md:text-5xl">
               Everyday care, from cleanse to finish
             </h2>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-muted">
-            Four steps from the range, each made for HIM &amp; HER and for all hair types.
+            Made by SÀLÀ ESSENCE for HIM &amp; HER and for all hair types. Perfume and skincare
+            are curated from external brands and labelled separately.
           </p>
         </div>
 
@@ -137,9 +144,10 @@ export function Story() {
           </h2>
           <div className="mt-6 space-y-4 text-[0.9375rem] leading-relaxed text-muted">
             <p>
-              SÀLÀ ESSENCE is a beauty and lifestyle brand offering hair care solutions,
-              perfumes and skincare. Our hair care range is made for HIM &amp; HER and for all
-              hair types, with a routine that moves from cleansing to conditioning to daily care.
+              SÀLÀ ESSENCE is a beauty and lifestyle brand. Our own line is hair care — made for
+              HIM &amp; HER and for all hair types, with a routine that moves from cleansing to
+              conditioning to daily care. We also curate perfumes and skincare from external
+              brands, and present those products with their original branding.
             </p>
             <p>
               We serve customers across Nigeria with nationwide delivery, and take orders

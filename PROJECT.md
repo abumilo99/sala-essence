@@ -33,6 +33,9 @@ operable by a non-technical owner through a secure admin dashboard.
 4. No fake UI: every shipped button does something real.
 5. Phase gates are hard stops. Silence is not approval.
 6. Secrets never enter the repository, the client bundle, or documentation.
+7. Products are always classified as **own brand** (hair care, made by SÀLÀ ESSENCE) or
+   **resale** (perfume and skincare from external brands). The manufacturer is never replaced
+   by the SÀLÀ ESSENCE name.
 
 ## 4. Phase status
 

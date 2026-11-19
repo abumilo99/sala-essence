@@ -27,7 +27,7 @@ export function Header() {
         <div className="flex items-center gap-3">
           <button
             type="button"
-            className="grid size-10 place-items-center rounded-sm border border-black/15 md:hidden"
+            className="grid size-10 place-items-center rounded-sm border border-black/15 lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -70,7 +70,7 @@ export function Header() {
           </a>
         </div>
 
-        <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex">
           {navigation.map((item) => (
             <a
               key={item.href}
@@ -102,7 +102,7 @@ export function Header() {
       <div
         id="mobile-nav"
         hidden={!open}
-        className="border-t border-line bg-cream px-5 pb-6 pt-4 md:hidden"
+        className="border-t border-line bg-cream px-5 pb-6 pt-4 lg:hidden"
       >
         <nav aria-label="Mobile" className="flex flex-col">
           {navigation.map((item) => (

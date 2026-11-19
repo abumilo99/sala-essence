@@ -24,7 +24,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
           style={product.position ? { objectPosition: product.position } : undefined}
         />
         <span className="absolute left-3 top-3 rounded-sm bg-cream/95 px-2.5 py-1 text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-black">
-          Hair care
+          Own line
         </span>
       </div>
       <div className="mt-4 flex items-start justify-between gap-4">
@@ -49,6 +49,8 @@ export function CollectionTile({
   image,
   imageAlt,
   tone,
+  label,
+  imagePosition,
 }: {
   index: string;
   title: string;
@@ -57,6 +59,8 @@ export function CollectionTile({
   image?: string;
   imageAlt?: string;
   tone: "dark" | "brand" | "sand";
+  label?: string;
+  imagePosition?: string;
 }) {
   const body = (
     <>
@@ -67,6 +71,7 @@ export function CollectionTile({
           fill
           sizes="(min-width: 1024px) 33vw, 90vw"
           className="object-cover transition-transform duration-[900ms] ease-[var(--ease-out-soft)] group-hover:scale-[1.03]"
+          style={imagePosition ? { objectPosition: imagePosition } : undefined}
         />
       ) : null}
       <div
@@ -86,7 +91,19 @@ export function CollectionTile({
           image || tone === "dark" ? "text-cream" : "text-black",
         )}
       >
-        <span className={image ? "eyebrow text-brand" : "eyebrow opacity-70"}>{index}</span>
+        <div className="flex items-start justify-between gap-3">
+          <span className={image ? "eyebrow text-brand" : "eyebrow opacity-70"}>{index}</span>
+          {label ? (
+            <span
+              className={cn(
+                "rounded-sm px-2 py-1 text-[0.5625rem] font-semibold uppercase tracking-[0.14em]",
+                image ? "bg-black/35 text-cream backdrop-blur-sm" : "bg-black/10 text-black/70",
+              )}
+            >
+              {label}
+            </span>
+          ) : null}
+        </div>
         <div>
           <h3 className="font-display text-3xl leading-none md:text-[2rem]">{title}</h3>
           <p className={cn("mt-3 max-w-[22ch] text-sm leading-relaxed", image ? "text-cream/75" : "text-black/65")}>

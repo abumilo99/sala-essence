@@ -52,7 +52,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
         <div className="bg-brand px-4 py-2 text-center text-[0.625rem] font-semibold uppercase tracking-[0.18em] text-black">
-          Phase 1 design preview · Draft copy · Ordering is not live yet
+          Design preview · Draft copy · Ordering is not live yet
         </div>
         <Header />
         <main id="main">{children}</main>

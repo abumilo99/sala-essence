@@ -128,3 +128,23 @@ WhatsApp message. The admin product form makes the choice explicit and blocks re
 without a manufacturer.
 **Consequence:** Two honest presentation modes, one catalogue. Future categories inherit the
 same field without code changes. No resale item may use SÀLÀ ESSENCE as its maker.
+
+### D-18 — Motion split: CSS/IO for everyone, GSAP and WebGL on desktop
+**Date:** 2026-11-22 · **Status:** accepted
+**Context:** GSAP ScrollTrigger and React Three Fiber are the approved motion tools, but loading
+them on a mid-range phone cost roughly 1 s of blocking work and pushed mobile LCP past target.
+**Decision:** The hero entrance is CSS keyframes and scroll reveals use IntersectionObserver +
+CSS transitions. GSAP (sweep, hero/story parallax) and the R3F ambient halo load only on
+`min-width: 1024px`, only after `load` + idle, and never under reduced motion. The halo is
+abstract geometry only, with a CSS poster fallback and an error boundary.
+**Consequence:** Mobile ships no motion libraries; desktop keeps the intended choreography.
+The hero remains readable without JS, and a WebGL failure is invisible to the shopper.
+
+### D-19 — Phase 1 approved by directive to start Phase 2
+**Date:** 2026-11-22 · **Status:** recorded
+**Context:** The working agreement requires explicit approval at each gate. The owner replied
+"move to the phase 2".
+**Decision:** Record that instruction as Phase 1 approval and begin Phase 2, carrying every
+outstanding input (B1–B7, A7–A8) forward rather than treating them as resolved.
+**Consequence:** Phase 2 is presented for its own sign-off; nothing in Phase 3 starts until
+that sign-off and the Phase 3 data are supplied.

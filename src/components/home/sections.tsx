@@ -42,7 +42,7 @@ export function Collections() {
   return (
     <section id="collections" className="scroll-mt-24 py-20 md:py-28">
       <div className="container-sala">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div data-reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="eyebrow text-muted">Collections</p>
             <h2 className="mt-4 max-w-xl font-display text-4xl leading-[1.05] md:text-5xl">
@@ -55,7 +55,7 @@ export function Collections() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-reveal-group>
           <CollectionTile
             index="01"
             title="Hair Care Solutions"
@@ -93,7 +93,7 @@ export function Featured() {
   return (
     <section id="featured" className="scroll-mt-24 border-y border-line bg-white/40 py-20 md:py-28">
       <div className="container-sala">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div data-reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="eyebrow text-muted">Our own line · Hair care</p>
             <h2 className="mt-4 max-w-2xl font-display text-4xl leading-[1.05] md:text-5xl">
@@ -106,7 +106,7 @@ export function Featured() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
           {products.map((product) => (
             <ProductCard key={product.name} product={product} />
           ))}
@@ -124,9 +124,9 @@ export function Story() {
   return (
     <section id="story" className="scroll-mt-24 py-20 md:py-28">
       <div className="container-sala grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-        <div className="relative">
+        <div data-reveal className="relative">
           <div className="absolute -left-3 -top-3 h-full w-full rounded-sm border border-black/10" aria-hidden="true" />
-          <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-sand">
+          <div data-parallax className="relative aspect-[4/5] overflow-hidden rounded-sm bg-sand">
             <Image
               src="/products/original/hair-care/IMG-20261119-WA0002.jpg"
               alt="SÀLÀ ESSENCE hair care products"
@@ -137,7 +137,7 @@ export function Story() {
           </div>
         </div>
 
-        <div>
+        <div data-reveal>
           <p className="eyebrow text-muted">Our story</p>
           <h2 className="mt-4 font-display text-4xl leading-[1.05] md:text-5xl">
             A beauty house built around everyday care
@@ -181,9 +181,9 @@ export function Highlights() {
 
   return (
     <section className="bg-ink py-16 text-cream md:py-20">
-      <div className="container-sala grid gap-10 md:grid-cols-3">
+      <div className="container-sala grid gap-10 md:grid-cols-3" data-reveal-group>
         {items.map((item, index) => (
-          <div key={item.title} className="border-t border-cream/15 pt-5">
+          <div key={item.title} data-reveal className="border-t border-cream/15 pt-5">
             <span className="text-[0.6875rem] font-semibold tracking-[0.18em] text-brand">
               0{index + 1}
             </span>
@@ -216,7 +216,7 @@ export function Delivery() {
     <section id="delivery" className="scroll-mt-24 py-20 md:py-28">
       <div className="container-sala">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-          <div>
+          <div data-reveal>
             <p className="eyebrow text-muted">Delivery &amp; ordering</p>
             <h2 className="mt-4 font-display text-4xl leading-[1.05] md:text-5xl">
               Simple to order. Confirmed by a person.
@@ -231,9 +231,9 @@ export function Delivery() {
             </p>
           </div>
 
-          <ol className="space-y-0">
+          <ol className="space-y-0" data-reveal-group>
             {steps.map((step, index) => (
-              <li key={step.title} className="grid grid-cols-[auto_1fr] gap-5 border-t border-line py-6 first:border-t-0 first:pt-0">
+              <li key={step.title} data-reveal className="grid grid-cols-[auto_1fr] gap-5 border-t border-line py-6 first:border-t-0 first:pt-0">
                 <span className="font-display text-2xl text-muted">0{index + 1}</span>
                 <div>
                   <h3 className="text-base font-semibold">{step.title}</h3>
@@ -257,7 +257,7 @@ export function Contact() {
   return (
     <section id="contact" className="scroll-mt-24 pb-20 md:pb-28">
       <div className="container-sala">
-        <div className="rounded-sm bg-brand px-6 py-14 md:px-14 md:py-16">
+        <div data-reveal className="rounded-sm bg-brand px-6 py-14 md:px-14 md:py-16">
           <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
             <div>
               <p className="eyebrow text-black/55">Contact</p>

@@ -42,8 +42,8 @@ operable by a non-technical owner through a secure admin dashboard.
 | Phase | Scope | Status |
 |---|---|---|
 | 0 | Discovery, architecture, roadmap | **APPROVED** |
-| 1 | Brand system & UI foundation | **AWAITING OWNER REVIEW** |
-| 2 | 3D / animated homepage | NOT STARTED |
+| 1 | Brand system & UI foundation | **APPROVED** (22 Nov 2026) |
+| 2 | 3D / animated homepage | **AWAITING OWNER REVIEW** |
 | 3 | Catalogue | NOT STARTED |
 | 4 | Cart, checkout, WhatsApp orders | NOT STARTED |
 | 5 | Admin dashboard | NOT STARTED |

@@ -5,6 +5,56 @@ remains open.
 
 ---
 
+---
+
+## 2026-11-22 — Phase 2: motion and ambient depth
+
+**State:** AWAITING OWNER REVIEW
+
+### Completed
+
+- Hero entrance moved to CSS keyframes so it runs at first paint, works without JavaScript, and
+  never hides the headline from LCP. GSAP supplies the logo light sweep and desktop parallax.
+- Scroll reveals use IntersectionObserver + CSS. The reveal state is armed only after hydration;
+  no-JS, failed-script and reduced-motion users see the final content.
+- Added a lazy abstract halo behind the hero logo (React Three Fiber): rings and particles in
+  brand yellow, no product geometry. Desktop + motion only, loaded after `load` + idle, paused
+  when off-screen, 1.5 DPR cap, CSS poster fallback and an error boundary.
+- Removed the sticky header backdrop blur and the label blur; solid cream is faster and clearer.
+- Added an app icon derived from the supplied yellow logo (unchanged mark, cropped to fit).
+- Added a 7-second reveal safety so content can never remain hidden.
+- Phase 1 recorded as approved (owner directive "move to the phase 2").
+
+### Verified
+
+- `npm run build`, `npx tsc --noEmit` and `npm run lint` pass. Mobile first-load JS: 114 kB.
+- No horizontal overflow at 360 / 390 / 768 / 1024 / 1440 px.
+- Reduced motion: no canvas, no GSAP, `reveal-ready` absent, every `[data-reveal]` visible.
+- JavaScript disabled: all 8 sections render, heading visible, zero hidden reveal elements.
+- Simulated WebGL failure: static poster remains, heading opacity 1, 8 sections usable, no crash.
+- Controlled throttled mobile run (Chrome, 4× CPU, Slow 4G): LCP 2.14 s, CLS 0.00.
+- Lighthouse simulated mobile on this host: LCP 2.7–3.4 s, TBT 1.9–3.1 s. The host was at load
+  3.0–4.4 on 4 cores (file indexer/office apps), so these numbers are not a clean baseline.
+
+### Known limitations
+
+- The LCP acceptance is met in the controlled run but not consistently in Lighthouse simulation
+  under host contention. Re-measure on a quiet machine before launch; do not quote the
+  simulation figures as final.
+- Testimonial strip omitted: no owner-consented testimonial exists, and inventing one is not
+  permitted.
+- Hero, story and delivery copy remain DRAFT; perfume/skincare prices remain authorised
+  placeholders; skincare entries remain sample data.
+- `npm audit` reports a high-severity PostCSS advisory inside Next 15.5.29. The fix requires
+  Next 16 (breaking); the dependency is build-time and not exposed to shopper input.
+
+### Not started
+
+Phase 3 (catalogue) is blocked: no Supabase project, no approved product price/stock sheet, no
+real skincare product data or photography, and Phase 2 is not yet signed off.
+
+---
+
 ## 2026-11-19 — Phase 1 revision: ownership labels, perfume photos, preview catalogue
 
 **State:** AWAITING OWNER REVIEW

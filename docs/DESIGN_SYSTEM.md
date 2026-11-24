@@ -107,13 +107,22 @@ in later phases, so no dead controls are shown.
 
 ---
 
-## 7. Motion (reserved for Phase 2)
+## 7. Motion
 
 - Duration 200–400 ms for UI, up to 900 ms for image scale; ease-out-soft curve.
 - Motion must communicate hierarchy, never delay reading.
-- One GSAP timeline for the hero reveal; CSS for hover/press.
-- No parallax on mobile; no autoplay video.
-- Reduced-motion users receive the final state immediately.
+- Hero entrance is CSS keyframes, so it starts at first paint and works without JavaScript;
+  text is translated but never hidden, protecting LCP.
+- Scroll reveals use IntersectionObserver plus CSS transitions. Content is visible in the HTML;
+  the reveal state is only armed after hydration, so a failed script leaves the page readable.
+- GSAP is desktop-only and loaded after the page is idle: logo light sweep and subtle parallax
+  on the hero and story image. It is never part of the mobile first-load bundle.
+- The ambient 3D halo (React Three Fiber) is desktop-only, abstract rings/particles, loaded
+  after idle, paused when off-screen, capped at 1.5 DPR. A CSS poster is the always-present
+  fallback; a WebGL failure is caught and leaves the page untouched.
+- No fabricated product geometry, no parallax on mobile, no autoplay video.
+- `prefers-reduced-motion: reduce` disables the halo, GSAP and reveal hiding; users see the
+  final state immediately.
 
 ---
 

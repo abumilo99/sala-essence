@@ -3,7 +3,7 @@ import { formatNaira, previewPerfumes, previewSkincare, type PreviewProduct } fr
 
 function PreviewCard({ product, kind }: { product: PreviewProduct; kind: "perfume" | "skincare" }) {
   return (
-    <article className="group">
+    <article data-reveal className="group">
       <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-sand">
         <Image
           src={product.image}
@@ -44,7 +44,7 @@ export function Curated() {
   return (
     <section id="curated" className="scroll-mt-24 py-20 md:py-28">
       <div className="container-sala">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div data-reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="eyebrow text-muted">Curated selections</p>
             <h2 className="mt-4 max-w-2xl font-display text-4xl leading-[1.05] md:text-5xl">
@@ -63,7 +63,7 @@ export function Curated() {
             {previewPerfumes.length} shown
           </span>
         </div>
-        <div className="mt-6 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3" data-reveal-group>
           {previewPerfumes.map((product) => (
             <PreviewCard key={product.id} product={product} kind="perfume" />
           ))}
@@ -75,13 +75,13 @@ export function Curated() {
             Opening soon
           </span>
         </div>
-        <div className="mt-6 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-6 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-5" data-reveal-group>
           {previewSkincare.map((product) => (
             <PreviewCard key={product.id} product={product} kind="skincare" />
           ))}
         </div>
 
-        <div className="mt-12 rounded-sm border border-line bg-sand/50 p-5">
+        <div data-reveal className="mt-12 rounded-sm border border-line bg-sand/50 p-5">
           <p className="text-xs leading-relaxed text-muted">
             <strong className="font-semibold text-black">Preview data.</strong> Perfume prices are
             placeholders pending the owner&apos;s price list. Skincare entries and imagery are

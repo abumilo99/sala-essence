@@ -13,7 +13,7 @@ export type ProductCardData = {
 
 export function ProductCard({ product }: { product: ProductCardData }) {
   return (
-    <article className="group">
+    <article data-reveal className="group">
       <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-sand">
         <Image
           src={product.image}
@@ -97,7 +97,7 @@ export function CollectionTile({
             <span
               className={cn(
                 "rounded-sm px-2 py-1 text-[0.5625rem] font-semibold uppercase tracking-[0.14em]",
-                image ? "bg-black/35 text-cream backdrop-blur-sm" : "bg-black/10 text-black/70",
+                image ? "bg-black/45 text-cream" : "bg-black/10 text-black/70",
               )}
             >
               {label}
@@ -121,11 +121,14 @@ export function CollectionTile({
   return href ? (
     <Link
       href={href}
+      data-reveal
       className="group relative block aspect-[4/5] overflow-hidden rounded-sm focus-visible:outline-2"
     >
       {body}
     </Link>
   ) : (
-    <div className="group relative block aspect-[4/5] overflow-hidden rounded-sm">{body}</div>
+    <div data-reveal className="group relative block aspect-[4/5] overflow-hidden rounded-sm">
+      {body}
+    </div>
   );
 }

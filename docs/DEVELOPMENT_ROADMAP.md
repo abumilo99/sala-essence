@@ -27,7 +27,7 @@ Estimates assume part-time work and are indicative, not contractual.
 
 | | |
 |---|---|
-| **Status** | AWAITING OWNER REVIEW |
+| **Status** | APPROVED (22 Nov 2026) |
 | **Objectives** | Turn the logo and yellow/black identity into a documented design system and a responsive shell. |
 | **Implementation** | Install Next.js 15 + TS + Tailwind v4 on Node 22; design tokens (colour, type scale, spacing, radii, shadows, motion); typography selection (licensed or open-source, logo untouched); button/input/badge/card/sheet components; header, mobile nav, footer, announcement bar; page shell, empty/loading/error states; accessibility baseline; copy deck v1 for homepage, categories, About, delivery — **presented for approval**. |
 | **Files** | `package.json`, `next.config.ts`, `src/app/**`, `src/styles/**`, `src/components/ui/**`, `src/lib/design-tokens.ts`, `docs/DESIGN_SYSTEM.md`, `docs/CONTENT_AND_COPY_PLAN.md`, `docs/content/homepage-copy-v1.md` |
@@ -43,7 +43,7 @@ Estimates assume part-time work and are indicative, not contractual.
 
 | | |
 |---|---|
-| **Status** | NOT STARTED |
+| **Status** | AWAITING OWNER REVIEW |
 | **Objectives** | Deliver the approved hero concept with motion that degrades gracefully. |
 | **Implementation** | GSAP logo reveal; layered photo depth; scroll reveals; featured collections/products; highlights; testimonial strip (approved content only); delivery block; CTAs; lazy R3F ambient scene with static fallback; reduced-motion paths; performance tuning. |
 | **Files** | `src/components/home/**`, `src/animations/**`, `src/components/three/**`, `public/3d/**`, `public/brand/**` |

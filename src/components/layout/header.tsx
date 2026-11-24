@@ -22,7 +22,7 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line/70 bg-cream/95 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-line/70 bg-cream">
       <div className="container-sala flex h-[72px] items-center justify-between gap-4 md:h-20">
         <div className="flex items-center gap-3">
           <button

@@ -37,10 +37,10 @@ export function whatsappLink(message?: string): string | null {
 }
 
 export const navigation = [
-  { label: "Collections", href: "#collections" },
-  { label: "Hair care", href: "#featured" },
-  { label: "Perfume & skincare", href: "#curated" },
-  { label: "Our story", href: "#story" },
-  { label: "Delivery", href: "#delivery" },
-  { label: "Contact", href: "#contact" },
+  { label: "Shop all", href: "/shop" },
+  { label: "Hair care", href: "/shop?category=hair-care" },
+  { label: "Perfume", href: "/shop?category=perfume" },
+  { label: "Our story", href: "/#story" },
+  { label: "Delivery", href: "/#delivery" },
+  { label: "Contact", href: "/#contact" },
 ] as const;

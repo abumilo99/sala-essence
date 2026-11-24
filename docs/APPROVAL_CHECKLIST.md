@@ -106,19 +106,31 @@ after the page is idle, so mobile first-load JS stays at 114 kB.
 
 ## Phase 3 — Catalogue
 
-**State: NOT STARTED**
+**State: PARTIAL PREVIEW — AWAITING OWNER REVIEW** (24 November 2026)
 
-**Blocked until:** Phase 2 approval; Supabase project; the final product list with prices,
-sizes and stock (B3); confirmed perfume pricing; real skincare products and photography;
+The shop and product pages are live against a static catalogue module so the owner can review
+the experience. Prices are temporary previews authorised by the owner and are labelled
+"Preview price" everywhere. Nothing is connected to a database yet.
+
+**Still blocked until:** Phase 2 sign-off; Supabase project; the final product list with prices,
+sizes and stock (B3); confirmed perfume sizes/pricing; real skincare products and photography;
 transparent logo.
 
-- [ ] Three categories exist and are extensible
-- [ ] Every published image is owner-approved and traceable to an original
-- [ ] All prices match the approved price sheet
-- [ ] Search, filter and sort verified
-- [ ] Sold-out products cannot be added to cart
-- [ ] SEO titles, descriptions, slugs, alt text and JSON-LD verified
+- [x] Three categories exist and are extensible (hair care and perfume published; skincare gated)
+- [x] Every published image is owner-approved and traceable to an original
+      (butter derivative registered in `ASSET_MANIFEST.json`)
+- [~] All prices match the approved price sheet — temporary owner-authorised previews only
+- [x] Search, filter and sort verified (search "shampoo" → 1; hair care → 6; price ascending)
+- [ ] Sold-out products cannot be added to cart — no stock field or cart exists yet
+- [~] SEO titles, descriptions, slugs and alt text verified; `Product` JSON-LD and sitemap
+      deferred until prices are confirmed
+- [x] Unknown product slugs return 404
+- [x] Search/filter/sort work without layout overflow at 360 / 390 / 1440 px
 - [ ] Owner sign-off recorded
+
+**Preview limits:** static data only — no Supabase, stock, cart or checkout. Skincare samples
+are excluded from `/shop`. Perfume sizes are unconfirmed and not displayed. No structured price
+data is emitted while prices remain temporary.
 
 ---
 

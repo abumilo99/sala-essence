@@ -44,7 +44,7 @@ operable by a non-technical owner through a secure admin dashboard.
 | 0 | Discovery, architecture, roadmap | **APPROVED** |
 | 1 | Brand system & UI foundation | **APPROVED** (22 Nov 2026) |
 | 2 | 3D / animated homepage | **AWAITING OWNER REVIEW** |
-| 3 | Catalogue | NOT STARTED |
+| 3 | Catalogue | **PREVIEW AWAITING REVIEW** |
 | 4 | Cart, checkout, WhatsApp orders | NOT STARTED |
 | 5 | Admin dashboard | NOT STARTED |
 | 6 | Reviews & testimonials | NOT STARTED |

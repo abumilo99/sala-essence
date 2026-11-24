@@ -407,5 +407,14 @@
     "sha256": "78b266b44bd3159e4ed30ee5cfdca013280643d29b8f73782c47f5f28c8e47fe",
     "derived_from": "public/products/original/perfume/IMG-20261119-WA0045.jpg",
     "note": "Crop showing only the Bade'e Al Oud Sublime bottle; original untouched."
+  },
+  {
+    "path": "public/products/processed/hair-care/hair-growth-butter-crop.jpg",
+    "bytes": 52860,
+    "width": 360,
+    "height": 485,
+    "sha256": "4e163dd87ff828c7e5abee01462c820eed3b6f5d1c757f080a3aef15dd9a4329",
+    "derived_from": "public/products/original/hair-care/IMG-20261119-WA0002.jpg",
+    "note": "Crop showing only the Hair Growth Butter jar; original untouched."
   }
 ]

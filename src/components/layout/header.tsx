@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ButtonLink } from "@/components/ui/button";
 import { navigation, site, whatsappLink } from "@/lib/site";
@@ -55,7 +56,7 @@ export function Header() {
             </span>
           </button>
 
-          <a href="#top" className="flex items-center gap-3" aria-label="SÀLÀ ESSENCE home">
+          <Link href="/" className="flex items-center gap-3" aria-label="SÀLÀ ESSENCE home">
             <Image
               src="/brand/sala-logo-black.jpg"
               alt="SÀLÀ ESSENCE"
@@ -67,18 +68,18 @@ export function Header() {
             <span className="hidden text-[0.6875rem] font-semibold uppercase tracking-[0.22em] text-muted sm:block">
               Beauty &amp; Lifestyle
             </span>
-          </a>
+          </Link>
         </div>
 
         <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex">
           {navigation.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               className="text-[0.8125rem] font-medium text-black/75 underline-offset-4 transition-colors hover:text-black hover:underline"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -106,14 +107,14 @@ export function Header() {
       >
         <nav aria-label="Mobile" className="flex flex-col">
           {navigation.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
               className="border-b border-line/70 py-3 text-sm font-medium"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
         {orderLink ? (

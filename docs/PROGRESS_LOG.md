@@ -5,6 +5,44 @@ remains open.
 
 ---
 
+
+## 2026-11-24 — Phase 3 preview: shop, product pages, search and filter
+
+**State:** PARTIAL PREVIEW — AWAITING OWNER REVIEW (database not provisioned)
+
+### Completed
+
+- Added `/shop` with category filters, text search, sort (featured, price, name), live counts,
+  empty states and a no-JS notice. Category selection is server-driven from `?category=`.
+- Added `/product/[slug]` for all 9 published preview products, statically generated, with
+  ownership/manufacturer disclosure, size (where confirmed), temporary preview price, WhatsApp
+  enquiry CTA and related products. Unknown slugs return the branded 404.
+- Navigation, header and footer now use real routes (`/shop`, `/?category`, `/#story`, …).
+- Built `src/lib/catalogue.ts` from owner-supplied product identities and photos; skincare
+  samples are data-only and excluded from the shop.
+- Processed butter crop registered in `docs/ASSET_MANIFEST.json` with `derived_from`.
+- Removed the superseded `src/lib/preview-catalogue.ts`.
+
+### Verified
+
+- `npm run build`, `npx tsc --noEmit` and `npm run lint` pass. `/shop` first-load JS 114 kB;
+  product pages 112 kB.
+- 9 products render at 360 / 390 / 1440 px with zero horizontal overflow and no broken images.
+- Search "shampoo" → 1 result; hair care filter → 6; price ascending → ₦6,500 first; unmatched
+  query shows the empty state. No console errors.
+- Product page works with JavaScript disabled: heading, price label and WhatsApp link present.
+- All 9 product slugs are statically generated; an unknown slug returns 404.
+
+### Known limitations
+
+- Catalogue is a static module, not Supabase. No stock field, no cart, no persistence.
+- All prices are temporary owner-authorised previews, labelled "Preview price"; they are not a
+  price sheet and must be replaced before launch.
+- No `Product` JSON-LD and no sitemap yet: publishing structured price data before the sheet is
+  confirmed would be misleading. Both land with the database phase.
+- Skincare remains closed; the homepage sample tiles are still placeholders, clearly labelled.
+- Perfume sizes are unconfirmed and deliberately not shown.
+
 ---
 
 ## 2026-11-22 — Phase 2: motion and ambient depth

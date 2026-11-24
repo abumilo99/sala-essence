@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { formatWhatsApp, site, whatsappLink } from "@/lib/site";
 
 export function Footer() {
@@ -31,11 +32,12 @@ export function Footer() {
         <nav aria-label="Footer">
           <h2 className="eyebrow text-brand">Explore</h2>
           <ul className="mt-5 space-y-3 text-sm text-cream/75">
-            <li><a className="hover:text-brand" href="#collections">Collections</a></li>
-            <li><a className="hover:text-brand" href="#featured">Hair care</a></li>
-            <li><a className="hover:text-brand" href="#story">Our story</a></li>
-            <li><a className="hover:text-brand" href="#delivery">Delivery &amp; ordering</a></li>
-            <li><a className="hover:text-brand" href="#contact">Contact</a></li>
+            <li><Link className="hover:text-brand" href="/shop">Shop all</Link></li>
+            <li><Link className="hover:text-brand" href="/shop?category=hair-care">Hair care</Link></li>
+            <li><Link className="hover:text-brand" href="/shop?category=perfume">Perfume</Link></li>
+            <li><Link className="hover:text-brand" href="/#story">Our story</Link></li>
+            <li><Link className="hover:text-brand" href="/#delivery">Delivery &amp; ordering</Link></li>
+            <li><Link className="hover:text-brand" href="/#contact">Contact</Link></li>
           </ul>
         </nav>
 
@@ -95,7 +97,7 @@ export function Footer() {
       <div className="border-t border-cream/10">
         <div className="container-sala flex flex-col gap-2 py-6 text-[0.6875rem] uppercase tracking-[0.16em] text-cream/45 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} SÀLÀ ESSENCE. All rights reserved.</p>
-          <p>Phase 1 design preview — not a live shop.</p>
+          <p>Design preview — not a live shop.</p>
         </div>
       </div>
     </footer>

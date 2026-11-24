@@ -44,7 +44,10 @@ SALA/
 │   ├── testimonials/original/   raw WhatsApp screenshots (PII — never served, gitignored)
 │   └── ...                      owner-supplied reference screenshots (PII — gitignored)
 ├── scripts/                asset processing and maintenance scripts
-├── src/                    application source (empty until Phase 1)
+├── src/
+│   ├── app/                routes: home, /shop, /product/[slug]
+│   ├── components/         layout, home, shop, ui, motion, three
+│   └── lib/                site config, catalogue preview data
 └── tests/                  automated tests
 ```
 

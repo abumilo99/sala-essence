@@ -148,3 +148,17 @@ The hero remains readable without JS, and a WebGL failure is invisible to the sh
 outstanding input (B1–B7, A7–A8) forward rather than treating them as resolved.
 **Consequence:** Phase 2 is presented for its own sign-off; nothing in Phase 3 starts until
 that sign-off and the Phase 3 data are supplied.
+
+### D-20 — Static preview catalogue with owner-authorised temporary prices
+**Date:** 2026-11-24 · **Status:** accepted (owner instruction)
+**Context:** The owner authorised temporary prices ("add like 3 naira... it can be changed
+later") and asked to see the catalogue being built. Supabase is not provisioned (no project
+URL/keys; local Docker unavailable), and no approved price/size/stock sheet exists.
+**Decision:** Ship the shop and product pages as a clearly-labelled preview backed by
+`src/lib/catalogue.ts`. Every price carries a visible "Preview price" label and a note that it
+may change. Skincare samples are excluded from `/shop`; perfume sizes are not shown because none
+is confirmed. No `Product` JSON-LD or sitemap is emitted while prices are unconfirmed. A WhatsApp
+enquiry CTA is used instead of cart/add-to-cart.
+**Consequence:** The owner can review the real catalogue experience now. Replacing the module
+with Supabase and the approved sheet is the remaining Phase 3 work; prices, sizes and stock are
+not launch data until then.

@@ -1,9 +1,17 @@
 import Image from "next/image";
-import { formatNaira, previewPerfumes, previewSkincare, type PreviewProduct } from "@/lib/preview-catalogue";
+import Link from "next/link";
+import {
+  formatNaira,
+  products,
+  skincareSamples,
+  type CatalogueProduct,
+} from "@/lib/catalogue";
 
-function PreviewCard({ product, kind }: { product: PreviewProduct; kind: "perfume" | "skincare" }) {
-  return (
-    <article data-reveal className="group">
+const previewPerfumes = products.filter((product) => product.category === "perfume");
+
+function PreviewCard({ product }: { product: CatalogueProduct }) {
+  const body = (
+    <>
       <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-sand">
         <Image
           src={product.image}
@@ -14,14 +22,14 @@ function PreviewCard({ product, kind }: { product: PreviewProduct; kind: "perfum
           style={product.position ? { objectPosition: product.position } : undefined}
         />
         <span className="absolute left-3 top-3 rounded-sm bg-cream/95 px-2 py-1 text-[0.5625rem] font-semibold uppercase tracking-[0.14em] text-black">
-          {product.placeholder ? "Sample" : "Curated resale"}
+          {product.sample ? "Sample" : "Curated resale"}
         </span>
       </div>
 
       <div className="mt-4">
-        {product.brand ? (
+        {product.manufacturer ? (
           <p className="text-[0.625rem] font-semibold uppercase tracking-[0.18em] text-muted">
-            {product.brand}
+            {product.manufacturer}
           </p>
         ) : null}
         <h3 className="mt-1 font-display text-lg leading-tight">{product.name}</h3>
@@ -32,10 +40,26 @@ function PreviewCard({ product, kind }: { product: PreviewProduct; kind: "perfum
             Preview price
           </span>
         </p>
-        {kind === "skincare" ? (
+        {product.sample ? (
           <p className="mt-1 text-[0.625rem] text-muted">Placeholder image — not real stock</p>
         ) : null}
       </div>
+    </>
+  );
+
+  return (
+    <article data-reveal className="group">
+      {product.sample ? (
+        <div>{body}</div>
+      ) : (
+        <Link
+          href={`/product/${product.slug}`}
+          className="block focus-visible:outline-2"
+          aria-label={`View ${product.name}`}
+        >
+          {body}
+        </Link>
+      )}
     </article>
   );
 }
@@ -65,7 +89,7 @@ export function Curated() {
         </div>
         <div className="mt-6 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3" data-reveal-group>
           {previewPerfumes.map((product) => (
-            <PreviewCard key={product.id} product={product} kind="perfume" />
+            <PreviewCard key={product.slug} product={product} />
           ))}
         </div>
 
@@ -76,8 +100,8 @@ export function Curated() {
           </span>
         </div>
         <div className="mt-6 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-5" data-reveal-group>
-          {previewSkincare.map((product) => (
-            <PreviewCard key={product.id} product={product} kind="skincare" />
+          {skincareSamples.map((product) => (
+            <PreviewCard key={product.slug} product={product} />
           ))}
         </div>
 

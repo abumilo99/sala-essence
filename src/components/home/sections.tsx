@@ -1,42 +1,10 @@
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/button";
-import { CollectionTile, ProductCard, type ProductCardData } from "@/components/home/product-card";
+import { CollectionTile, ProductCard } from "@/components/home/product-card";
+import { products as catalogueProducts } from "@/lib/catalogue";
 import { formatWhatsApp, site, whatsappLink } from "@/lib/site";
 
-const products: ProductCardData[] = [
-  {
-    name: "Hair Shampoo",
-    size: "250 ml",
-    note: "Cleanse · Nourish · Care",
-    image: "/products/original/hair-care/IMG-20261119-WA0005.jpg",
-    imageAlt: "SÀLÀ ESSENCE Hair Shampoo, 250 ml bottle",
-    position: "50% 35%",
-  },
-  {
-    name: "Leave-In Conditioner",
-    size: "250 ml",
-    note: "Detangle · Protect · Moisturize",
-    image: "/products/original/hair-care/IMG-20261119-WA0012.jpg",
-    imageAlt: "SÀLÀ ESSENCE Leave-In Conditioner, 250 ml bottle",
-    position: "50% 35%",
-  },
-  {
-    name: "Hair Growth Spray",
-    size: "250 ml",
-    note: "Moisturize · Refresh · Nourish",
-    image: "/products/original/hair-care/IMG-20261119-WA0011.jpg",
-    imageAlt: "SÀLÀ ESSENCE Hair Growth Spray, 250 ml bottle",
-    position: "50% 35%",
-  },
-  {
-    name: "Hair Growth Oil",
-    size: "50 ml",
-    note: "Nourish · Straighten · Promote growth",
-    image: "/products/original/hair-care/IMG-20261119-WA0015.jpg",
-    imageAlt: "SÀLÀ ESSENCE Hair Growth Oil, 50 ml dropper bottle",
-    position: "50% 30%",
-  },
-];
+const products = catalogueProducts.filter((product) => product.category === "hair-care");
 
 export function Collections() {
   return (
@@ -60,7 +28,7 @@ export function Collections() {
             index="01"
             title="Hair Care Solutions"
             copy="Our own line: shampoo, conditioner, leave-in, oil, spray and butter — a routine for all hair types."
-            href="#featured"
+            href="/shop?category=hair-care"
             image="/products/original/hair-care/IMG-20261119-WA0003.jpg"
             imageAlt="The SÀLÀ ESSENCE hair care range arranged together"
             tone="dark"
@@ -72,6 +40,7 @@ export function Collections() {
             copy="A curated selection sourced from external perfume houses. Original brands and packaging are preserved."
             image="/products/original/perfume/IMG-20261119-WA0057.jpg"
             imageAlt="A Lattafa Fakhar perfume bottle and its gold box"
+            href="/shop?category=perfume"
             imagePosition="50% 58%"
             tone="dark"
             label="Curated resale"
@@ -80,6 +49,7 @@ export function Collections() {
             index="03"
             title="Skincare"
             copy="A curated selection of skincare sourced from external brands, presented with their original manufacturer branding."
+            href="/shop?category=skincare"
             tone="sand"
             label="Curated resale"
           />
@@ -113,7 +83,8 @@ export function Featured() {
         </div>
 
         <p className="mt-10 text-sm text-muted">
-          Full product pages, sizes, variants and pricing arrive in the catalogue phase.
+          Prices shown are temporary previews and can change. Sizes and availability are
+          confirmed on WhatsApp.
         </p>
       </div>
     </section>

@@ -59,7 +59,7 @@ Estimates assume part-time work and are indicative, not contractual.
 
 | | |
 |---|---|
-| **Status** | NOT STARTED |
+| **Status** | IN PROGRESS — PREVIEW AWAITING REVIEW |
 | **Objectives** | Real products, real images, real prices, searchable and filterable. |
 | **Implementation** | Supabase project + migrations; seed three categories; product CRUD via admin (minimal form at this phase); image pipeline script producing derivatives pending approval; catalogue grid, category pages, search, filter, sort, pagination; product detail with gallery, variants, stock states, add-to-cart; SEO metadata, JSON-LD `Product` from verified data, sitemap, slugs; alt text. |
 | **Files** | `supabase/migrations/**`, `scripts/process-images.ts`, `src/features/catalogue/**`, `src/app/(shop)/**`, `src/lib/seo.ts` |

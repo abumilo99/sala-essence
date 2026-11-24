@@ -162,3 +162,34 @@ enquiry CTA is used instead of cart/add-to-cart.
 **Consequence:** The owner can review the real catalogue experience now. Replacing the module
 with Supabase and the approved sheet is the remaining Phase 3 work; prices, sizes and stock are
 not launch data until then.
+
+### D-21 — Phase 3 paused by owner directive; carry the data gap into Phase 4
+**Date:** 2026-11-24 · **Status:** recorded
+**Context:** The owner reviewed the Phase 3 preview, provisioned Supabase, then instructed
+"skip this for now, let move to the next" rather than supply the final price/size/stock sheet.
+**Decision:** Record the instruction as permission to pause Phase 3 data entry and start Phase 4.
+Phase 3 is **not** approved as complete: prices, stock, skincare, perfume sizes and the database
+product rows remain open. Phase 4 is built against the labelled preview catalogue and must not
+claim confirmed orders until the catalogue is real.
+**Consequence:** The cart and checkout can be reviewed now, but they remain preview-only. No
+order is treated as confirmed until the owner supplies the catalogue and the order store is
+connected.
+
+### D-22 — Minimal guest order record, created before WhatsApp opens
+**Date:** 2026-11-24 · **Status:** accepted (owner instruction)
+**Context:** The owner questioned saving orders at all, since customers have no account and do
+not pay on the site, then chose a minimal order record. The full `orders` + `order_items` +
+`order_events` design in the database document was sized for an admin dashboard and audit
+timeline that do not exist yet.
+**Decision:** Ship one `public.orders` table. Each row holds the reference, customer delivery
+details and an immutable JSONB snapshot of the items (name, size, unit price, quantity, line
+total, ownership and manufacturer), plus subtotal, delivery fee, total, status, payment status
+and an `is_preview` flag. Creation goes through a `security definer` function
+`create_order(payload jsonb)`; the public can execute it but cannot read, update or list orders.
+There is still no customer account and no payment data. The website validates the cart against
+the catalogue server-side and ignores any price sent by the browser.
+**Consequence:** The owner gets a reference, an order list (`service_role` only) and a fallback
+if a WhatsApp chat is lost, without building a dashboard first. `order_items` and
+`order_events` remain future work for the admin phase; until then the JSONB snapshot and
+`status` column are the record. The order is still only *created*: confirmation remains manual in
+WhatsApp, and every order created while the catalogue is preview data is marked `is_preview`.

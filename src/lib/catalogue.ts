@@ -261,7 +261,9 @@ export function categoryLabel(category: CategorySlug): string {
   return categories.find((item) => item.slug === category)?.label ?? category;
 }
 
-export function ownershipLabel(product: CatalogueProduct): string {
+export function ownershipLabel(
+  product: Pick<CatalogueProduct, "ownership" | "manufacturer">,
+): string {
   return product.ownership === "own_brand"
     ? "Own brand · Made by SÀLÀ ESSENCE"
     : `Curated resale${product.manufacturer ? ` · ${product.manufacturer}` : ""}`;

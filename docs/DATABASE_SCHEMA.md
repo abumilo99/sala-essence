@@ -1,8 +1,9 @@
 # SÀLÀ ESSENCE — Database Design
 
-**Engine:** PostgreSQL 15 (Supabase) · **Status:** catalogue tables applied to project
-`bejcsivuktweczfqmuri` on 24 Nov 2026. Public reads and write denial verified; no product rows
-yet. Orders, reviews and testimonials remain proposals.
+**Engine:** PostgreSQL 15 (Supabase) · **Status:** catalogue and the minimal guest order store
+applied to project `bejcsivuktweczfqmuri` on 24 Nov 2026. Public reads and write denial
+verified; no product rows yet. Reviews, testimonials and the full order-item/event tables remain
+proposals.
 **Conventions:** `snake_case`, UUID primary keys (`gen_random_uuid()`), `timestamptz` in UTC,
 money stored as **integer kobo** (₦1 = 100 kobo), soft-delete via `archived_at`.
 
@@ -19,8 +20,9 @@ categories ──< products ──< product_variants
                   │
                   └──< testimonials
 
-orders ──< order_items >── products / product_variants
-   └────< order_events
+orders              (minimal guest record; items snapshotted as JSONB)
+order_items         (future — Phase 5 admin)
+order_events        (future — Phase 5 admin)
 
 admin_users        (allowlist, 1:1 with auth.users)
 site_settings      (homepage/delivery/contact copy, key → jsonb)
@@ -127,67 +129,73 @@ selection before "Add to cart".
 
 **Rule:** public pages read only `approval_status = 'approved'`.
 
-### 2.5 `orders`
+### 2.5 `orders` — minimal guest record (applied)
+
+One row per order, created by `create_order(payload jsonb)` before WhatsApp opens. No customer
+account and no payment data.
 
 | Column | Type | Notes |
 |---|---|---|
 | id | uuid PK | |
-| reference | text UNIQUE | `SE-YYMMDD-XXXX`, generated server-side |
-| customer_name | text | |
-| phone | text | E.164-normalised |
-| address | text | |
-| city | text | |
-| state | text NULL | |
-| delivery_notes | text NULL | |
-| subtotal_kobo | integer | Server-computed |
-| delivery_fee_kobo | integer NULL | Only if an approved fee applies |
-| total_kobo | integer | subtotal + fee |
-| status | enum (see below) | default `pending_confirmation` |
-| payment_status | enum(`unpaid`,`paid_on_delivery`,`paid_transfer`) default `unpaid` | Owner-set only |
-| whatsapp_opened_at | timestamptz NULL | Best-effort client beacon, non-authoritative |
-| confirmed_at | timestamptz NULL | |
-| fulfilled_at | timestamptz NULL | |
-| cancelled_at | timestamptz NULL | |
-| cancellation_reason | text NULL | |
-| admin_notes | text NULL | Never public |
-| created_at / updated_at | timestamptz | |
+| reference | text UNIQUE | `SE-YYMMDD-XXXX`, generated inside the function |
+| customer_name | text | 2–120 chars |
+| phone | text | 7–30 chars; at least 10 digits |
+| address | text | 5–300 chars |
+| city | text | 2–100 chars |
+| state | text NULL | ≤ 100 chars |
+| notes | text NULL | ≤ 500 chars |
+| items | jsonb | Array of 1–50 item snapshots (see below) |
+| subtotal_kobo | integer | `> 0`, recomputed from the catalogue server-side |
+| delivery_fee_kobo | integer NULL | Left NULL until an approved fee exists |
+| total_kobo | integer | `subtotal + coalesce(fee, 0)` |
+| status | `order_status` | Default `pending_confirmation` |
+| payment_status | text | `unpaid` / `paid_on_delivery` / `paid_transfer`; never set by checkout |
+| is_preview | boolean | `true` while the catalogue is preview data |
+| created_at / updated_at | timestamptz | `updated_at` via `set_updated_at()` |
 
-Status enum and allowed transitions:
+Each `items` entry is an immutable snapshot:
+
+```json
+{
+  "slug": "hair-shampoo",
+  "name": "Hair Shampoo",
+  "size": "250 ml",
+  "unit_price_kobo": 850000,
+  "quantity": 2,
+  "line_total_kobo": 1700000,
+  "ownership": "own_brand",
+  "manufacturer": null
+}
+```
+
+Status enum:
 
 ```
 pending_confirmation → confirmed → processing → fulfilled
-        │                 │            │
-        └─────────────────┴────────────┴──► cancelled
+        └──────────────┴────────────┴────────────► cancelled
 ```
 
-`payment_status` is **never** set by the checkout flow. The confirmation page shows
+`payment_status` is **never** set by the checkout flow. The confirmation panel shows
 "Order created — awaiting confirmation", never "paid".
 
-Indexes: `(status, created_at desc)`, `(phone)`, full-text on `reference`, `customer_name`, `phone`.
+Indexes: `(status, created_at desc)`, `(phone)`.
 
-### 2.6 `order_items`
+The public cannot read, update or delete rows. `create_order()` is `security definer`, has
+`search_path = public, pg_temp`, and validates and recomputes every total. It returns
+`{reference, status, subtotal_kobo, created_at}` only. Prices sent by the browser are ignored.
 
-| Column | Type | Notes |
-|---|---|---|
-| id | uuid PK | |
-| order_id | uuid FK | `on delete cascade` |
-| product_id | uuid FK | `on delete restrict` |
-| variant_id | uuid FK NULL | |
-| product_name_snapshot | text | Immutable copy at purchase |
-| variant_name_snapshot | text NULL | |
-| ownership_snapshot | enum(`own_brand`,`resale`) | Preserves how the item was presented at purchase |
-| manufacturer_snapshot | text NULL | For resale items |
-| unit_price_kobo | integer | Snapshot |
-| quantity | integer | `> 0` |
-| line_total_kobo | integer | `unit × quantity` |
+### 2.6 `order_items` — future (Phase 5)
 
-Snapshots mean later price or name edits never rewrite history.
+Not applied. Normalised line items (`order_id`, `product_id`, `variant_id`, name/size/ownership/
+manufacturer snapshots, `unit_price_kobo`, `quantity`, `line_total_kobo`) become useful when the
+admin dashboard needs joins and reporting. Until then the JSONB snapshot in `orders.items` is the
+record. Splitting it later is a data migration, not a redesign.
 
-### 2.7 `order_events`
+### 2.7 `order_events` — future (Phase 5)
 
-Append-only audit trail: `order_id`, `event` (`created`,`whatsapp_opened`,`confirmed`,
-`processing`,`fulfilled`,`cancelled`,`note`), `actor` (`system`,`owner`), `note`, `created_at`.
-Powers the order timeline in the dashboard.
+Not applied. Append-only audit trail (`created`, `whatsapp_opened`, `confirmed`, `processing`,
+`fulfilled`, `cancelled`, `note`) powers the order timeline once there is an owner dashboard. The
+current `status` column is the whole state model.
 
 ### 2.8 `reviews`
 
@@ -268,15 +276,16 @@ RLS is **enabled on every table**. Default posture: deny.
 | product_variants | SELECT active, parent visible | full |
 | product_images | SELECT `approval_status='approved'` and parent visible | full |
 | product/_variant stock | read-only column exposure via view | full |
-| orders / order_items / order_events | **no access** | full |
+| orders | **no access**; INSERT only through `create_order()` | full |
+| order_items / order_events | not created yet | — |
 | reviews | SELECT `status='approved'`; INSERT through server action only | full |
 | review_images | SELECT approved only | full |
 | testimonials | SELECT `status='published'` and consent | full |
 | admin_users / site_settings writes | **no access** | full |
 | rate_limit_events | no access | full |
 
-Public order lookup (`/order/[reference]`) is served by a server route that requires the
-reference **and** the phone's last 4 digits, returns a redacted view, and rate-limits attempts.
+Public order lookup (`/order/[reference]`) is **not built**. If it is added, it must require the
+reference **and** the phone's last 4 digits, return a redacted view, and rate-limit attempts.
 
 Storage buckets:
 
@@ -294,10 +303,11 @@ Storage buckets:
 - `price_kobo > 0`, `stock_quantity >= 0`, `rating between 1 and 5`, `quantity > 0`.
 - `total_kobo = subtotal_kobo + coalesce(delivery_fee_kobo, 0)`.
 - One cover image per product (partial unique index).
-- `reference` immutable once created (trigger).
-- `order_items` immutable after insert (trigger); corrections are new orders or documented notes.
+- A public caller cannot read or update an order: `orders` is insert-only through
+  `create_order()`, and `reference` is generated inside that function.
+- Item name, size, price, ownership and manufacturer are snapshotted at creation, so later
+  catalogue edits never rewrite an order.
 - `published` testimonial requires consent + public path.
-- Deleting a product with order history is blocked (`restrict`); archive instead.
 
 ---
 

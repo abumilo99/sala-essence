@@ -3,12 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useCart } from "@/components/cart/cart-provider";
 import { ButtonLink } from "@/components/ui/button";
 import { navigation, site, whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const { count } = useCart();
   const orderLink = whatsappLink(
     "Hello SÀLÀ ESSENCE, I would like to ask about your products.",
   );
@@ -84,16 +86,35 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          {orderLink ? (
-            <ButtonLink
-              href={orderLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              size="sm"
-              className="hidden sm:inline-flex"
+          <Link
+            href="/cart"
+            aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`}
+            className="inline-flex h-10 items-center gap-2 rounded-sm border border-black/15 px-3 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] transition-colors hover:border-black"
+          >
+            <span aria-hidden="true">Cart</span>
+            <span
+              aria-hidden="true"
+              className={
+                count
+                  ? "grid min-w-5 place-items-center rounded-full bg-brand px-1.5 py-0.5 text-[0.625rem] text-black"
+                  : "grid min-w-5 place-items-center rounded-full bg-black/5 px-1.5 py-0.5 text-[0.625rem] text-black/55"
+              }
             >
-              Order on WhatsApp
-            </ButtonLink>
+              {count}
+            </span>
+          </Link>
+
+          {orderLink ? (
+            <div className="hidden sm:block">
+              <ButtonLink
+                href={orderLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                size="sm"
+              >
+                Order on WhatsApp
+              </ButtonLink>
+            </div>
           ) : (
             <span className="hidden text-xs text-muted sm:block">WhatsApp line coming soon</span>
           )}

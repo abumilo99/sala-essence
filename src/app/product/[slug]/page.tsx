@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AddToCart } from "@/components/cart/add-to-cart";
 import { ButtonLink } from "@/components/ui/button";
 import {
   categoryLabel,
@@ -106,28 +107,46 @@ export default async function ProductPage({ params }: PageProps) {
             ) : null}
           </div>
 
-          <p className="mt-5 text-[0.9375rem] leading-relaxed text-muted">{product.description}</p>
+          <div className="mt-6">
+            <AddToCart
+              product={{
+                slug: product.slug,
+                name: product.name,
+                size: product.size,
+                ownership: product.ownership,
+                manufacturer: product.manufacturer,
+                priceNaira: product.priceNaira,
+                image: product.image,
+                imageAlt: product.imageAlt,
+              }}
+            />
+          </div>
+
+          <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted">{product.description}</p>
 
           {product.sizeNote ? (
             <p className="mt-3 text-xs leading-relaxed text-muted">{product.sizeNote}</p>
           ) : null}
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-6 flex flex-wrap items-center gap-4">
             {orderLink ? (
               <ButtonLink
                 href={orderLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto"
+                variant="outline"
               >
                 Ask about this product
               </ButtonLink>
             ) : (
               <p className="text-sm text-muted">The WhatsApp line is not published yet.</p>
             )}
-            <ButtonLink href="/shop" variant="outline" className="w-full sm:w-auto">
+            <Link
+              href="/shop"
+              className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] underline underline-offset-4"
+            >
               Back to shop
-            </ButtonLink>
+            </Link>
           </div>
 
           <p className="mt-5 max-w-md text-xs leading-relaxed text-muted">

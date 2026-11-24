@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Manrope } from "next/font/google";
+import { CartProvider } from "@/components/cart/cart-provider";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import "./globals.css";
@@ -54,9 +55,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <div className="bg-brand px-4 py-2 text-center text-[0.625rem] font-semibold uppercase tracking-[0.18em] text-black">
           Design preview · Draft copy · Ordering is not live yet
         </div>
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
+        <CartProvider>
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+        </CartProvider>
       </body>
     </html>
   );

@@ -6,6 +6,62 @@ remains open.
 ---
 
 
+## 2026-11-24 — Phase 4: cart, checkout and minimal guest order record
+
+**State:** BUILT AND VERIFIED — AWAITING OWNER REVIEW (preview prices)
+
+### Completed
+
+- Added a client cart persisted in `localStorage`: `src/components/cart/cart-provider.tsx`,
+  product-page quantity/add control, `/cart` with quantity controls, remove and subtotal, and a
+  live count in the header.
+- Added `/checkout`: name, phone, address, city, optional state and notes, inline validation with
+  focus on the first error, and a disabled/"Creating order…" submitting state.
+- Applied `20261124120000_orders.sql` to `bejcsivuktweczfqmuri`: one `orders` table plus a
+  `create_order(payload jsonb)` `security definer` function (D-22). The public can create but
+  cannot read, list, update or delete orders.
+- Added `POST /api/orders`. It validates the customer and cart, re-reads every product from the
+  catalogue, recomputes all prices server-side, ignores client prices, creates the order and
+  returns the reference and WhatsApp link. The checkout then opens WhatsApp with the same
+  reference and totals.
+- Order message builder shared by the API: reference, lines with size and quantity, subtotal,
+  explicit "Delivery: confirmed by SÀLÀ ESSENCE", customer details and the preview-price note.
+
+### Verified
+
+- Anonymous `SELECT` and `INSERT` on `orders` return `42501` — no public read or write.
+- API order `SE-261124-3020`: 2 × Hair Shampoo + 1 × Hair Growth Oil → ₦23,500, matching the
+  WhatsApp text.
+- A tampered price (`priceNaira: 1`) was ignored; order `SE-261124-4169` stored ₦8,500.
+- Unknown slug → `400`; quantity 100 → `400`; invalid phone → `400`.
+- Full browser run created `SE-261124-8371` at ₦25,500 after a quantity change, showed "Order
+  created — awaiting confirmation", opened WhatsApp with the same reference, items, total and
+  customer details, and persisted the cart across a reload.
+- Validation focuses the name field; zero horizontal overflow at 360 / 390 / 1440 px; no console
+  errors. Build, typecheck and lint pass; `/cart` 115 kB, `/checkout` 111 kB first-load JS.
+
+### Known limitations
+
+- Every price is still a temporary preview price. Orders are written with `is_preview = true`
+  and must not be treated as launch sales.
+- No stock validation: the catalogue has no stock field yet, so a product that is really sold out
+  can still be ordered. Phase 3 data is the blocker.
+- No owner order dashboard. Rows can only be read with elevated access (Table Editor / SQL)
+  until Phase 5.
+- No rate limit on order creation yet. The RPC validates every field, but a determined caller can
+  create repeated rows; public form rate limiting lands with the Phase 7 security pass.
+- The `product-images` storage bucket still needs a Dashboard confirmation; the public API cannot
+  inspect bucket metadata.
+
+### Next
+
+- Remove the three test orders (`SE-261124-3020`, `SE-261124-4169`, `SE-261124-8371`).
+- Owner walkthrough of cart → checkout → WhatsApp, then Phase 4 sign-off.
+- When the approved sheet arrives: seed products, disable the preview fallback, add stock
+  states, set `is_preview = false` only for real orders, then finish Phase 3 and Phase 4.
+
+---
+
 ## 2026-11-24 — Supabase catalogue provisioned and wired
 
 **State:** DATABASE APPLIED — AWAITING APPROVED PRODUCT DATA

@@ -135,22 +135,39 @@ until approved data is entered.
 - [x] Search/filter/sort work without layout overflow at 360 / 390 / 1440 px
 - [ ] Owner sign-off recorded
 
-**Preview limits:** static data only — no Supabase, stock, cart or checkout. Skincare samples
-are excluded from `/shop`. Perfume sizes are unconfirmed and not displayed. No structured price
-data is emitted while prices remain temporary.
+**Preview limits:** shop data is still a static preview. Perfume sizes are unconfirmed and not
+displayed. No structured price data is emitted while prices remain temporary. Cart and checkout
+now exist (Phase 4) but are labelled preview-priced and do not validate stock.
 
 ---
 
 ## Phase 4 — Cart & checkout
 
-**State: NOT STARTED**
+**State: BUILT AND VERIFIED — AWAITING OWNER REVIEW** (24 November 2026)
 
-- [ ] Server rejects tampered prices and quantities
-- [ ] Order saved before WhatsApp opens
-- [ ] WhatsApp message matches the saved order exactly
-- [ ] Status language distinguishes created / WhatsApp opened / confirmed / fulfilled
-- [ ] Presentation test passed: copy shown to owner for approval
+Cart → checkout → order record → WhatsApp works end to end. Orders are stored as a minimal guest
+record (D-22); no account and no payment are involved. Every price is still a temporary preview.
+
+- [x] Server rejects tampered prices and quantities — price sent by the browser is ignored; order
+      totals come from the catalogue; unknown slugs and out-of-range quantities return `400`
+- [x] Order saved before WhatsApp opens — reference returned only after `create_order()` succeeds
+- [x] WhatsApp message matches the saved order exactly — same reference, items, quantities and
+      server subtotal
+- [~] Status language distinguishes created / WhatsApp opened / confirmed / fulfilled — the site
+      says "Order created — awaiting confirmation" and never claims payment or confirmation;
+      confirmed/fulfilled can only be set by the owner, and no dashboard exists yet
+- [ ] Sold-out products cannot be ordered — blocked: the catalogue has no stock field (Phase 3)
+- [x] Cart persists across reload; quantity controls, removal and subtotal verified
+- [x] Public cannot read, list or edit orders (`42501`); creation only through `create_order()`
+- [x] Zero horizontal overflow at 360 / 390 / 1440 px; no console errors; build/lint/typecheck pass
+- [x] Own-brand and resale labels carried into the cart, checkout summary and WhatsApp message
+- [ ] Rate limit on order creation — deferred to Phase 7; the RPC validates all fields
+- [ ] Test orders removed from the database
+- [ ] Presentation test passed: screenshots and copy shown to owner for approval
 - [ ] Owner sign-off recorded
+
+**Not launch-ready:** `is_preview = true` on every order, prices are unconfirmed, and stock is
+not checked. Phase 4 acceptance completes with the Phase 3 catalogue data.
 
 ---
 

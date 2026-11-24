@@ -116,6 +116,11 @@ the experience. Prices are temporary previews authorised by the owner and are la
 sizes and stock (B3); confirmed perfume sizes/pricing; real skincare products and photography;
 transparent logo.
 
+**Database scaffold:** `supabase/migrations/20261124090000_catalogue.sql` defines categories,
+products, variants and images with ownership constraints, public read-only RLS, the
+`product-images` bucket and category names only. It has been syntax-checked but **not applied**
+— there is no Supabase project yet.
+
 - [x] Three categories exist and are extensible (hair care and perfume published; skincare gated)
 - [x] Every published image is owner-approved and traceable to an original
       (butter derivative registered in `ASSET_MANIFEST.json`)

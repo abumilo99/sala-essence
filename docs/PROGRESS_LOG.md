@@ -6,6 +6,39 @@ remains open.
 ---
 
 
+## 2026-11-24 — Phase 3 database scaffold (not applied)
+
+**State:** WRITTEN — BLOCKED ON A SUPABASE PROJECT
+
+### Completed
+
+- Added `supabase/config.toml` and
+  `supabase/migrations/20261124090000_catalogue.sql` for the Phase 3 catalogue tables:
+  categories, products, variants and images.
+- Enforced the ownership rule in the database: resale products require a manufacturer name.
+- Added price/stock/cover-image constraints, the full-text search vector, public read-only RLS
+  policies and the public `product-images` bucket.
+- Seeded **category names only**. No product, price, stock, review or testimonial is seeded.
+
+### Verified
+
+- The migration parses cleanly with the PostgreSQL grammar (`pglast`), including every
+  constraint, policy and index.
+
+### Not verified
+
+- The migration has **not been applied** to a Postgres instance. No Supabase project exists and
+  local Docker access is denied, so RLS behaviour, storage policy creation and trigger behaviour
+  remain untested. Treat it as a scaffold, not a working database.
+
+### Next
+
+- Owner creates the Supabase project and supplies the project URL and anon key. Apply the
+  migration, seed the owner-approved products, then switch the catalogue from the static module
+  to the database and verify every Phase 3 acceptance item.
+
+---
+
 ## 2026-11-24 — Phase 3 preview: shop, product pages, search and filter
 
 **State:** PARTIAL PREVIEW — AWAITING OWNER REVIEW (database not provisioned)

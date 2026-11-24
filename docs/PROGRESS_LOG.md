@@ -6,6 +6,43 @@ remains open.
 ---
 
 
+## 2026-11-24 — Supabase catalogue provisioned and wired
+
+**State:** DATABASE APPLIED — AWAITING APPROVED PRODUCT DATA
+
+### Completed
+
+- Owner created project `bejcsivuktweczfqmuri`. URL and publishable key are in `.env.local`
+  only; no key is committed.
+- Applied `20261124090000_catalogue.sql`: categories, products, variants and images, ownership
+  constraints, public read-only RLS, the `product-images` bucket and three category rows.
+- Shop and product pages now read published products from Supabase. While the database has no
+  products they fall back to the labelled preview catalogue, so nothing empty or invented is
+  shown. Product pages revalidate every 60 seconds.
+- Approved images are read from the `product-images` public bucket; local `/products/...` paths
+  remain valid until uploads happen.
+
+### Verified
+
+- Publishable key reads the three category rows (`200`).
+- Product reads return `[]` (`200`).
+- An anonymous insert into `categories` is refused with `42501 / 401` — public writes are blocked.
+- Build, typecheck and lint pass; `/shop` still renders the 9 preview products via the fallback.
+
+### Known limitations
+
+- No product rows, prices or stock are in the database yet; the shop is still preview data.
+- The storage bucket could not be confirmed through the public API (metadata requires elevated
+  access). Confirm it in Dashboard → Storage before uploading.
+- No admin UI or import script yet; entering the approved sheet is still a developer task.
+
+### Next
+
+- Enter the owner-approved product sheet, upload approved images, confirm the shop switches to
+  database data, then re-run the Phase 3 acceptance checks.
+
+---
+
 ## 2026-11-24 — Phase 3 database scaffold (not applied)
 
 **State:** WRITTEN — BLOCKED ON A SUPABASE PROJECT

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CatalogueBrowser } from "@/components/shop/catalogue-browser";
-import { categories, shopProducts, type CategorySlug } from "@/lib/catalogue";
+import { categories, type CategorySlug } from "@/lib/catalogue";
+import { loadShopProducts } from "@/lib/catalogue-source";
 
 export const metadata: Metadata = {
   title: "Shop the catalogue",
@@ -21,6 +22,7 @@ export default async function ShopPage({
   const { category } = await searchParams;
   const initialCategory = parseCategory(category);
   const active = categories.find((item) => item.slug === initialCategory);
+  const products = await loadShopProducts();
 
   return (
     <div className="pb-20 md:pb-28">
@@ -66,7 +68,7 @@ export default async function ShopPage({
           </p>
         </noscript>
 
-        <CatalogueBrowser products={shopProducts} initialCategory={initialCategory ?? "all"} />
+        <CatalogueBrowser products={products} initialCategory={initialCategory ?? "all"} />
 
         <div className="mt-16 border-t border-line pt-8">
           <p className="max-w-2xl text-xs leading-relaxed text-muted">

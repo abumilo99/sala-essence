@@ -6,14 +6,15 @@ import { ButtonLink } from "@/components/ui/button";
 import {
   categoryLabel,
   formatNaira,
-  getProduct,
   ownershipLabel,
-  products,
   shopProducts,
 } from "@/lib/catalogue";
+import { loadProduct, loadShopProducts } from "@/lib/catalogue-source";
 import { site, whatsappLink } from "@/lib/site";
 
 type PageProps = { params: Promise<{ slug: string }> };
+
+export const revalidate = 60;
 
 export function generateStaticParams() {
   return shopProducts.map((product) => ({ slug: product.slug }));
@@ -21,7 +22,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const product = await loadProduct(slug);
   if (!product) return { title: "Product not found" };
 
   return {
@@ -37,10 +38,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ProductPage({ params }: PageProps) {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const product = await loadProduct(slug);
   if (!product) notFound();
 
-  const related = products
+  const related = (await loadShopProducts())
     .filter((item) => item.category === product.category && item.slug !== product.slug)
     .slice(0, 3);
 

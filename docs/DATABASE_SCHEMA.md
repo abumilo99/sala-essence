@@ -1,8 +1,8 @@
 # SÀLÀ ESSENCE — Database Design
 
-**Engine:** PostgreSQL 15 (Supabase) · **Status:** catalogue tables implemented in
-`supabase/migrations/20261124090000_catalogue.sql` (24 Nov 2026); not yet applied to a live
-project. Orders, reviews and testimonials remain proposals.
+**Engine:** PostgreSQL 15 (Supabase) · **Status:** catalogue tables applied to project
+`bejcsivuktweczfqmuri` on 24 Nov 2026. Public reads and write denial verified; no product rows
+yet. Orders, reviews and testimonials remain proposals.
 **Conventions:** `snake_case`, UUID primary keys (`gen_random_uuid()`), `timestamptz` in UTC,
 money stored as **integer kobo** (₦1 = 100 kobo), soft-delete via `archived_at`.
 

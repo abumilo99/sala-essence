@@ -116,10 +116,12 @@ the experience. Prices are temporary previews authorised by the owner and are la
 sizes and stock (B3); confirmed perfume sizes/pricing; real skincare products and photography;
 transparent logo.
 
-**Database scaffold:** `supabase/migrations/20261124090000_catalogue.sql` defines categories,
-products, variants and images with ownership constraints, public read-only RLS, the
-`product-images` bucket and category names only. It has been syntax-checked but **not applied**
-— there is no Supabase project yet.
+**Database:** project `bejcsivuktweczfqmuri` is provisioned. The migration
+`20261124090000_catalogue.sql` is applied: categories, products, variants and images exist with
+ownership constraints and public read-only RLS. Verified: three category rows are readable with
+the publishable key, product reads return an empty list, and an anonymous insert is refused
+(`42501`). No products are seeded — the shop still falls back to the labelled preview catalogue
+until approved data is entered.
 
 - [x] Three categories exist and are extensible (hair care and perfume published; skincare gated)
 - [x] Every published image is owner-approved and traceable to an original

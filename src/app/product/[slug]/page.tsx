@@ -8,6 +8,8 @@ import {
   categoryLabel,
   formatNaira,
   ownershipLabel,
+  priceDetail,
+  priceLabel,
   shopProducts,
 } from "@/lib/catalogue";
 import { loadProduct, loadShopProducts } from "@/lib/catalogue-source";
@@ -98,7 +100,7 @@ export default async function ProductPage({ params }: PageProps) {
           <div className="mt-7 flex flex-wrap items-baseline gap-x-3 gap-y-2 border-y border-line py-5">
             <p className="text-2xl font-semibold">{formatNaira(product.priceNaira)}</p>
             <span className="rounded-sm bg-brand px-2 py-1 text-[0.5625rem] font-semibold uppercase tracking-[0.14em] text-black">
-              Preview price
+              {priceLabel(product)}
             </span>
             {product.size ? (
               <span className="text-xs uppercase tracking-[0.14em] text-muted">
@@ -124,8 +126,16 @@ export default async function ProductPage({ params }: PageProps) {
 
           <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted">{product.description}</p>
 
+          {product.imageNote ? (
+            <p className="mt-3 text-xs leading-relaxed text-muted">{product.imageNote}</p>
+          ) : null}
+
           {product.sizeNote ? (
             <p className="mt-3 text-xs leading-relaxed text-muted">{product.sizeNote}</p>
+          ) : null}
+
+          {priceDetail(product) ? (
+            <p className="mt-3 text-xs leading-relaxed text-muted">{priceDetail(product)}</p>
           ) : null}
 
           <div className="mt-6 flex flex-wrap items-center gap-4">
@@ -150,9 +160,8 @@ export default async function ProductPage({ params }: PageProps) {
           </div>
 
           <p className="mt-5 max-w-md text-xs leading-relaxed text-muted">
-            This price is a temporary preview and may change. Opening WhatsApp does not place or
-            confirm an order — SÀLÀ ESSENCE confirms availability, delivery and payment with you
-            directly.
+            The final price, availability, delivery and payment are confirmed with you on
+            WhatsApp. Opening WhatsApp does not place or confirm an order.
           </p>
 
           <dl className="mt-8 space-y-3 border-t border-line pt-6 text-xs">
@@ -216,7 +225,7 @@ export default async function ProductPage({ params }: PageProps) {
                 <p className="mt-1 flex items-baseline gap-2 text-sm font-semibold">
                   {formatNaira(item.priceNaira)}
                   <span className="text-[0.5625rem] font-normal uppercase tracking-[0.14em] text-muted">
-                    Preview price
+                    {priceLabel(item)}
                   </span>
                 </p>
               </Link>

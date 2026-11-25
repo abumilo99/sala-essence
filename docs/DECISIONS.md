@@ -193,3 +193,45 @@ if a WhatsApp chat is lost, without building a dashboard first. `order_items` an
 `order_events` remain future work for the admin phase; until then the JSONB snapshot and
 `status` column are the record. The order is still only *created*: confirmation remains manual in
 WhatsApp, and every order created while the catalogue is preview data is marked `is_preview`.
+
+### D-23 — Skincare is resale, never an own-brand line
+**Date:** 2026-11-24 · **Status:** accepted (owner instruction)
+**Context:** The owner clarified "skincare is not her brand". The brief already placed skincare
+with perfume as sourced stock, but the preview sample tiles could be read as SÀLÀ ESSENCE
+products, and the launch scope (A7) is still unanswered.
+**Decision:** Every skincare product is `ownership = resale` and requires the real
+`manufacturer_name`. Its original brand, packaging and name are preserved; it is never described
+as made or developed by SÀLÀ ESSENCE, never uses own-brand copy, and never appears under an
+"our line" label. No skincare product launches until the real product, manufacturer, price,
+size (if any), stock and photo are supplied. The five sample entries stay excluded from the
+shop and are never presented as stock.
+**Consequence:** Skincare can be shown only as "Curated resale · {manufacturer}". The category
+stays gated until real stock exists; the samples remain layout placeholders only.
+
+### D-24 — Perfume sizes are not collected or displayed
+**Date:** 2026-11-24 · **Status:** accepted (owner instruction)
+**Context:** The owner stated that perfume size information is not needed. Earlier reviews kept
+asking for 50/100 ml confirmation because the bottles were not documented.
+**Decision:** Do not request, store or display a size for perfume products. `size_label` remains
+optional in the database; perfume cards, product pages, cart lines, order snapshots and the
+WhatsApp message omit size entirely and show no "size missing" note. This removes perfume sizes
+from the open items recorded in D-21.
+**Consequence:** The perfume data sheet needs only name, manufacturer, price, stock and an
+approved photo. Hair care still needs its real sizes, where the 50/100 ml oil and 250 g/250 ml
+butter conflicts remain open.
+
+### D-25 — Researched reference prices are labelled, never presented as confirmed
+**Date:** 2026-11-25 · **Status:** accepted (owner authorisation)
+**Context:** The owner supplied a real hair-care price list and asked for perfume and skincare
+prices to be researched and added. The owner has not confirmed those researched figures as
+selling prices, and Nigerian retail prices vary widely between sellers.
+**Decision:** Add a `priceSource` field to every product: `owner_list`, `reference` or `preview`.
+Hair care uses the owner's list and is labelled **Confirmed price**. Perfume and skincare use
+researched mid-market figures and are labelled **Reference price · to be confirmed**. Every
+reference figure records its observed range, sources and research date in
+`docs/PRICE_RESEARCH.md`. The product page explains the source in plain language; cart and
+checkout state that the final total is confirmed on WhatsApp. A researched price never replaces
+an owner-confirmed one and is never described as final.
+**Consequence:** The shop can show real prices now without misrepresenting them. The owner still
+has to confirm or replace every perfume and skincare reference. Stock remains unknown, so no
+product claims availability.

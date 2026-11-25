@@ -1,5 +1,89 @@
 [
   {
+    "path": "private/owner-details.jpg",
+    "bytes": 90178,
+    "width": 606,
+    "height": 1280,
+    "sha256": "33dfd6fa88f2bb493d9b0ee3018072e5b4b2002f3091eeeb713da2a45bb6f925"
+  },
+  {
+    "path": "private/owner/price-list-2026-11-24.jpg",
+    "bytes": 75638,
+    "width": 720,
+    "height": 1280,
+    "sha256": "2fe2ab0c35bd234cb41dbe1d6fb7d868e66cba532f80558554c7c13e60b85a9f"
+  },
+  {
+    "path": "private/testimonials/original/IMG-20261119-WA0018.jpg",
+    "bytes": 115243,
+    "width": 1030,
+    "height": 1280,
+    "sha256": "dc330d9bab3dec1b9963006d598289b52b18e90879f7db6ae6f7b2ffb6fb9590"
+  },
+  {
+    "path": "private/testimonials/original/IMG-20261119-WA0019.jpg",
+    "bytes": 80032,
+    "width": 590,
+    "height": 1280,
+    "sha256": "f9e4ca35e60ac3595ade9db7d0155fde0d9dd216a5db9866ea4a3e537c7b16d1"
+  },
+  {
+    "path": "private/testimonials/original/IMG-20261119-WA0020.jpg",
+    "bytes": 120384,
+    "width": 590,
+    "height": 1280,
+    "sha256": "b5046932c584255c3ef7820b60559b7eed691c21cdcd0dc47a3b61ad2903006f"
+  },
+  {
+    "path": "private/testimonials/original/IMG-20261119-WA0021.jpg",
+    "bytes": 85271,
+    "width": 590,
+    "height": 1280,
+    "sha256": "47ea58e601afd9b049058e3296dda866059308844d603c8de29dd433848cd668"
+  },
+  {
+    "path": "private/testimonials/original/IMG-20261119-WA0022.jpg",
+    "bytes": 96545,
+    "width": 590,
+    "height": 1280,
+    "sha256": "d0084757babb89b12156d9cd0d7be9af08a773d763dc09036d45af0442a66a2e"
+  },
+  {
+    "path": "private/testimonials/original/IMG-20261119-WA0023.jpg",
+    "bytes": 57921,
+    "width": 590,
+    "height": 1280,
+    "sha256": "65303d58d255a204a543bc2f35abfc6d58fd04672070e9b1f62ae649e2249d5a"
+  },
+  {
+    "path": "private/testimonials/original/IMG-20261119-WA0024.jpg",
+    "bytes": 130394,
+    "width": 686,
+    "height": 1280,
+    "sha256": "7310097a60d55d8fa808476473a804b8f6bdd48adf4b6e31d57a2f6b7c4cdc1c"
+  },
+  {
+    "path": "private/testimonials/original/IMG-20261119-WA0025.jpg",
+    "bytes": 101718,
+    "width": 590,
+    "height": 1280,
+    "sha256": "80e679a3594efb7dfbdc1c53bf8d53fd137691250a5026ac9f016ee53981327c"
+  },
+  {
+    "path": "private/testimonials/original/IMG-20261119-WA0026.jpg",
+    "bytes": 55723,
+    "width": 590,
+    "height": 1280,
+    "sha256": "e70d0bfe9d38f49c7a456f67437bf58219900c10a8cd94d5e74042b76045659a"
+  },
+  {
+    "path": "private/whatsapp-catalog-reference.jpg",
+    "bytes": 107317,
+    "width": 606,
+    "height": 1280,
+    "sha256": "58462a79553e6182dc0fd673c048e8d91d91da5495ea0a1ec47e6188abe158ee"
+  },
+  {
     "path": "public/brand/sala-logo-black.jpg",
     "bytes": 45226,
     "width": 591,
@@ -168,83 +252,6 @@
     "sha256": "c17d44b0ba7f363bf5195da8f7f9abd2c682604871851a8d1343134d2fc8ba69"
   },
   {
-    "path": "private/owner-details.jpg",
-    "bytes": 90178,
-    "width": 606,
-    "height": 1280,
-    "sha256": "33dfd6fa88f2bb493d9b0ee3018072e5b4b2002f3091eeeb713da2a45bb6f925"
-  },
-  {
-    "path": "private/whatsapp-catalog-reference.jpg",
-    "bytes": 107317,
-    "width": 606,
-    "height": 1280,
-    "sha256": "58462a79553e6182dc0fd673c048e8d91d91da5495ea0a1ec47e6188abe158ee"
-  },
-  {
-    "path": "private/testimonials/original/IMG-20261119-WA0018.jpg",
-    "bytes": 115243,
-    "width": 1030,
-    "height": 1280,
-    "sha256": "dc330d9bab3dec1b9963006d598289b52b18e90879f7db6ae6f7b2ffb6fb9590"
-  },
-  {
-    "path": "private/testimonials/original/IMG-20261119-WA0019.jpg",
-    "bytes": 80032,
-    "width": 590,
-    "height": 1280,
-    "sha256": "f9e4ca35e60ac3595ade9db7d0155fde0d9dd216a5db9866ea4a3e537c7b16d1"
-  },
-  {
-    "path": "private/testimonials/original/IMG-20261119-WA0020.jpg",
-    "bytes": 120384,
-    "width": 590,
-    "height": 1280,
-    "sha256": "b5046932c584255c3ef7820b60559b7eed691c21cdcd0dc47a3b61ad2903006f"
-  },
-  {
-    "path": "private/testimonials/original/IMG-20261119-WA0021.jpg",
-    "bytes": 85271,
-    "width": 590,
-    "height": 1280,
-    "sha256": "47ea58e601afd9b049058e3296dda866059308844d603c8de29dd433848cd668"
-  },
-  {
-    "path": "private/testimonials/original/IMG-20261119-WA0022.jpg",
-    "bytes": 96545,
-    "width": 590,
-    "height": 1280,
-    "sha256": "d0084757babb89b12156d9cd0d7be9af08a773d763dc09036d45af0442a66a2e"
-  },
-  {
-    "path": "private/testimonials/original/IMG-20261119-WA0023.jpg",
-    "bytes": 57921,
-    "width": 590,
-    "height": 1280,
-    "sha256": "65303d58d255a204a543bc2f35abfc6d58fd04672070e9b1f62ae649e2249d5a"
-  },
-  {
-    "path": "private/testimonials/original/IMG-20261119-WA0024.jpg",
-    "bytes": 130394,
-    "width": 686,
-    "height": 1280,
-    "sha256": "7310097a60d55d8fa808476473a804b8f6bdd48adf4b6e31d57a2f6b7c4cdc1c"
-  },
-  {
-    "path": "private/testimonials/original/IMG-20261119-WA0025.jpg",
-    "bytes": 101718,
-    "width": 590,
-    "height": 1280,
-    "sha256": "80e679a3594efb7dfbdc1c53bf8d53fd137691250a5026ac9f016ee53981327c"
-  },
-  {
-    "path": "private/testimonials/original/IMG-20261119-WA0026.jpg",
-    "bytes": 55723,
-    "width": 590,
-    "height": 1280,
-    "sha256": "e70d0bfe9d38f49c7a456f67437bf58219900c10a8cd94d5e74042b76045659a"
-  },
-  {
     "path": "public/products/original/perfume/IMG-20261119-WA0045.jpg",
     "bytes": 70642,
     "width": 960,
@@ -350,6 +357,41 @@
     "sha256": "31b2789036de4b4ed5372c9805b892bbea5435830b33f3cd0736270aefd5f934"
   },
   {
+    "path": "public/products/original/skincare/skincare.jpg",
+    "bytes": 73254,
+    "width": 680,
+    "height": 680,
+    "sha256": "0203c037c5768bd9b2381fd1eca68f7fae43f81603eae29a03b97b2ef5357f01"
+  },
+  {
+    "path": "public/products/original/skincare/skincare2.jpg",
+    "bytes": 43470,
+    "width": 680,
+    "height": 680,
+    "sha256": "fbb9fd2508282884dfc474ff43027713899859ffdcf0359d8224915801eb358d"
+  },
+  {
+    "path": "public/products/original/skincare/skincare3.jpg",
+    "bytes": 72704,
+    "width": 680,
+    "height": 680,
+    "sha256": "cef22fade79357be67fd5dde6a580e34e1c5b3b6769375f2fbb4b6ee8051c9d4"
+  },
+  {
+    "path": "public/products/original/skincare/skincare4.jpg",
+    "bytes": 71279,
+    "width": 680,
+    "height": 680,
+    "sha256": "55f3f88e625ecad01a1b969b1b222d1baeee2f6a6b0c122a7d1427b90d954f12"
+  },
+  {
+    "path": "public/products/original/skincare/skincare5.jpg",
+    "bytes": 41864,
+    "width": 680,
+    "height": 680,
+    "sha256": "211ecc60ea401b66d5c4c56a500959f053f9381968e0b0f51954b8a1a7b69f41"
+  },
+  {
     "path": "public/products/placeholder/skincare/0Q23V7QFR8.jpg",
     "bytes": 426211,
     "width": 960,
@@ -400,6 +442,15 @@
     "source": "StockSnap.io"
   },
   {
+    "path": "public/products/processed/hair-care/hair-growth-butter-crop.jpg",
+    "bytes": 52860,
+    "width": 360,
+    "height": 485,
+    "sha256": "4e163dd87ff828c7e5abee01462c820eed3b6f5d1c757f080a3aef15dd9a4329",
+    "derived_from": "public/products/original/hair-care/IMG-20261119-WA0002.jpg",
+    "note": "Crop showing only the Hair Growth Butter jar; original untouched."
+  },
+  {
     "path": "public/products/processed/perfume/badee-al-oud-sublime-crop.jpg",
     "bytes": 63722,
     "width": 460,
@@ -409,12 +460,101 @@
     "note": "Crop showing only the Bade'e Al Oud Sublime bottle; original untouched."
   },
   {
-    "path": "public/products/processed/hair-care/hair-growth-butter-crop.jpg",
-    "bytes": 52860,
-    "width": 360,
-    "height": 485,
-    "sha256": "4e163dd87ff828c7e5abee01462c820eed3b6f5d1c757f080a3aef15dd9a4329",
-    "derived_from": "public/products/original/hair-care/IMG-20261119-WA0002.jpg",
-    "note": "Crop showing only the Hair Growth Butter jar; original untouched."
+    "path": "public/products/processed/skincare/advanced-korean-skin-body-lotion.jpg",
+    "bytes": 109289,
+    "width": 600,
+    "height": 1000,
+    "sha256": "b78b20df5505918c7a2ebda73e30a8fdb30f09f381964fc6d286dd6330a50fb3"
+  },
+  {
+    "path": "public/products/processed/skincare/advanced-korean-skin-body-wash.jpg",
+    "bytes": 58306,
+    "width": 600,
+    "height": 1000,
+    "sha256": "22477f6b762b1d4fe875a65098f675d95caa496f7dfa802e319af389f9c455d3"
+  },
+  {
+    "path": "public/products/processed/skincare/estelin-b5-ceramide-serum.jpg",
+    "bytes": 80533,
+    "width": 600,
+    "height": 1000,
+    "sha256": "4b15b6aa170512ec098398e70aa8e2f755c32402a42afb61d65512930a345e76"
+  },
+  {
+    "path": "public/products/processed/skincare/estelin-ceramide-centella-cream.jpg",
+    "bytes": 90117,
+    "width": 600,
+    "height": 1000,
+    "sha256": "55e8714c31a2442dd5d233bdb2fa56c93866a5d685ab4107ce62c6788ab1cc97"
+  },
+  {
+    "path": "public/products/processed/skincare/estelin-ceramide-centella-toner.jpg",
+    "bytes": 118587,
+    "width": 600,
+    "height": 1000,
+    "sha256": "49506fbcf82605a6403c72e9ec72a189d42acc8d060edde01d15e70d44b94d99"
+  },
+  {
+    "path": "public/products/processed/skincare/estelin-retinol-fullerene-cream.jpg",
+    "bytes": 90204,
+    "width": 600,
+    "height": 1000,
+    "sha256": "1de2160d87bb22c693f90ccea5f08aa3928021d7dc82eab68fec2bd4bd226779"
+  },
+  {
+    "path": "public/products/processed/skincare/estelin-retinol-fullerene-serum.jpg",
+    "bytes": 88005,
+    "width": 600,
+    "height": 1000,
+    "sha256": "84b44cc53e06c996732b5241fd421871efa8825a543a7cfa1badfdf537bfbeab"
+  },
+  {
+    "path": "public/products/processed/skincare/estelin-retinol-fullerene-toner.jpg",
+    "bytes": 113383,
+    "width": 600,
+    "height": 1000,
+    "sha256": "cb74875fb316721c2aae61daf819b9fc147bb5d71f186bb12f90b7dc6e2ddbb4"
+  },
+  {
+    "path": "public/products/processed/skincare/estelin-turmeric-vitamin-c-cream.jpg",
+    "bytes": 95217,
+    "width": 600,
+    "height": 1000,
+    "sha256": "2987d7f3a3e4df5dce0173a1bd2b7f7ef1e7b98b4e1c12711b529388a4252a76"
+  },
+  {
+    "path": "public/products/processed/skincare/estelin-turmeric-vitamin-c-serum.jpg",
+    "bytes": 87575,
+    "width": 600,
+    "height": 1000,
+    "sha256": "472c3f540b9f9fc82e5cecbbe81030d472af8e7e2332a05c9f2731dac4b533e6"
+  },
+  {
+    "path": "public/products/processed/skincare/estelin-turmeric-vitamin-c-toner.jpg",
+    "bytes": 122353,
+    "width": 600,
+    "height": 1000,
+    "sha256": "850baf5da18ae652d69c54fb3b9e7d465eab329dd4734023ea77c853a6da9e44"
+  },
+  {
+    "path": "public/products/processed/skincare/face-facts-ceramide-serum.jpg",
+    "bytes": 67196,
+    "width": 600,
+    "height": 1000,
+    "sha256": "8b85e2ec39d96a3fc57939fd26133f7ec10173433dc71da7f3f12c1fc71cc770"
+  },
+  {
+    "path": "public/products/processed/skincare/face-facts-oil-control-cleanser.jpg",
+    "bytes": 47329,
+    "width": 600,
+    "height": 1000,
+    "sha256": "a7b1d6ab9a9bbb2eac9c214500e6b19d6536f27087a4a4430a451402c9b303b6"
+  },
+  {
+    "path": "public/products/processed/skincare/face-facts-oil-control-gel-cream.jpg",
+    "bytes": 95275,
+    "width": 600,
+    "height": 1000,
+    "sha256": "47a82260b2b548e9c8b8a9be1b0a2356106c5dda1b3b824dd9f766e0b2044f19"
   }
 ]

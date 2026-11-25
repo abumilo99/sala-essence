@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import {
   categories,
   formatNaira,
+  priceLabel,
   type CatalogueProduct,
   type CategorySlug,
 } from "@/lib/catalogue";
@@ -56,7 +57,7 @@ function ProductTile({ product }: { product: CatalogueProduct }) {
         <p className="mt-3 flex items-baseline gap-2 text-sm font-semibold">
           {formatNaira(product.priceNaira)}
           <span className="text-[0.5625rem] font-normal uppercase tracking-[0.14em] text-muted">
-            Preview price
+            {priceLabel(product)}
           </span>
         </p>
       </div>

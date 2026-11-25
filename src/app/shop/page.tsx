@@ -7,7 +7,7 @@ import { loadShopProducts } from "@/lib/catalogue-source";
 export const metadata: Metadata = {
   title: "Shop the catalogue",
   description:
-    "Browse SÀLÀ ESSENCE hair care, made in our own line, alongside curated perfume. Preview prices are temporary and every order is confirmed on WhatsApp.",
+    "Browse SÀLÀ ESSENCE hair care, made in our own line, alongside curated perfume and skincare. Every order and final price is confirmed on WhatsApp.",
 };
 
 function parseCategory(value: string | undefined): CategorySlug | undefined {
@@ -49,11 +49,12 @@ export default async function ShopPage({
               <p className="max-w-md text-sm leading-relaxed text-muted">
                 {active
                   ? active.copy
-                  : "Our own hair care line, plus perfume curated from external houses. Each product states whether SÀLÀ ESSENCE makes it or resells it."}
+                  : "Our own hair care line, plus perfume and skincare curated from external brands. Each product states whether SÀLÀ ESSENCE makes it or resells it."}
               </p>
               <p className="mt-4 max-w-md border-l-2 border-brand pl-4 text-xs leading-relaxed text-muted">
-                Prices shown are temporary previews and can change. Sizes and availability are
-                confirmed on WhatsApp before an order is agreed.
+                Hair care prices are confirmed by the owner. Perfume and skincare prices are
+                researched references; the final price and availability are confirmed on
+                WhatsApp before an order is agreed.
               </p>
             </div>
           </div>

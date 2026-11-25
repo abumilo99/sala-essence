@@ -78,6 +78,7 @@ function mapRow(row: ProductRow): CatalogueProduct | null {
     note: row.short_description,
     description: row.description,
     priceNaira: Math.round(row.price_kobo / 100),
+    priceSource: "owner_list",
     image: publicImageUrl(cover.storage_path),
     imageAlt: cover.alt_text || row.name,
   };

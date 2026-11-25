@@ -50,6 +50,9 @@ export function Collections() {
             title="Skincare"
             copy="A curated selection of skincare sourced from external brands, presented with their original manufacturer branding."
             href="/shop?category=skincare"
+            image="/products/original/skincare/skincare.jpg"
+            imageAlt="Estelin Turmeric + Vitamin C toner, cream and serum range"
+            imagePosition="50% 55%"
             tone="sand"
             label="Curated resale"
           />
@@ -83,8 +86,8 @@ export function Featured() {
         </div>
 
         <p className="mt-10 text-sm text-muted">
-          Prices shown are temporary previews and can change. Sizes and availability are
-          confirmed on WhatsApp.
+          Hair care prices are taken from the owner&apos;s current price list. Sizes and
+          availability are confirmed on WhatsApp.
         </p>
       </div>
     </section>

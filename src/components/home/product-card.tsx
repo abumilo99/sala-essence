@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { formatNaira } from "@/lib/catalogue";
+import { formatNaira, priceLabel } from "@/lib/catalogue";
 import { cn } from "@/lib/cn";
 
 export type ProductCardData = {
@@ -9,6 +9,7 @@ export type ProductCardData = {
   size?: string;
   note: string;
   priceNaira: number;
+  priceSource?: "owner_list" | "reference" | "preview";
   image: string;
   imageAlt: string;
   position?: string;
@@ -52,7 +53,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
       <p className="mt-3 flex items-baseline gap-2 text-sm font-semibold">
         {formatNaira(product.priceNaira)}
         <span className="text-[0.5625rem] font-normal uppercase tracking-[0.14em] text-muted">
-          Preview price
+          {priceLabel(product)}
         </span>
       </p>
     </article>

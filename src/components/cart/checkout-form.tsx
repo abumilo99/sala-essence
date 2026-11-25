@@ -295,8 +295,8 @@ export function CheckoutForm() {
 
         <p className="mt-4 max-w-md text-xs leading-relaxed text-muted">
           Your order record is created here, then your details open in WhatsApp for confirmation.
-          No payment is taken on this site. Prices remain preview prices until the owner confirms
-          them.
+          No payment is taken on this site. Some prices are researched references; the final
+          total is confirmed with the owner on WhatsApp.
         </p>
       </form>
 

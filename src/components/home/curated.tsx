@@ -2,12 +2,21 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   formatNaira,
+  priceLabel,
   products,
-  skincareSamples,
   type CatalogueProduct,
 } from "@/lib/catalogue";
 
 const previewPerfumes = products.filter((product) => product.category === "perfume");
+const skincareSelection = [
+  "estelin-turmeric-vitamin-c-cream",
+  "estelin-ceramide-centella-toner",
+  "estelin-retinol-fullerene-serum",
+  "advanced-korean-skin-body-wash",
+  "face-facts-oil-control-cleanser",
+]
+  .map((slug) => products.find((product) => product.slug === slug))
+  .filter((product): product is CatalogueProduct => Boolean(product));
 
 function PreviewCard({ product }: { product: CatalogueProduct }) {
   const body = (
@@ -37,7 +46,7 @@ function PreviewCard({ product }: { product: CatalogueProduct }) {
         <p className="mt-3 flex items-baseline gap-2 text-sm font-semibold">
           {formatNaira(product.priceNaira)}
           <span className="text-[0.5625rem] font-normal uppercase tracking-[0.14em] text-muted">
-            Preview price
+            {priceLabel(product)}
           </span>
         </p>
         {product.sample ? (
@@ -96,22 +105,21 @@ export function Curated() {
         <div className="mt-16 flex items-center justify-between gap-4 border-t border-line pt-6">
           <h3 className="font-display text-2xl">Skincare selection</h3>
           <span className="text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-muted">
-            Opening soon
+            {skincareSelection.length} shown
           </span>
         </div>
         <div className="mt-6 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-5" data-reveal-group>
-          {skincareSamples.map((product) => (
+          {skincareSelection.map((product) => (
             <PreviewCard key={product.slug} product={product} />
           ))}
         </div>
 
         <div data-reveal className="mt-12 rounded-sm border border-line bg-sand/50 p-5">
           <p className="text-xs leading-relaxed text-muted">
-            <strong className="font-semibold text-black">Preview data.</strong> Perfume prices are
-            placeholders pending the owner&apos;s price list. Skincare entries and imagery are
-            samples used to show the layout — they are not real stock and are removed before
-            launch. Product names, stock and prices will be entered and approved in the owner
-            dashboard.
+            <strong className="font-semibold text-black">Reference prices.</strong> Perfume and
+            skincare prices are researched from Nigerian retail listings, not confirmed by the
+            owner. Stock, the final price and delivery are confirmed on WhatsApp before payment.
+            Skincare is resale stock; original brands and packaging are preserved.
           </p>
         </div>
       </div>

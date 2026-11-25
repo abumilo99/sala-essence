@@ -74,8 +74,9 @@ Consistent nouns: **bag** (not cart/basket mixed), **order**, **delivery**.
 |---|---|---|
 | Brand story | **MISSING** | 150–300 words, or bullet facts to draft from |
 | Product names | Partial (pack labels) | Final names and spelling |
-| Prices | Partial (catalogue screenshot) | Confirmed price list |
-| Sizes/variants | Inconsistent | Confirm 50/100 ml oil, 250 g/250 ml butter |
+| Prices | Partial | Hair care confirmed from the owner's list; perfume and skincare references await confirmation (`docs/PRICE_RESEARCH.md`) |
+| Sizes/variants | Partial | Hair care sizes confirmed from pack labels; AKS lotion and two toner sizes unconfirmed; perfume sizes not required (D-24) |
+| Skincare products | Partial | 14 real resale products added; individual photos and the third AKS bottle still missing |
 | Descriptions | **MISSING** | Approve drafted text per product |
 | Ingredients | **MISSING** | Publish or omit |
 | Usage instructions | Partial (shampoo back label) | Approve per product |
@@ -83,7 +84,7 @@ Consistent nouns: **bag** (not cart/basket mixed), **order**, **delivery**.
 | Payment method | **MISSING** | Transfer / cash on delivery / both |
 | Returns policy | **MISSING** | Optional |
 | Testimonial consent | **MISSING** | Written permission + selection |
-| TikTok URL | **MISSING** | Full handle |
+| TikTok URL | **SUPPLIED** (24 Nov 2026) | `https://www.tiktok.com/@sala_essence` |
 
 No copy will be written around a guess. Missing facts appear as visible gaps in the draft deck,
 never as plausible-sounding filler.

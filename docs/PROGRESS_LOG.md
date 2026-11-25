@@ -5,6 +5,95 @@ remains open.
 
 ---
 
+## 2026-11-25 — Real hair-care prices, researched perfume/skincare references, skincare catalogue
+
+**State:** CATALOGUE DATA ADDED — stock, descriptions and individual photos still missing
+
+### Completed
+
+- Transcribed the owner's hair-care price list (`price.jpg`) into the catalogue. Prices are
+  marked `owner_list` and display as **Confirmed price**. Sizes were corrected from the pack
+  labels: shampoo 250 ml, deep conditioner 250 ml, leave-in 250 g, spray 100 ml, oil 50 ml,
+  butter 250 g.
+- Added `priceSource` (`owner_list` / `reference` / `preview`) and a `priceLabel` /
+  `priceDetail` helper. Shop cards, product pages, the home page and related-product cards now
+  show the correct label instead of a blanket "Preview price".
+- Researched perfume and skincare prices and recorded the observed ranges, sources and date in
+  `docs/PRICE_RESEARCH.md`. Perfume and skincare display **Reference price · to be confirmed**;
+  the product page explains that the final price is confirmed on WhatsApp.
+- Added 14 real skincare products from the owner's five photos: Estelin Turmeric + Vitamin C,
+  Estelin B5 Ceramide + Centella, Estelin Retinol + Fullerene, Advanced Korean Skin body wash
+  and body lotion, and three Face Facts products. All are `ownership: resale` with their real
+  manufacturer and original branding.
+- Copied the owner's price list and five skincare photos into the project immutably
+  (`private/owner/`, `public/products/original/skincare/`), generated 14 labelled 4:5 framing
+  crops under `public/products/processed/skincare/`, and registered every file with checksums
+  and dimensions in `docs/ASSET_MANIFEST.json`.
+- Updated the home page skincare section, collection tile and the checkout note to match the
+  new data. Skincare no longer says "Opening soon".
+
+### Verified
+
+- `npm run typecheck` and `npm run lint` pass.
+- Skincare sample entries remain excluded from `/shop`; no sample image is presented as stock.
+- Every skincare card is labelled "Curated resale" and carries its manufacturer name.
+- Perfume entries still have no size field, so no size is displayed anywhere.
+
+### Not done
+
+- No stock quantity, low-stock rule or availability state exists for any product.
+- Product descriptions are still generic; the owner has not approved per-product copy,
+  ingredients or usage instructions.
+- Each skincare item uses a registered framing crop of its range photo. Individual product
+  photos are pending, and the third 250 ml Advanced Korean Skin bottle is not listed because its
+  name could not be read.
+- The 100 ml hair oil, hair mask and five sets are not listed: prices exist, but photos (and, for
+  the sets, contents) are missing.
+- Perfume and skincare reference prices are not confirmed by the owner.
+
+### Next
+
+- Owner confirms or replaces the reference prices and confirms stock for every product.
+- Owner supplies individual skincare photos, the missing hair-care photos and the set contents.
+
+---
+
+
+## 2026-11-24 — Owner scope corrections: skincare resale, perfume sizes dropped, TikTok added
+
+**State:** RECORDED — no product data or stock has been added
+
+### Completed
+
+- Recorded D-23: skincare is resale only, never an own-brand line. It must carry its real
+  manufacturer, keep original branding and never be described as made by SÀLÀ ESSENCE.
+- Recorded D-24: perfume sizes are not collected or displayed. Perfume cards, pages, cart lines,
+  order snapshots and the WhatsApp message omit size with no "missing size" note.
+- Added the owner-supplied TikTok profile `https://www.tiktok.com/@sala_essence` to `.env.local`
+  and the environment template. The footer now renders the link when the variable is set.
+- Updated the Phase 3 blocker list and content plan to remove perfume sizes and to describe
+  skincare correctly as resale.
+
+### Verified
+
+- The catalogue already stores every skincare sample as `ownership: "resale"` and never labels
+  it as SÀLÀ ESSENCE's own line; the samples remain excluded from `/shop`.
+- Perfume entries have no `size` field, so the existing product page and order message already
+  omit it.
+- Footer TikTok link renders from the configured URL; build, typecheck and lint pass.
+
+### Not done
+
+- No skincare or perfume product data, price, stock or photo was added. Skincare stays gated.
+- Hair care size conflicts (oil 50/100 ml, butter 250 g/250 ml) remain open.
+- Prices remain temporary previews; the approved product sheet (B3) is still missing.
+
+### Next
+
+- Owner reviews the Phase 4 cart flow, then supplies the approved product sheet and delivery
+  policy so Phases 3 and 4 can be completed.
+
+---
 
 ## 2026-11-24 — Phase 4: cart, checkout and minimal guest order record
 

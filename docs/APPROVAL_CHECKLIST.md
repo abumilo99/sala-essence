@@ -106,15 +106,19 @@ after the page is idle, so mobile first-load JS stays at 114 kB.
 
 ## Phase 3 — Catalogue
 
-**State: PARTIAL PREVIEW — AWAITING OWNER REVIEW** (24 November 2026)
+**State: PARTIAL — REAL PRICES AND SKINCARE ADDED, AWAITING OWNER REVIEW** (25 November 2026)
 
 The shop and product pages are live against a static catalogue module so the owner can review
-the experience. Prices are temporary previews authorised by the owner and are labelled
-"Preview price" everywhere. Nothing is connected to a database yet.
+the experience. Hair-care prices now come from the owner's price list and are labelled
+"Confirmed price". Perfume and skincare prices are researched references, labelled "Reference
+price · to be confirmed" and sourced in `docs/PRICE_RESEARCH.md`. Nothing is seeded into the
+database yet.
 
-**Still blocked until:** Phase 2 sign-off; Supabase project; the final product list with prices,
-sizes and stock (B3); confirmed perfume sizes/pricing; real skincare products and photography;
-transparent logo.
+**Still blocked until:** Phase 2 sign-off; stock quantities and availability rules (B3);
+approved per-product descriptions, ingredients and usage; individual skincare photos (each item
+currently uses a framing crop of its range photo); the third Advanced Korean Skin bottle; photos
+for the 100 ml oil, hair mask and five sets, plus the set contents; owner confirmation of every
+reference price; transparent logo. Perfume sizes are not required (D-24).
 
 **Database:** project `bejcsivuktweczfqmuri` is provisioned. The migration
 `20261124090000_catalogue.sql` is applied: categories, products, variants and images exist with
@@ -123,21 +127,28 @@ the publishable key, product reads return an empty list, and an anonymous insert
 (`42501`). No products are seeded — the shop still falls back to the labelled preview catalogue
 until approved data is entered.
 
-- [x] Three categories exist and are extensible (hair care and perfume published; skincare gated)
+- [x] Three categories exist and are extensible (hair care, perfume and skincare published)
+- [x] Ownership rule recorded: hair care is SÀLÀ ESSENCE's own line; perfume and skincare are
+      resale and never attributed to the brand (D-17, D-23)
 - [x] Every published image is owner-approved and traceable to an original
       (butter derivative registered in `ASSET_MANIFEST.json`)
-- [~] All prices match the approved price sheet — temporary owner-authorised previews only
+- [~] All prices match the approved price sheet — hair care confirmed from the owner's list;
+      perfume and skincare are researched references awaiting owner confirmation
+- [x] Reference prices recorded with observed ranges, sources and research date
+      (`docs/PRICE_RESEARCH.md`)
 - [x] Search, filter and sort verified (search "shampoo" → 1; hair care → 6; price ascending)
 - [ ] Sold-out products cannot be added to cart — no stock field or cart exists yet
 - [~] SEO titles, descriptions, slugs and alt text verified; `Product` JSON-LD and sitemap
-      deferred until prices are confirmed
+      deferred until all prices are confirmed
 - [x] Unknown product slugs return 404
 - [x] Search/filter/sort work without layout overflow at 360 / 390 / 1440 px
 - [ ] Owner sign-off recorded
 
-**Preview limits:** shop data is still a static preview. Perfume sizes are unconfirmed and not
-displayed. No structured price data is emitted while prices remain temporary. Cart and checkout
-now exist (Phase 4) but are labelled preview-priced and do not validate stock.
+**Current limits:** shop data is a static catalogue. Hair-care prices are confirmed by the
+owner; perfume and skincare prices are references and must be confirmed on WhatsApp. Skincare
+samples are excluded from `/shop` and are never presented as stock. Perfume sizes are not
+collected or displayed (D-24). No structured price data is emitted while reference prices
+remain unconfirmed. Cart and checkout exist (Phase 4) but do not validate stock.
 
 ---
 

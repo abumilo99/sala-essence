@@ -97,21 +97,23 @@ export default function FeedbackPage() {
         </section>
 
         <section className="container-sala pt-14 md:pt-20">
-          <div className="columns-1 gap-5 md:columns-2 [&>figure]:mb-5">
+          <div className="columns-1 gap-8 md:columns-2 md:gap-12 [&>figure]:mb-8 md:[&>figure]:mb-12">
             {buyerFeedback.map((item, index) => (
               <figure
                 key={item.image}
                 className="break-inside-avoid overflow-hidden rounded-sm border border-line bg-cream"
               >
-                <Image
-                  src={item.image}
-                  alt={item.alt}
-                  width={item.width}
-                  height={item.height}
-                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  className="h-auto w-full"
-                  loading={index < 3 ? "eager" : "lazy"}
-                />
+                <div className="p-3">
+                  <Image
+                    src={item.image}
+                    alt={item.alt}
+                    width={item.width}
+                    height={item.height}
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className="h-auto w-full rounded-sm"
+                    loading={index < 3 ? "eager" : "lazy"}
+                  />
+                </div>
                 <figcaption className="border-t border-line p-5">
                   <p className="font-display text-xl leading-none">{item.name}</p>
                   {item.nameNote ? (

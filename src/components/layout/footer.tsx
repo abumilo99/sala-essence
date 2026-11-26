@@ -106,7 +106,7 @@ export function Footer() {
               rel="noopener noreferrer"
               className="underline underline-offset-4 hover:text-brand"
             >
-              abumilo.name.ng
+              abumilo
             </a>
           </p>
           <p>Ilorin · Lagos · Nationwide delivery</p>

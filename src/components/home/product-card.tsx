@@ -9,7 +9,9 @@ export type ProductCardData = {
   size?: string;
   note: string;
   priceNaira: number;
-  priceSource?: "owner_list" | "reference" | "preview";
+  priceSource?: "owner_list" | "reference";
+  ownership: "own_brand" | "resale";
+  manufacturer?: string;
   image: string;
   imageAlt: string;
   position?: string;
@@ -33,12 +35,17 @@ export function ProductCard({ product }: { product: ProductCardData }) {
             style={product.position ? { objectPosition: product.position } : undefined}
           />
           <span className="absolute left-3 top-3 rounded-sm bg-cream/95 px-2.5 py-1 text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-black">
-            Own line
+            {product.ownership === "own_brand" ? "Own line" : "Curated resale"}
           </span>
         </div>
         <div className="mt-4 flex items-start justify-between gap-4">
           <div>
-            <h3 className="font-display text-xl leading-tight group-hover:underline group-hover:underline-offset-4">
+            {product.ownership === "resale" && product.manufacturer ? (
+              <p className="text-[0.625rem] font-semibold uppercase tracking-[0.18em] text-muted">
+                {product.manufacturer}
+              </p>
+            ) : null}
+            <h3 className="mt-1 font-display text-xl leading-tight group-hover:underline group-hover:underline-offset-4">
               {product.name}
             </h3>
             <p className="mt-1 text-xs text-muted">{product.note}</p>
@@ -129,7 +136,7 @@ export function CollectionTile({
             {copy}
           </p>
           <span className="mt-5 inline-flex items-center gap-2 text-[0.6875rem] font-semibold uppercase tracking-[0.18em]">
-            {href ? "View the range" : "Collection preview"}
+            {href ? "View the range" : "View collection"}
             <span aria-hidden="true">→</span>
           </span>
         </div>

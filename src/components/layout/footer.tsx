@@ -22,7 +22,7 @@ export function Footer() {
             />
           </div>
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-cream/65">
-            Our own hair care, plus curated perfume and skincare — delivered across Nigeria.
+            Our own hair care, plus curated perfume and skincare, delivered across Nigeria.
           </p>
           <p className="mt-6 text-[0.6875rem] uppercase tracking-[0.2em] text-brand">
             Beauty &amp; Lifestyle
@@ -33,8 +33,9 @@ export function Footer() {
           <h2 className="eyebrow text-brand">Explore</h2>
           <ul className="mt-5 space-y-3 text-sm text-cream/75">
             <li><Link className="hover:text-brand" href="/shop">Shop all</Link></li>
-            <li><Link className="hover:text-brand" href="/shop?category=hair-care">Hair care</Link></li>
-            <li><Link className="hover:text-brand" href="/shop?category=perfume">Perfume</Link></li>
+            <li><Link className="hover:text-brand" href="/hair-care">Hair care</Link></li>
+            <li><Link className="hover:text-brand" href="/perfume">Perfume</Link></li>
+            <li><Link className="hover:text-brand" href="/skincare">Skincare</Link></li>
             <li><Link className="hover:text-brand" href="/#story">Our story</Link></li>
             <li><Link className="hover:text-brand" href="/#delivery">Delivery &amp; ordering</Link></li>
             <li><Link className="hover:text-brand" href="/#contact">Contact</Link></li>
@@ -56,7 +57,7 @@ export function Footer() {
                 </a>
               </li>
             ) : (
-              <li className="text-cream/50">WhatsApp line to be published</li>
+              <li className="text-cream/65">WhatsApp line to be published</li>
             )}
             {site.contactEmail ? (
               <li>
@@ -88,16 +89,16 @@ export function Footer() {
               </li>
             ) : null}
           </ul>
-          <p className="mt-6 text-xs leading-relaxed text-cream/45">
+          <p className="mt-6 text-xs leading-relaxed text-cream/70">
             {site.locations.join(" · ")}
           </p>
         </div>
       </div>
 
       <div className="border-t border-cream/10">
-        <div className="container-sala flex flex-col gap-2 py-6 text-[0.6875rem] uppercase tracking-[0.16em] text-cream/45 sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-sala flex flex-col gap-2 py-6 text-[0.6875rem] uppercase tracking-[0.16em] text-cream/70 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} SÀLÀ ESSENCE. All rights reserved.</p>
-          <p>Design preview — not a live shop.</p>
+          <p>Ilorin · Lagos · Nationwide delivery</p>
         </div>
       </div>
     </footer>

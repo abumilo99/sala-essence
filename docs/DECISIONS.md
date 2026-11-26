@@ -235,3 +235,19 @@ an owner-confirmed one and is never described as final.
 **Consequence:** The shop can show real prices now without misrepresenting them. The owner still
 has to confirm or replace every perfume and skincare reference. Stock remains unknown, so no
 product claims availability.
+
+### D-26 — SEO targets are honest and structured data follows the price source
+**Date:** 2026-11-26 · **Status:** accepted
+**Context:** The owner asked the site to rank for phrases such as "haircare", "hair solution",
+"hair food", "sala essence", "best haircare in Nigeria", "Ilorin" and "Lagos". Some of those
+phrases either imply a superlative the brand cannot evidence or use product terms the owner has
+not adopted.
+**Decision:** Target each phrase on the page where it is factually supportable. "Best haircare
+in Nigeria" is answered as a buying-guidance FAQ, never claimed in a title or headline. "Hair
+food" is explained honestly: the range does not use it as a product name, and the butter and oil
+are named as the richest products. Location phrases are supported by the owner-supplied Ilorin
+and Lagos service locations. Structured data emits a `Product` `Offer` and price only for
+`owner_list` prices; reference-priced products emit no offer and no availability. No review,
+rating or superlative markup is published.
+**Consequence:** The site can rank for the requested themes without making unverified claims.
+The owner still needs to set the production domain and submit the sitemap before launch.

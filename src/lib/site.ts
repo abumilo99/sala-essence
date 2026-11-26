@@ -9,6 +9,19 @@
 const rawWhatsApp = process.env.NEXT_PUBLIC_BUSINESS_WHATSAPP?.trim() ?? "";
 const whatsappDigits = rawWhatsApp.replace(/[^\d]/g, "");
 
+/**
+ * Canonical origin for the public site. Set NEXT_PUBLIC_SITE_URL to the real
+ * domain in production; the localhost fallback is only for local builds.
+ */
+export const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000"
+).replace(/\/+$/, "");
+
+/** Turns a site-relative path into an absolute URL for metadata and JSON-LD. */
+export function absoluteUrl(path = "/"): string {
+  return new URL(path, `${siteUrl}/`).toString();
+}
+
 export const site = {
   name: "SÀLÀ ESSENCE",
   shortName: "SÀLÀ",
@@ -38,9 +51,9 @@ export function whatsappLink(message?: string): string | null {
 
 export const navigation = [
   { label: "Shop all", href: "/shop" },
-  { label: "Hair care", href: "/shop?category=hair-care" },
-  { label: "Perfume", href: "/shop?category=perfume" },
+  { label: "Hair care", href: "/hair-care" },
+  { label: "Perfume", href: "/perfume" },
+  { label: "Skincare", href: "/skincare" },
   { label: "Our story", href: "/#story" },
-  { label: "Delivery", href: "/#delivery" },
   { label: "Contact", href: "/#contact" },
 ] as const;

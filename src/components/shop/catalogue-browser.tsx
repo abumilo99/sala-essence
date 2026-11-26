@@ -18,7 +18,7 @@ const sortOptions: { value: SortKey; label: string }[] = [
   { value: "featured", label: "Featured order" },
   { value: "price-asc", label: "Price: low to high" },
   { value: "price-desc", label: "Price: high to low" },
-  { value: "name", label: "Name: A–Z" },
+  { value: "name", label: "Name: A to Z" },
 ];
 
 function ProductTile({ product }: { product: CatalogueProduct }) {
@@ -185,26 +185,20 @@ export function CatalogueBrowser({
         </div>
       ) : (
         <div className="mt-8 rounded-sm border border-line bg-white/40 p-8">
-          <p className="font-display text-2xl">
-            {category === "skincare" ? "Skincare is not open yet" : "No products match"}
-          </p>
+          <p className="font-display text-2xl">No products match</p>
           <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">
-            {category === "skincare"
-              ? "The skincare catalogue opens when real products and owner-approved photography are supplied. The sample images on the homepage are not stock and are not shown here."
-              : "Try a different search or category."}
+            Try a different search or category.
           </p>
-          {category === "skincare" ? null : (
-            <button
-              type="button"
-              onClick={() => {
-                setQuery("");
-                setCategory("all");
-              }}
-              className="mt-5 text-[0.6875rem] font-semibold uppercase tracking-[0.16em] underline underline-offset-4"
-            >
-              Clear filters
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => {
+              setQuery("");
+              setCategory("all");
+            }}
+            className="mt-5 text-[0.6875rem] font-semibold uppercase tracking-[0.16em] underline underline-offset-4"
+          >
+            Clear filters
+          </button>
         </div>
       )}
     </div>

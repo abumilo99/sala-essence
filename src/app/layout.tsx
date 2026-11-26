@@ -3,6 +3,9 @@ import { Instrument_Serif, Manrope } from "next/font/google";
 import { CartProvider } from "@/components/cart/cart-provider";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { JsonLd } from "@/components/seo/json-ld";
+import { organizationSchema, websiteSchema } from "@/lib/structured-data";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -20,19 +23,60 @@ const instrument = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "SÀLÀ ESSENCE — Hair Care, Perfume & Skincare",
+    default: "SÀLÀ ESSENCE | Hair Care, Perfume and Skincare in Nigeria",
     template: "%s | SÀLÀ ESSENCE",
   },
   description:
-    "SÀLÀ ESSENCE makes its own hair care line and curates perfume and skincare, with nationwide delivery across Nigeria.",
-  robots: { index: false, follow: false },
+    "SÀLÀ ESSENCE makes its own hair care line in Nigeria, with shampoo, deep conditioner, leave-in, growth oil, growth spray and hair butter. Curated perfume and skincare are resold with their original branding. Order on WhatsApp for delivery across Nigeria, including Ilorin and Lagos.",
+  keywords: [
+    "SÀLÀ ESSENCE",
+    "Sala Essence",
+    "hair care Nigeria",
+    "haircare Nigeria",
+    "hair care products Nigeria",
+    "hair solution",
+    "hair food",
+    "hair products Ilorin",
+    "hair products Lagos",
+    "perfume Nigeria",
+    "skincare Nigeria",
+  ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: "SÀLÀ ESSENCE — Hair Care, Perfume & Skincare",
-    description:
-      "Hair care solutions, perfumes and skincare from SÀLÀ ESSENCE, with nationwide delivery across Nigeria.",
     type: "website",
+    locale: "en_NG",
+    url: "/",
+    siteName: "SÀLÀ ESSENCE",
+    title: "SÀLÀ ESSENCE | Hair Care, Perfume and Skincare in Nigeria",
+    description:
+      "Our own hair care line, plus curated perfume and skincare, with delivery across Nigeria. Order on WhatsApp.",
+    images: [
+      {
+        url: "/brand/sala-logo-yellow.jpg",
+        width: 1280,
+        height: 1280,
+        alt: "SÀLÀ ESSENCE logo on brand yellow",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "SÀLÀ ESSENCE | Hair Care, Perfume and Skincare in Nigeria",
+    description:
+      "Our own hair care line, plus curated perfume and skincare, with delivery across Nigeria.",
+    images: ["/brand/sala-logo-yellow.jpg"],
   },
 };
 
@@ -52,9 +96,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to content
         </a>
-        <div className="bg-brand px-4 py-2 text-center text-[0.625rem] font-semibold uppercase tracking-[0.18em] text-black">
-          Design preview · Draft copy · Ordering is not live yet
-        </div>
+        <JsonLd data={[organizationSchema(), websiteSchema()]} />
         <CartProvider>
           <Header />
           <main id="main">{children}</main>

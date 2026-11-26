@@ -27,8 +27,8 @@ export function Collections() {
           <CollectionTile
             index="01"
             title="Hair Care Solutions"
-            copy="Our own line: shampoo, conditioner, leave-in, oil, spray and butter — a routine for all hair types."
-            href="/shop?category=hair-care"
+            copy="Our own line: shampoo, conditioner, leave-in, oil, spray and butter, a routine for all hair types."
+            href="/hair-care"
             image="/products/original/hair-care/IMG-20261119-WA0003.jpg"
             imageAlt="The SÀLÀ ESSENCE hair care range arranged together"
             tone="dark"
@@ -40,7 +40,7 @@ export function Collections() {
             copy="A curated selection sourced from external perfume houses. Original brands and packaging are preserved."
             image="/products/original/perfume/IMG-20261119-WA0057.jpg"
             imageAlt="A Lattafa Fakhar perfume bottle and its gold box"
-            href="/shop?category=perfume"
+            href="/perfume"
             imagePosition="50% 58%"
             tone="dark"
             label="Curated resale"
@@ -49,7 +49,7 @@ export function Collections() {
             index="03"
             title="Skincare"
             copy="A curated selection of skincare sourced from external brands, presented with their original manufacturer branding."
-            href="/shop?category=skincare"
+            href="/skincare"
             image="/products/original/skincare/skincare.jpg"
             imageAlt="Estelin Turmeric + Vitamin C toner, cream and serum range"
             imagePosition="50% 55%"
@@ -118,7 +118,7 @@ export function Story() {
           </h2>
           <div className="mt-6 space-y-4 text-[0.9375rem] leading-relaxed text-muted">
             <p>
-              SÀLÀ ESSENCE is a beauty and lifestyle brand. Our own line is hair care — made for
+              SÀLÀ ESSENCE is a beauty and lifestyle brand. Our own line is hair care, made for
               HIM &amp; HER and for all hair types, with a routine that moves from cleansing to
               conditioning to daily care. We also curate perfumes and skincare from external
               brands, and present those products with their original branding.
@@ -128,9 +128,6 @@ export function Story() {
               directly on WhatsApp so that every order is confirmed by a real person.
             </p>
           </div>
-          <p className="mt-6 border-l-2 border-brand pl-4 text-xs leading-relaxed text-muted">
-            Draft copy — the owner&apos;s approved brand story replaces this text before launch.
-          </p>
         </div>
       </div>
     </section>
@@ -145,7 +142,7 @@ export function Highlights() {
     },
     {
       title: "Made for HIM & HER",
-      copy: "The hair care range is made for all hair types — a shared routine, not a gendered one.",
+      copy: "The hair care range is made for all hair types, a shared routine, not a gendered one.",
     },
     {
       title: "Order on WhatsApp",
@@ -196,12 +193,12 @@ export function Delivery() {
               Simple to order. Confirmed by a person.
             </h2>
             <p className="mt-5 max-w-md text-[0.9375rem] leading-relaxed text-muted">
-              Orders are placed through WhatsApp. Opening WhatsApp does not confirm an order —
-              it is confirmed when SÀLÀ ESSENCE replies and agrees the details with you.
+              Orders are placed through WhatsApp. Opening WhatsApp does not confirm an order. It
+              is confirmed when SÀLÀ ESSENCE replies and agrees the details with you.
             </p>
             <p className="mt-4 max-w-md text-xs leading-relaxed text-muted">
-              Delivery fees, timelines and payment details are pending owner approval and will be
-              published before launch.
+              Delivery fees, timelines and payment details are confirmed on WhatsApp before you
+              pay.
             </p>
           </div>
 

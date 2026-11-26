@@ -5,6 +5,57 @@ remains open.
 
 ---
 
+## 2026-11-26 — Cleanup pass and SEO launch layer
+
+**State:** CLEANUP DONE — SEO FOUNDATION LIVE IN THE LOCAL BUILD
+
+### Completed
+
+- Removed everything that should not appear on the public site: the `/design-system` page, the
+  five placeholder skincare images, the sample product entries, the "Design preview" banner and
+  footer line, the draft brand-story note, the "pending owner approval" delivery note, and every
+  remaining "Preview price" / "preview cart" / "Opening soon" string in visible copy.
+- Replaced all em dashes in rendered copy with plain punctuation. The only `—` left in the
+  repository are in historical docs, not in the site.
+- Renamed the internal fallback catalogue and price-source types so no "preview" terminology
+  remains in a code path that can reach the browser.
+- Added canonical category landing pages: `/hair-care`, `/perfume` and `/skincare`. Each has
+  factual category copy, a server-rendered product grid, delivery information for Ilorin, Lagos
+  and nationwide, and a short FAQ.
+- Targeted the requested search themes honestly: "haircare", "hair solution" and "hair food" on
+  `/hair-care`; Ilorin and Lagos in the delivery copy and footer; perfume and skincare on their
+  own pages. "Best haircare in Nigeria" is answered as buying guidance, not claimed.
+- Added `sitemap.xml` and `robots.txt`, canonical URLs, keywords, Open Graph and Twitter cards.
+  Cart and checkout are `noindex, follow`; `/shop?category=...` canonicalises to `/shop`.
+- Added structured data: `Organization`, `WebSite`, `BreadcrumbList`, `ItemList`, `FAQPage` and
+  `Product`. A `Product` `Offer` with a price is emitted only for owner-confirmed hair care;
+  perfume and skincare publish no offer and no availability.
+- Fixed resale attribution on catalogue cards: the product card badge now reads "Curated
+  resale" and names the manufacturer instead of the old hard-coded "Own line".
+- Raised footer contrast to meet WCAG AA.
+- Recorded the SEO approach in `docs/SEO.md` and D-26 in `docs/DECISIONS.md`.
+
+### Verified
+
+- `npm run typecheck`, `npm run lint` and `npm run build` pass.
+- All public routes return `200`; unknown product slugs still return `404`.
+- JSON-LD parses and matches the visible FAQ content.
+- No horizontal overflow at 360, 390, 768, 1024, 1280 or 1440 px on the home, category, shop and
+  product pages.
+- axe-core WCAG 2.1 A/AA finds no violations on `/`, `/hair-care`, `/perfume`, `/skincare`,
+  `/shop`, a product page, `/cart` or `/checkout`.
+- No browser console or page errors.
+
+### Not done
+
+- `NEXT_PUBLIC_SITE_URL` is still `http://localhost:3000`, so canonicals and the sitemap point at
+  localhost. It must be set to the real domain before launch.
+- No Search Console or analytics verification has been added.
+- Stock, approved descriptions, individual skincare photos and owner confirmation of reference
+  prices remain open.
+
+---
+
 ## 2026-11-25 — Real hair-care prices, researched perfume/skincare references, skincare catalogue
 
 **State:** CATALOGUE DATA ADDED — stock, descriptions and individual photos still missing

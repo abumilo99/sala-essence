@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Your cart",
   description:
     "Review the products in your SÀLÀ ESSENCE cart, then send the order on WhatsApp for confirmation.",
+  robots: { index: false, follow: true },
 };
 
 export default function CartPage() {

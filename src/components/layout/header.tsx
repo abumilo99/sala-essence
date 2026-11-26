@@ -73,7 +73,7 @@ export function Header() {
           </Link>
         </div>
 
-        <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-5 xl:flex">
           {navigation.map((item) => (
             <Link
               key={item.href}
@@ -124,7 +124,7 @@ export function Header() {
       <div
         id="mobile-nav"
         hidden={!open}
-        className="border-t border-line bg-cream px-5 pb-6 pt-4 lg:hidden"
+        className="border-t border-line bg-cream px-5 pb-6 pt-4 xl:hidden"
       >
         <nav aria-label="Mobile" className="flex flex-col">
           {navigation.map((item) => (

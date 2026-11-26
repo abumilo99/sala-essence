@@ -31,8 +31,8 @@ export function buildOrderMessage({
     `Ref: ${reference}`,
     "",
     ...items.map((item, index) => {
-      const size = item.size ? ` — ${item.size}` : "";
-      return `${index + 1}. ${item.name}${size} — ×${item.quantity} — ${formatNaira(
+      const size = item.size ? `, ${item.size}` : "";
+      return `${index + 1}. ${item.name}${size}, ×${item.quantity}, ${formatNaira(
         lineTotal(item),
       )} (${ownershipLabel(item)})`;
     }),

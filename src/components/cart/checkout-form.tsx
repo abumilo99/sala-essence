@@ -43,7 +43,7 @@ function validate(fields: Fields): Errors {
 
   if (fields.name.trim().length < 2) errors.name = "Enter your full name.";
   if (phoneDigits.length < 10 || phoneDigits.length > 15) {
-    errors.phone = "Enter a phone number with 10–15 digits.";
+    errors.phone = "Enter a phone number with 10 to 15 digits.";
   }
   if (fields.address.trim().length < 5) errors.address = "Enter your delivery address.";
   if (fields.city.trim().length < 2) errors.city = "Enter your city.";
@@ -336,7 +336,7 @@ export function CheckoutForm() {
         {prepared ? (
           <div className="mt-6 border-t border-line pt-5">
             <p className="text-xs uppercase tracking-[0.14em] text-muted">Status</p>
-            <p className="mt-1 text-sm font-semibold">Order created — awaiting confirmation</p>
+            <p className="mt-1 text-sm font-semibold">Order created, awaiting confirmation</p>
             <p className="mt-3 text-xs uppercase tracking-[0.14em] text-muted">Order reference</p>
             <p className="mt-1 font-mono text-sm font-semibold">{prepared.reference}</p>
             <p className="mt-3 text-xs leading-relaxed text-muted">

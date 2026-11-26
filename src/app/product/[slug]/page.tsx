@@ -6,6 +6,7 @@ import { AddToCart } from "@/components/cart/add-to-cart";
 import { ButtonLink } from "@/components/ui/button";
 import {
   categoryLabel,
+  categoryPaths,
   formatNaira,
   ownershipLabel,
   priceDetail,
@@ -13,7 +14,9 @@ import {
   shopProducts,
 } from "@/lib/catalogue";
 import { loadProduct, loadShopProducts } from "@/lib/catalogue-source";
+import { JsonLd } from "@/components/seo/json-ld";
 import { site, whatsappLink } from "@/lib/site";
+import { breadcrumbSchema, productSchema } from "@/lib/structured-data";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -26,15 +29,37 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const product = await loadProduct(slug);
-  if (!product) return { title: "Product not found" };
+  if (!product) return { title: "Product not found", robots: { index: false, follow: true } };
+
+  const path = `/product/${product.slug}`;
+  const description =
+    product.ownership === "own_brand"
+      ? `${product.description} Price confirmed by the owner. Order on WhatsApp with delivery across Nigeria.`
+      : `${product.description} Reference price only; the final price is confirmed on WhatsApp.`;
 
   return {
     title: product.name,
-    description: product.description,
+    description,
+    keywords: [
+      product.name,
+      product.manufacturer ?? site.name,
+      categoryLabel(product.category),
+      "Nigeria",
+      "Ilorin",
+      "Lagos",
+    ].filter(Boolean),
+    alternates: { canonical: path },
     openGraph: {
       title: `${product.name} | ${site.name}`,
-      description: product.description,
+      description,
+      url: path,
       images: [{ url: product.image, alt: product.imageAlt }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${product.name} | ${site.name}`,
+      description,
+      images: [product.image],
     },
   };
 }
@@ -56,6 +81,17 @@ export default async function ProductPage({ params }: PageProps) {
 
   return (
     <div className="pb-20 md:pb-28">
+      <JsonLd
+        data={[
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Shop", path: "/shop" },
+            { name: categoryLabel(product.category), path: categoryPaths[product.category] },
+            { name: product.name, path: `/product/${product.slug}` },
+          ]),
+          productSchema(product),
+        ]}
+      />
       <div className="container-sala pt-8 md:pt-10">
         <nav aria-label="Breadcrumb" className="text-[0.6875rem] uppercase tracking-[0.16em] text-muted">
           <Link href="/" className="underline-offset-4 hover:text-black hover:underline">
@@ -67,7 +103,7 @@ export default async function ProductPage({ params }: PageProps) {
           </Link>
           <span aria-hidden="true"> / </span>
           <Link
-            href={`/shop?category=${product.category}`}
+            href={categoryPaths[product.category]}
             className="underline-offset-4 hover:text-black hover:underline"
           >
             {categoryLabel(product.category)}
@@ -169,7 +205,7 @@ export default async function ProductPage({ params }: PageProps) {
               <dt className="w-28 shrink-0 uppercase tracking-[0.14em] text-muted">Sold by</dt>
               <dd className="font-medium">
                 {product.ownership === "own_brand"
-                  ? "SÀLÀ ESSENCE — our own line"
+                  ? "SÀLÀ ESSENCE, our own line"
                   : "SÀLÀ ESSENCE, as a reseller"}
               </dd>
             </div>
@@ -194,7 +230,7 @@ export default async function ProductPage({ params }: PageProps) {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <h2 className="font-display text-3xl md:text-4xl">More {categoryLabel(product.category).toLowerCase()}</h2>
             <Link
-              href={`/shop?category=${product.category}`}
+              href={categoryPaths[product.category]}
               className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] underline underline-offset-4"
             >
               View the collection

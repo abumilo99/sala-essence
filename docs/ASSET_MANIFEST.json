@@ -392,56 +392,6 @@
     "sha256": "211ecc60ea401b66d5c4c56a500959f053f9381968e0b0f51954b8a1a7b69f41"
   },
   {
-    "path": "public/products/placeholder/skincare/0Q23V7QFR8.jpg",
-    "bytes": 426211,
-    "width": 960,
-    "height": 640,
-    "sha256": "fc8acd65956dd9fc1b02a16e72c167739e5b500b8b02154cb4aabdb92f0021b8",
-    "placeholder": true,
-    "license": "CC0-1.0",
-    "source": "StockSnap.io"
-  },
-  {
-    "path": "public/products/placeholder/skincare/LRSAT4NCLS.jpg",
-    "bytes": 508205,
-    "width": 960,
-    "height": 640,
-    "sha256": "295b86bc890eb23b782dc88a9a5deb71857cff999bd75b8f1193482e5cb6ac2a",
-    "placeholder": true,
-    "license": "CC0-1.0",
-    "source": "StockSnap.io"
-  },
-  {
-    "path": "public/products/placeholder/skincare/PBIACLTCLJ.jpg",
-    "bytes": 470566,
-    "width": 960,
-    "height": 640,
-    "sha256": "f93658ab9231b475db4b2c67ce69e580851946f9feee87c45375e2f691423a31",
-    "placeholder": true,
-    "license": "CC0-1.0",
-    "source": "StockSnap.io"
-  },
-  {
-    "path": "public/products/placeholder/skincare/QGRV9ZQ8U6.jpg",
-    "bytes": 535675,
-    "width": 960,
-    "height": 640,
-    "sha256": "948520b9d4728abd1fabbd0fe89f4ea1bf64dc9826195a12d6196401ab8f14df",
-    "placeholder": true,
-    "license": "CC0-1.0",
-    "source": "StockSnap.io"
-  },
-  {
-    "path": "public/products/placeholder/skincare/U5MEPX1OVV.jpg",
-    "bytes": 540467,
-    "width": 960,
-    "height": 640,
-    "sha256": "26600365ed51c7078b12f8126e1ac3a9f62e5e2f08adadb593c2c87812480d04",
-    "placeholder": true,
-    "license": "CC0-1.0",
-    "source": "StockSnap.io"
-  },
-  {
     "path": "public/products/processed/hair-care/hair-growth-butter-crop.jpg",
     "bytes": 52860,
     "width": 360,

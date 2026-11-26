@@ -1,15 +1,10 @@
 /**
- * CATALOGUE PREVIEW — NOT PRODUCTION DATA.
+ * CATALOGUE DATA.
  *
- * Phase 3 will read products from Supabase. Until the project is provisioned,
- * this module holds the real, owner-supplied product identities and imagery so
- * the catalogue layout can be reviewed.
- *
- * Every price below is a temporary placeholder authorised by the owner and is
- * labelled "Preview price" in the UI. Sizes and availability must be confirmed
- * on WhatsApp; nothing here may be published as a confirmed offer.
- *
- * Skincare entries are samples only and are never shown in the shop.
+ * Product identities, sizes and images come from owner-supplied material.
+ * Hair-care prices come from the owner's price list. Perfume and skincare
+ * prices are researched references (docs/PRICE_RESEARCH.md) and are labelled
+ * as such. Stock is not tracked yet; every order is confirmed on WhatsApp.
  */
 
 export type Ownership = "own_brand" | "resale";
@@ -21,9 +16,8 @@ export type CategorySlug = "hair-care" | "perfume" | "skincare";
  * - owner_list: transcribed from the owner's own price list (confirmed).
  * - reference: researched from Nigerian retail listings; a reference only,
  *   not an owner-confirmed selling price (see docs/PRICE_RESEARCH.md).
- * - preview: temporary placeholder authorised for layout review.
  */
-export type PriceSource = "owner_list" | "reference" | "preview";
+export type PriceSource = "owner_list" | "reference";
 
 export type CatalogueProduct = {
   slug: string;
@@ -42,14 +36,13 @@ export type CatalogueProduct = {
   imageAlt: string;
   imageNote?: string;
   position?: string;
-  sample?: boolean;
 };
 
 export const categories: { slug: CategorySlug; label: string; copy: string }[] = [
   {
     slug: "hair-care",
     label: "Hair care",
-    copy: "Made by SÀLÀ ESSENCE — our own line.",
+    copy: "Made by SÀLÀ ESSENCE, our own line.",
   },
   {
     slug: "perfume",
@@ -207,7 +200,7 @@ export const products: CatalogueProduct[] = [
     imageAlt: "Bade'e Al Oud Sublime perfume bottle",
     position: "50% 50%",
   },
-  // ── Skincare — resale only (D-23) ─────────────────────────────────────────
+  // Skincare, resale only (D-23)
   // Real products from the owner's Nov 2026 photos. Prices are researched
   // references, not owner-confirmed selling prices (docs/PRICE_RESEARCH.md).
   // Each photo shows a three-piece range, so every item points at its range
@@ -225,7 +218,7 @@ export const products: CatalogueProduct[] = [
     priceNaira: 5500,
     priceSource: "reference",
     image: "/products/processed/skincare/estelin-turmeric-vitamin-c-toner.jpg",
-    imageAlt: "Estelin Turmeric + Vitamin C Brightening Toner — range photo",
+    imageAlt: "Estelin Turmeric + Vitamin C Brightening Toner, range photo",
     imageNote: "Framing crop of the owner’s range photo; an individual product photo is pending.",
     position: "50% 35%",
   },
@@ -242,7 +235,7 @@ export const products: CatalogueProduct[] = [
     priceNaira: 5000,
     priceSource: "reference",
     image: "/products/processed/skincare/estelin-turmeric-vitamin-c-cream.jpg",
-    imageAlt: "Estelin Turmeric + Vitamin C Brightening Cream — range photo",
+    imageAlt: "Estelin Turmeric + Vitamin C Brightening Cream, range photo",
     imageNote: "Framing crop of the owner’s range photo; an individual product photo is pending.",
     position: "50% 35%",
   },
@@ -259,7 +252,7 @@ export const products: CatalogueProduct[] = [
     priceNaira: 2500,
     priceSource: "reference",
     image: "/products/processed/skincare/estelin-turmeric-vitamin-c-serum.jpg",
-    imageAlt: "Estelin Turmeric + Vitamin C Brightening Face Serum — range photo",
+    imageAlt: "Estelin Turmeric + Vitamin C Brightening Face Serum, range photo",
     imageNote: "Framing crop of the owner’s range photo; an individual product photo is pending.",
     position: "50% 35%",
   },
@@ -275,7 +268,7 @@ export const products: CatalogueProduct[] = [
     priceNaira: 5500,
     priceSource: "reference",
     image: "/products/processed/skincare/estelin-ceramide-centella-toner.jpg",
-    imageAlt: "Estelin B5 Ceramide + Centella Repair Toner — range photo",
+    imageAlt: "Estelin B5 Ceramide + Centella Repair Toner, range photo",
     imageNote: "Framing crop of the owner’s range photo; an individual product photo is pending.",
     position: "50% 35%",
   },
@@ -292,7 +285,7 @@ export const products: CatalogueProduct[] = [
     priceNaira: 5000,
     priceSource: "reference",
     image: "/products/processed/skincare/estelin-ceramide-centella-cream.jpg",
-    imageAlt: "Estelin Ceramide + Centella Repair Cream — range photo",
+    imageAlt: "Estelin Ceramide + Centella Repair Cream, range photo",
     imageNote: "Framing crop of the owner’s range photo; an individual product photo is pending.",
     position: "50% 35%",
   },
@@ -309,7 +302,7 @@ export const products: CatalogueProduct[] = [
     priceNaira: 3500,
     priceSource: "reference",
     image: "/products/processed/skincare/estelin-b5-ceramide-serum.jpg",
-    imageAlt: "Estelin B5 Ceramide Repairing Face Serum — range photo",
+    imageAlt: "Estelin B5 Ceramide Repairing Face Serum, range photo",
     imageNote: "Framing crop of the owner’s range photo; an individual product photo is pending.",
     position: "50% 35%",
   },
@@ -325,7 +318,7 @@ export const products: CatalogueProduct[] = [
     priceNaira: 5500,
     priceSource: "reference",
     image: "/products/processed/skincare/estelin-retinol-fullerene-toner.jpg",
-    imageAlt: "Estelin Retinol + Fullerene Age-Defying Toner — range photo",
+    imageAlt: "Estelin Retinol + Fullerene Age-Defying Toner, range photo",
     imageNote: "Framing crop of the owner’s range photo; an individual product photo is pending.",
     position: "50% 35%",
   },
@@ -342,7 +335,7 @@ export const products: CatalogueProduct[] = [
     priceNaira: 5000,
     priceSource: "reference",
     image: "/products/processed/skincare/estelin-retinol-fullerene-cream.jpg",
-    imageAlt: "Estelin Retinol + Fullerene Age-Defying Cream — range photo",
+    imageAlt: "Estelin Retinol + Fullerene Age-Defying Cream, range photo",
     imageNote: "Framing crop of the owner’s range photo; an individual product photo is pending.",
     position: "50% 35%",
   },
@@ -359,7 +352,7 @@ export const products: CatalogueProduct[] = [
     priceNaira: 4000,
     priceSource: "reference",
     image: "/products/processed/skincare/estelin-retinol-fullerene-serum.jpg",
-    imageAlt: "Estelin Retinol + Fullerene Age-Defying Face Serum — range photo",
+    imageAlt: "Estelin Retinol + Fullerene Age-Defying Face Serum, range photo",
     imageNote: "Framing crop of the owner’s range photo; an individual product photo is pending.",
     position: "50% 35%",
   },
@@ -376,7 +369,7 @@ export const products: CatalogueProduct[] = [
     priceNaira: 14500,
     priceSource: "reference",
     image: "/products/processed/skincare/advanced-korean-skin-body-wash.jpg",
-    imageAlt: "Advanced Korean Skin Bright & Clean Body Gel Wash — range photo",
+    imageAlt: "Advanced Korean Skin Bright & Clean Body Gel Wash, range photo",
     imageNote: "Framing crop of the owner’s range photo; an individual product photo is pending.",
     position: "50% 35%",
   },
@@ -392,7 +385,7 @@ export const products: CatalogueProduct[] = [
     priceNaira: 15500,
     priceSource: "reference",
     image: "/products/processed/skincare/advanced-korean-skin-body-lotion.jpg",
-    imageAlt: "Advanced Korean Skin Bright & Smooth Body Lotion — range photo",
+    imageAlt: "Advanced Korean Skin Bright & Smooth Body Lotion, range photo",
     imageNote: "Framing crop of the owner’s range photo; an individual product photo is pending.",
     position: "50% 35%",
   },
@@ -409,7 +402,7 @@ export const products: CatalogueProduct[] = [
     priceNaira: 4500,
     priceSource: "reference",
     image: "/products/processed/skincare/face-facts-ceramide-serum.jpg",
-    imageAlt: "Face Facts Ceramide Serum — range photo",
+    imageAlt: "Face Facts Ceramide Serum, range photo",
     imageNote: "Framing crop of the owner’s range photo; an individual product photo is pending.",
     position: "50% 35%",
   },
@@ -426,7 +419,7 @@ export const products: CatalogueProduct[] = [
     priceNaira: 5500,
     priceSource: "reference",
     image: "/products/processed/skincare/face-facts-oil-control-gel-cream.jpg",
-    imageAlt: "Face Facts Oil Control Moisturising Gel Cream — range photo",
+    imageAlt: "Face Facts Oil Control Moisturising Gel Cream, range photo",
     imageNote: "Framing crop of the owner’s range photo; an individual product photo is pending.",
     position: "50% 35%",
   },
@@ -443,76 +436,13 @@ export const products: CatalogueProduct[] = [
     priceNaira: 5500,
     priceSource: "reference",
     image: "/products/processed/skincare/face-facts-oil-control-cleanser.jpg",
-    imageAlt: "Face Facts Oil Control Foaming Cleanser — range photo",
+    imageAlt: "Face Facts Oil Control Foaming Cleanser, range photo",
     imageNote: "Framing crop of the owner’s range photo; an individual product photo is pending.",
     position: "50% 35%",
   },
 ];
 
-export const skincareSamples: CatalogueProduct[] = [
-  {
-    slug: "sample-facial-serum",
-    name: "Facial serum — sample",
-    category: "skincare",
-    ownership: "resale",
-    note: "Placeholder product",
-    description: "Sample entry used only to preview the skincare layout. Not real stock.",
-    priceNaira: 12500,
-    image: "/products/placeholder/skincare/LRSAT4NCLS.jpg",
-    imageAlt: "Placeholder skincare lifestyle image",
-    sample: true,
-  },
-  {
-    slug: "sample-moisturiser",
-    name: "Moisturiser — sample",
-    category: "skincare",
-    ownership: "resale",
-    note: "Placeholder product",
-    description: "Sample entry used only to preview the skincare layout. Not real stock.",
-    priceNaira: 15000,
-    image: "/products/placeholder/skincare/U5MEPX1OVV.jpg",
-    imageAlt: "Placeholder skincare lifestyle image",
-    sample: true,
-  },
-  {
-    slug: "sample-cleanser",
-    name: "Cleanser — sample",
-    category: "skincare",
-    ownership: "resale",
-    note: "Placeholder product",
-    description: "Sample entry used only to preview the skincare layout. Not real stock.",
-    priceNaira: 9800,
-    image: "/products/placeholder/skincare/PBIACLTCLJ.jpg",
-    imageAlt: "Placeholder skincare lifestyle image",
-    sample: true,
-  },
-  {
-    slug: "sample-body-oil",
-    name: "Body oil — sample",
-    category: "skincare",
-    ownership: "resale",
-    note: "Placeholder product",
-    description: "Sample entry used only to preview the skincare layout. Not real stock.",
-    priceNaira: 18000,
-    image: "/products/placeholder/skincare/0Q23V7QFR8.jpg",
-    imageAlt: "Placeholder skincare lifestyle image",
-    sample: true,
-  },
-  {
-    slug: "sample-sun-care",
-    name: "Sun care — sample",
-    category: "skincare",
-    ownership: "resale",
-    note: "Placeholder product",
-    description: "Sample entry used only to preview the skincare layout. Not real stock.",
-    priceNaira: 14500,
-    image: "/products/placeholder/skincare/QGRV9ZQ8U6.jpg",
-    imageAlt: "Placeholder skincare lifestyle image",
-    sample: true,
-  },
-];
-
-/** Products that can appear in the shop. Samples are excluded by design. */
+/** Products that can appear in the shop. */
 export const shopProducts = products;
 
 export function getProduct(slug: string): CatalogueProduct | undefined {
@@ -522,6 +452,13 @@ export function getProduct(slug: string): CatalogueProduct | undefined {
 export function categoryLabel(category: CategorySlug): string {
   return categories.find((item) => item.slug === category)?.label ?? category;
 }
+
+/** Canonical landing page for each category. */
+export const categoryPaths: Record<CategorySlug, string> = {
+  "hair-care": "/hair-care",
+  perfume: "/perfume",
+  skincare: "/skincare",
+};
 
 export function ownershipLabel(
   product: Pick<CatalogueProduct, "ownership" | "manufacturer">,
@@ -542,8 +479,7 @@ export function formatNaira(amount: number): string {
 /** Short badge text for a displayed price. */
 export function priceLabel(product: Pick<CatalogueProduct, "priceSource">): string {
   if (product.priceSource === "owner_list") return "Confirmed price";
-  if (product.priceSource === "reference") return "Reference price · to be confirmed";
-  return "Preview price";
+  return "Reference price · to be confirmed";
 }
 
 /** Longer explanation shown on the product page, or null when none is needed. */

@@ -22,14 +22,14 @@ export function Hero() {
           </p>
 
           <h1 className="hero-enter hero-enter-1 mt-6 max-w-2xl font-display text-[2.75rem] leading-[1.02] tracking-[-0.01em] sm:text-6xl lg:text-[4.5rem]">
-            Hair care, perfume and skincare —{" "}
+            Hair care, perfume and skincare.{" "}
             <em className="text-brand">made for everyday elegance.</em>
           </h1>
 
           <p className="hero-enter hero-enter-2 mt-6 max-w-lg text-[0.9375rem] leading-relaxed text-cream/70">
             SÀLÀ ESSENCE makes its own hair care line and curates perfume and skincare from
-            external brands. Start with our hair care — made for HIM &amp; HER and for all hair
-            types — and order in a few simple steps on WhatsApp.
+            external brands. Start with our hair care, made for HIM &amp; HER and for all hair
+            types, and order in a few simple steps on WhatsApp.
           </p>
 
           <div className="hero-enter hero-enter-3 mt-9 flex flex-col gap-3 sm:flex-row">

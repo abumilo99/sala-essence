@@ -8,6 +8,20 @@ export const metadata: Metadata = {
   title: "Shop the catalogue",
   description:
     "Browse SÀLÀ ESSENCE hair care, made in our own line, alongside curated perfume and skincare. Every order and final price is confirmed on WhatsApp.",
+  keywords: [
+    "SÀLÀ ESSENCE shop",
+    "hair care Nigeria",
+    "perfume Nigeria",
+    "skincare Nigeria",
+    "buy hair products Nigeria",
+  ],
+  alternates: { canonical: "/shop" },
+  openGraph: {
+    title: "Shop the catalogue | SÀLÀ ESSENCE",
+    description:
+      "Hair care made by SÀLÀ ESSENCE, plus curated perfume and skincare. Orders are confirmed on WhatsApp.",
+    url: "/shop",
+  },
 };
 
 function parseCategory(value: string | undefined): CategorySlug | undefined {
@@ -73,10 +87,9 @@ export default async function ShopPage({
 
         <div className="mt-16 border-t border-line pt-8">
           <p className="max-w-2xl text-xs leading-relaxed text-muted">
-            Skincare is not listed yet. It opens when real products and owner-approved
-            photography are supplied; the sample lifestyle images on the homepage are not stock
-            and are never shown here. Hair care is made by SÀLÀ ESSENCE. Perfume is resold with
-            its original manufacturer branding and is not a SÀLÀ ESSENCE product.
+            Hair care is made by SÀLÀ ESSENCE. Perfume and skincare are resold with their original
+            manufacturer branding and are not SÀLÀ ESSENCE products. Perfume and skincare prices
+            are references; the final price is confirmed on WhatsApp.
           </p>
         </div>
       </div>

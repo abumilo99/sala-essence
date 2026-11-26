@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Checkout",
   description:
     "Add your delivery details and send the order to SÀLÀ ESSENCE on WhatsApp. No online payment is taken.",
+  robots: { index: false, follow: true },
 };
 
 export default function CheckoutPage() {
@@ -32,7 +33,7 @@ export default function CheckoutPage() {
           <h1 className="mt-4 font-display text-4xl leading-[1.02] md:text-6xl">Checkout</h1>
           <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted">
             Your order is prepared here, then opened in WhatsApp so it reaches SÀLÀ ESSENCE with
-            your delivery details. Opening WhatsApp does not confirm the order — a reply from the
+            your delivery details. Opening WhatsApp does not confirm the order. A reply from the
             brand does.
           </p>
         </div>

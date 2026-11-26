@@ -124,8 +124,8 @@ reference price; transparent logo. Perfume sizes are not required (D-24).
 `20261124090000_catalogue.sql` is applied: categories, products, variants and images exist with
 ownership constraints and public read-only RLS. Verified: three category rows are readable with
 the publishable key, product reads return an empty list, and an anonymous insert is refused
-(`42501`). No products are seeded — the shop still falls back to the labelled preview catalogue
-until approved data is entered.
+(`42501`). No products are seeded, so the shop serves the static catalogue module until
+approved data is entered.
 
 - [x] Three categories exist and are extensible (hair care, perfume and skincare published)
 - [x] Ownership rule recorded: hair care is SÀLÀ ESSENCE's own line; perfume and skincare are
@@ -138,8 +138,9 @@ until approved data is entered.
       (`docs/PRICE_RESEARCH.md`)
 - [x] Search, filter and sort verified (search "shampoo" → 1; hair care → 6; price ascending)
 - [ ] Sold-out products cannot be added to cart — no stock field or cart exists yet
-- [~] SEO titles, descriptions, slugs and alt text verified; `Product` JSON-LD and sitemap
-      deferred until all prices are confirmed
+- [x] SEO titles, descriptions, slugs and alt text verified; category landing pages, sitemap,
+      robots and structured data added. `Product` JSON-LD emits an `Offer` only for confirmed
+      hair-care prices; reference-priced products publish no price or availability
 - [x] Unknown product slugs return 404
 - [x] Search/filter/sort work without layout overflow at 360 / 390 / 1440 px
 - [ ] Owner sign-off recorded
@@ -147,8 +148,8 @@ until approved data is entered.
 **Current limits:** shop data is a static catalogue. Hair-care prices are confirmed by the
 owner; perfume and skincare prices are references and must be confirmed on WhatsApp. Skincare
 samples are excluded from `/shop` and are never presented as stock. Perfume sizes are not
-collected or displayed (D-24). No structured price data is emitted while reference prices
-remain unconfirmed. Cart and checkout exist (Phase 4) but do not validate stock.
+collected or displayed (D-24). No `Offer` or availability data is emitted for reference-priced
+products. Cart and checkout exist (Phase 4) but do not validate stock.
 
 ---
 
@@ -157,7 +158,8 @@ remain unconfirmed. Cart and checkout exist (Phase 4) but do not validate stock.
 **State: BUILT AND VERIFIED — AWAITING OWNER REVIEW** (24 November 2026)
 
 Cart → checkout → order record → WhatsApp works end to end. Orders are stored as a minimal guest
-record (D-22); no account and no payment are involved. Every price is still a temporary preview.
+record (D-22); no account and no payment are involved. Cart and checkout repeat that hair-care
+prices are confirmed and perfume/skincare prices are references confirmed on WhatsApp.
 
 - [x] Server rejects tampered prices and quantities — price sent by the browser is ignored; order
       totals come from the catalogue; unknown slugs and out-of-range quantities return `400`

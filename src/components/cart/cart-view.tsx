@@ -18,7 +18,7 @@ export function CartView() {
       <div className="mt-10 max-w-xl rounded-sm border border-line bg-white/40 p-8">
         <p className="font-display text-3xl">Your cart is empty</p>
         <p className="mt-2 text-sm leading-relaxed text-muted">
-          Browse the catalogue and add what you would like. Nothing is charged online — orders
+          Browse the catalogue and add what you would like. Nothing is charged online. Orders
           are confirmed on WhatsApp.
         </p>
         <ButtonLink href="/shop" className="mt-6">
@@ -125,8 +125,9 @@ export function CartView() {
         </ButtonLink>
 
         <p className="mt-4 text-xs leading-relaxed text-muted">
-          Preview cart: prices are temporary and no payment is taken online. The final total and
-          delivery cost are agreed with SÀLÀ ESSENCE on WhatsApp.
+          No payment is taken online. Hair care prices are confirmed by the owner; perfume and
+          skincare prices are references. The final total and delivery cost are agreed with
+          SÀLÀ ESSENCE on WhatsApp.
         </p>
       </aside>
     </div>

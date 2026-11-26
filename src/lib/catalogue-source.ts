@@ -3,7 +3,7 @@ import "server-only";
 import { cache } from "react";
 import {
   categories,
-  products as previewProducts,
+  products as staticProducts,
   type CatalogueProduct,
   type CategorySlug,
 } from "@/lib/catalogue";
@@ -12,8 +12,8 @@ import {
  * Catalogue source.
  *
  * Once the owner's approved products exist in Supabase, this module serves them.
- * Until then (or if Supabase is unavailable) it falls back to the labelled preview
- * catalogue so the site stays reviewable. It never invents a product or a price.
+ * Until then (or if Supabase is unavailable) it falls back to the static catalogue
+ * that mirrors the owner-supplied data. It never invents a product or a price.
  *
  * Only server components import this file; the publishable key is never used to write.
  */
@@ -116,28 +116,28 @@ async function fetchCatalogueRows(): Promise<ProductRow[] | null> {
     });
 
     if (!response.ok) {
-      console.error(`[catalogue] Supabase responded ${response.status}; using preview data.`);
+      console.error(`[catalogue] Supabase responded ${response.status}; using the static catalogue.`);
       return null;
     }
 
     const rows: unknown = await response.json();
     return Array.isArray(rows) ? (rows as ProductRow[]) : null;
   } catch (error) {
-    console.error("[catalogue] Supabase unavailable; using preview data.", error);
+    console.error("[catalogue] Supabase unavailable; using the static catalogue.", error);
     return null;
   }
 }
 
-/** Published products, or the labelled preview catalogue while the database is empty. */
+/** Published products, or the static catalogue while the database is empty. */
 export const loadShopProducts = cache(async (): Promise<CatalogueProduct[]> => {
   const rows = await fetchCatalogueRows();
-  if (!rows?.length) return previewProducts;
+  if (!rows?.length) return staticProducts;
 
   const products = rows
     .map(mapRow)
     .filter((product): product is CatalogueProduct => product !== null);
 
-  return products.length ? products : previewProducts;
+  return products.length ? products : staticProducts;
 });
 
 export async function loadProduct(slug: string): Promise<CatalogueProduct | undefined> {

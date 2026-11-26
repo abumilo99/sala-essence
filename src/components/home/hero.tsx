@@ -16,8 +16,7 @@ export function Hero() {
     >
       <div className="container-sala grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         <div className="relative z-10">
-          <p className="hero-enter flex items-center gap-3 text-[0.6875rem] font-semibold uppercase tracking-[0.24em] text-brand">
-            <span className="h-px w-10 bg-brand" aria-hidden="true" />
+          <p className="hero-enter text-[0.6875rem] font-semibold uppercase tracking-[0.24em] text-brand">
             Beauty &amp; Lifestyle · Nationwide delivery
           </p>
 

@@ -96,8 +96,19 @@ export function Footer() {
       </div>
 
       <div className="border-t border-cream/10">
-        <div className="container-sala flex flex-col gap-2 py-6 text-[0.6875rem] uppercase tracking-[0.16em] text-cream/70 sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-sala flex flex-col gap-2 py-6 text-[0.6875rem] uppercase tracking-[0.16em] text-cream/70 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-6">
           <p>© {new Date().getFullYear()} SÀLÀ ESSENCE. All rights reserved.</p>
+          <p className="normal-case tracking-normal">
+            Design by{" "}
+            <a
+              href="https://www.abumilo.name.ng/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4 hover:text-brand"
+            >
+              abumilo.name.ng
+            </a>
+          </p>
           <p>Ilorin · Lagos · Nationwide delivery</p>
         </div>
       </div>

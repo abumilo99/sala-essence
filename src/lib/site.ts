@@ -54,6 +54,7 @@ export const navigation = [
   { label: "Hair care", href: "/hair-care" },
   { label: "Perfume", href: "/perfume" },
   { label: "Skincare", href: "/skincare" },
+  { label: "Feedback", href: "/feedback" },
   { label: "Our story", href: "/#story" },
   { label: "Contact", href: "/#contact" },
 ] as const;

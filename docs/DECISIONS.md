@@ -251,3 +251,20 @@ and Lagos service locations. Structured data emits a `Product` `Offer` and price
 rating or superlative markup is published.
 **Consequence:** The site can rank for the requested themes without making unverified claims.
 The owner still needs to set the production domain and submit the sitemap before launch.
+
+### D-27 — Buyer feedback is published as cropped screenshots, not as a review system
+**Date:** 2026-11-26 · **Status:** accepted
+**Context:** The owner asked for buyer feedback to appear on its own page and supplied nine
+WhatsApp screenshots. Some contain the buyer's name, phone number, profile photo or chat header.
+One also shows a customer's face in a video thumbnail, and one message mentions lice treatment
+and a "3in1" product that the site cannot support as a claim.
+**Decision:** Publish a manual `/feedback` page using eight cropped derivatives. Every crop
+removes the chat header, phone number and profile photo. A first name is shown only where it was
+visible in the chat; otherwise the card reads "SÀLÀ customer". Message wording is not edited. The
+screenshot mentioning lice treatment and "3in1" is not published. No review, rating, aggregate
+rating or verified-purchase markup is emitted. This is not the Phase 6 review system: there is no
+public submission form, moderation queue or upload pipeline.
+**Consequence:** Real feedback is public without exposing phone numbers or profile photos. Buyer
+consent for publication remains the owner's responsibility, because consent cannot be verified
+from a screenshot. Phase 6 still needs a moderation and verified-purchase flow before reviews are
+collected on the site.

@@ -5,6 +5,44 @@ remains open.
 
 ---
 
+## 2026-11-26 — Buyer feedback page
+
+**State:** MANUAL FEEDBACK PAGE LIVE; PHASE 6 REVIEW SYSTEM STILL NOT BUILT
+
+### Completed
+
+- Cropped eight feedback derivatives from the owner-supplied WhatsApp screenshots. Every crop
+  removes the chat header, phone number and profile photo. The screenshot that mentions lice
+  treatment and "3in1" was not used. Crop boxes and checksums are recorded in
+  `docs/ASSET_MANIFEST.json` with the source path for each derivative.
+- Added `/feedback`, with the eight messages, the names that were visible in the chats, a short
+  quote under each card, a privacy note and a WhatsApp feedback CTA.
+- Added a compact feedback teaser on the home page, and linked the page from the header,
+  footer and sitemap.
+- Added breadcrumb structured data only. No `Review`, `AggregateRating` or verified-purchase
+  markup is emitted.
+- Recorded D-27 in `docs/DECISIONS.md`.
+
+### Verified
+
+- `npm run typecheck`, `npm run lint` and `npm run build` pass.
+- `/feedback` returns `200`, is in `sitemap.xml`, has a canonical URL and indexable metadata.
+- No horizontal overflow at 360, 390, 768, 1024, 1280 or 1440 px.
+- axe-core WCAG 2.1 A/AA finds no violations on `/`, `/feedback`, `/hair-care`, `/perfume`,
+  `/skincare` or `/shop` at 390 and 1280 px.
+- No browser console or page errors.
+
+### Not done
+
+- This is a manual page, not the Phase 6 review system. There is no public submission form,
+  moderation queue, verified-purchase badge or upload validation.
+- Buyer consent for publication is the owner's responsibility. The page says the owner approved
+  each message; it does not claim that every buyer gave written consent.
+- `NEXT_PUBLIC_SITE_URL` is still `http://localhost:3000`, so the canonical and sitemap entries
+  point at localhost until the production domain is set.
+
+---
+
 ## 2026-11-26 — Cleanup pass and SEO launch layer
 
 **State:** CLEANUP DONE — SEO FOUNDATION LIVE IN THE LOCAL BUILD

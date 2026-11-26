@@ -506,5 +506,125 @@
     "width": 600,
     "height": 1000,
     "sha256": "47a82260b2b548e9c8b8a9be1b0a2356106c5dda1b3b824dd9f766e0b2044f19"
+  },
+  {
+    "path": "public/testimonials/feedback/feedback-01.jpg",
+    "bytes": 76800,
+    "width": 674,
+    "height": 518,
+    "sha256": "68c3ea084623b23007d117473f3ee0ac3169adc0116a573a1e5ce26ded19d476",
+    "derivedFrom": "private/testimonials/original/IMG-20261119-WA0018.jpg",
+    "cropBox": [
+      88,
+      130,
+      762,
+      648
+    ],
+    "redaction": "Chat header, phone number and profile photo removed by crop; message text unchanged."
+  },
+  {
+    "path": "public/testimonials/feedback/feedback-02.jpg",
+    "bytes": 16293,
+    "width": 494,
+    "height": 142,
+    "sha256": "ea2de91b34fdcf100a949827a9e2b53c0cbba39e0428dc21cc949008bcfdac54",
+    "derivedFrom": "private/testimonials/original/IMG-20261119-WA0019.jpg",
+    "cropBox": [
+      18,
+      316,
+      512,
+      458
+    ],
+    "redaction": "Chat header, phone number and profile photo removed by crop; message text unchanged."
+  },
+  {
+    "path": "public/testimonials/feedback/feedback-03.jpg",
+    "bytes": 26698,
+    "width": 531,
+    "height": 185,
+    "sha256": "283917619fd8340205df83855ddb3fd1608e7b08d91ebf56b698a5daebbf4d56",
+    "derivedFrom": "private/testimonials/original/IMG-20261119-WA0020.jpg",
+    "cropBox": [
+      14,
+      235,
+      545,
+      420
+    ],
+    "redaction": "Chat header, phone number and profile photo removed by crop; message text unchanged."
+  },
+  {
+    "path": "public/testimonials/feedback/feedback-04.jpg",
+    "bytes": 31994,
+    "width": 560,
+    "height": 234,
+    "sha256": "5c6514f92ab30651a9d0d58ee8416559f8944d386ba0c3e5b1baeab3a9f9e333",
+    "derivedFrom": "private/testimonials/original/IMG-20261119-WA0021.jpg",
+    "cropBox": [
+      10,
+      736,
+      570,
+      970
+    ],
+    "redaction": "Chat header, phone number and profile photo removed by crop; message text unchanged."
+  },
+  {
+    "path": "public/testimonials/feedback/feedback-05.jpg",
+    "bytes": 28163,
+    "width": 490,
+    "height": 257,
+    "sha256": "9a6d967a61453eea3ace75d5cac25597b680c883edbbb886908925156659ee19",
+    "derivedFrom": "private/testimonials/original/IMG-20261119-WA0023.jpg",
+    "cropBox": [
+      22,
+      455,
+      512,
+      712
+    ],
+    "redaction": "Chat header, phone number and profile photo removed by crop; message text unchanged."
+  },
+  {
+    "path": "public/testimonials/feedback/feedback-06.jpg",
+    "bytes": 87985,
+    "width": 572,
+    "height": 640,
+    "sha256": "8668fefb6dd0e3a6acaa0678d8c3f7f107c407fcca4b22e319c5eefe4bd3ea03",
+    "derivedFrom": "private/testimonials/original/IMG-20261119-WA0024.jpg",
+    "cropBox": [
+      40,
+      400,
+      612,
+      1040
+    ],
+    "redaction": "Chat header, phone number and profile photo removed by crop; message text unchanged."
+  },
+  {
+    "path": "public/testimonials/feedback/feedback-07.jpg",
+    "bytes": 43989,
+    "width": 534,
+    "height": 313,
+    "sha256": "dfca5afaab96218bd01e599f56b49a9c10d6ca68fb6374e1ff30eab4b886331f",
+    "derivedFrom": "private/testimonials/original/IMG-20261119-WA0025.jpg",
+    "cropBox": [
+      28,
+      435,
+      562,
+      748
+    ],
+    "redaction": "Chat header, phone number and profile photo removed by crop; message text unchanged."
+  },
+  {
+    "path": "public/testimonials/feedback/feedback-08.jpg",
+    "bytes": 24024,
+    "width": 452,
+    "height": 177,
+    "sha256": "a875ff13f6e58a6dfd0878b262863029aac09b7bd3012f62f474b4b64f9e513f",
+    "derivedFrom": "private/testimonials/original/IMG-20261119-WA0026.jpg",
+    "cropBox": [
+      18,
+      538,
+      470,
+      715
+    ],
+    "redaction": "Chat header, phone number and profile photo removed by crop; message text unchanged."
   }
 ]

@@ -36,6 +36,7 @@ export function Footer() {
             <li><Link className="hover:text-brand" href="/hair-care">Hair care</Link></li>
             <li><Link className="hover:text-brand" href="/perfume">Perfume</Link></li>
             <li><Link className="hover:text-brand" href="/skincare">Skincare</Link></li>
+            <li><Link className="hover:text-brand" href="/feedback">Buyer feedback</Link></li>
             <li><Link className="hover:text-brand" href="/#story">Our story</Link></li>
             <li><Link className="hover:text-brand" href="/#delivery">Delivery &amp; ordering</Link></li>
             <li><Link className="hover:text-brand" href="/#contact">Contact</Link></li>

@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/hair-care`, lastModified, changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteUrl}/perfume`, lastModified, changeFrequency: "weekly", priority: 0.7 },
     { url: `${siteUrl}/skincare`, lastModified, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${siteUrl}/feedback`, lastModified, changeFrequency: "weekly", priority: 0.6 },
   ];
 
   const products = await loadShopProducts();

@@ -200,7 +200,13 @@ not checked. Phase 4 acceptance completes with the Phase 3 catalogue data.
 
 ## Phase 6 — Reviews & testimonials
 
-**State: NOT STARTED**
+**State: PARTIAL — MANUAL FEEDBACK PAGE LIVE; REVIEW SYSTEM NOT BUILT** (26 November 2026)
+
+`/feedback` publishes eight owner-supplied WhatsApp messages as cropped screenshots. Chat
+headers, phone numbers and profile photos are removed, and the page states that the owner
+approved each message. It is a static page, not a review system: there is no submission form,
+moderation queue, verified-purchase badge or upload path. Buyer consent for publication remains
+the owner's responsibility. No review or rating markup is emitted.
 
 - [ ] Reviews require moderation before appearing
 - [ ] Verified badge only from a confirmed order

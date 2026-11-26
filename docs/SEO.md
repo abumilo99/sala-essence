@@ -32,12 +32,14 @@ manufacturer in the title and description.
   WhatsApp.
 - Perfume and skincare are never described as SÀLÀ ESSENCE products. Product schema uses the
   real manufacturer as the brand.
-- No review, rating or testimonial markup is emitted, because no consenting testimonials exist.
+- No review, rating or testimonial markup is emitted. The buyer-feedback page is plain content,
+  with no `Review` or `AggregateRating` schema.
 
 ## 3. Technical implementation
 
 - `metadataBase` and canonical URLs come from `NEXT_PUBLIC_SITE_URL`.
-- `/sitemap.xml` lists the home page, `/shop`, the three category pages and every product page.
+- `/sitemap.xml` lists the home page, `/shop`, the three category pages, `/feedback` and every
+  product page.
 - `/robots.txt` allows the catalogue and disallows `/cart`, `/checkout` and `/api/`.
 - Cart and checkout pages are `noindex, follow`.
 - `/shop?category=...` filters canonicalise to `/shop`, so the category landing pages are the
@@ -58,7 +60,8 @@ manufacturer in the title and description.
 1. Set `NEXT_PUBLIC_SITE_URL` to the real `https://` domain. Every canonical, sitemap entry and
    structured-data URL depends on it; the fallback is `http://localhost:3000`.
 2. Submit `/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
-3. Confirm the domain in both tools, then request indexing for `/`, `/hair-care`, `/shop`.
+3. Confirm the domain in both tools, then request indexing for `/`, `/hair-care`, `/shop` and
+   `/feedback`.
 4. Add the Google Analytics or Search Console verification tag only when the owner approves it.
 5. Recheck titles and descriptions after the owner approves final copy.
 6. Do not add aggregate ratings, review stars or "best" claims until evidence and owner approval
@@ -71,6 +74,6 @@ manufacturer in the title and description.
 - JSON-LD parses as valid JSON on the home, category and product pages.
 - `Product` schema includes `offers` for hair care and omits it for perfume and skincare.
 - No horizontal overflow at 360, 390, 768, 1024, 1280 or 1440 px.
-- axe-core WCAG 2.1 A/AA checks report no violations on `/`, `/hair-care`, `/perfume`,
-  `/skincare`, `/shop`, a product page, `/cart` or `/checkout`.
+- axe-core WCAG 2.1 A/AA checks report no violations on `/`, `/feedback`, `/hair-care`,
+  `/perfume`, `/skincare`, `/shop`, a product page, `/cart` or `/checkout`.
 - No browser console or page errors during the checks.

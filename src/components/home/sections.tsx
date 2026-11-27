@@ -79,7 +79,7 @@ export function Featured() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-5" data-reveal-group>
           {products.map((product) => (
             <ProductCard key={product.name} product={product} />
           ))}

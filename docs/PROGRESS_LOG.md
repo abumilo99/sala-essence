@@ -5,6 +5,34 @@ remains open.
 
 ---
 
+## 2026-11-27 — Home feedback teaser removed; compact catalogue grid
+
+**State:** LIVE ON THE PUBLIC PREVIEW
+
+### Completed
+
+- Removed the buyer-feedback teaser from the home page at the owner's request. The `/feedback`
+  page, the top navigation link and the footer link remain.
+- Rebuilt the home "Featured" grid and the shop catalogue as compact bordered product boxes:
+  two columns on mobile, three on tablet, four on desktop.
+- Tightened the product card typography, price label and size, and kept the ownership badge.
+- Deployed the change to the public Vercel preview.
+
+### Verified
+
+- `npm run typecheck`, `npm run lint` and `npm run build` pass.
+- The home page no longer contains "In their own words"; the header "Feedback" link is present.
+- The home and shop grids render 2/3/4 columns and the shop lists 23 products.
+- No horizontal overflow at 390, 768 or 1280 px.
+- The public preview returns `200` without authentication.
+
+### Open
+
+- The preview is public and indexable. Add `noindex` before the real launch if the owner wants
+  to keep it out of search results.
+
+---
+
 ## 2026-11-26 — Buyer feedback page
 
 **State:** MANUAL FEEDBACK PAGE LIVE; PHASE 6 REVIEW SYSTEM STILL NOT BUILT

@@ -25,41 +25,47 @@ function ProductTile({ product }: { product: CatalogueProduct }) {
   return (
     <Link
       href={`/product/${product.slug}`}
-      className="group block focus-visible:outline-2"
+      className="group flex flex-col overflow-hidden rounded-sm border border-line bg-white/70 transition-colors duration-300 hover:border-black/25 focus-visible:outline-2"
       aria-label={`View ${product.name}`}
     >
-      <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-sand">
+      <div className="relative aspect-[4/5] overflow-hidden bg-sand">
         <Image
           src={product.image}
           alt={product.imageAlt}
           fill
-          sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
+          sizes="(min-width: 1024px) 23vw, (min-width: 640px) 30vw, 46vw"
           className="object-cover transition-transform duration-[900ms] ease-[var(--ease-out-soft)] group-hover:scale-[1.04]"
           style={product.position ? { objectPosition: product.position } : undefined}
         />
-        <span className="absolute left-3 top-3 rounded-sm bg-cream/95 px-2.5 py-1 text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-black">
+        <span className="absolute left-2 top-2 rounded-sm bg-cream/95 px-2 py-0.5 text-[0.5625rem] font-semibold uppercase tracking-[0.14em] text-black">
           {product.ownership === "own_brand" ? "Own brand" : "Curated resale"}
         </span>
       </div>
-      <div className="mt-4">
-        {product.manufacturer ? (
-          <p className="text-[0.625rem] font-semibold uppercase tracking-[0.18em] text-muted">
+
+      <div className="flex flex-1 flex-col px-3 pb-3 pt-2.5">
+        {product.ownership === "resale" && product.manufacturer ? (
+          <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.16em] text-muted">
             {product.manufacturer}
           </p>
         ) : null}
-        <h3 className="mt-1 font-display text-xl leading-tight group-hover:underline group-hover:underline-offset-4">
+        <h3 className="mt-0.5 font-display text-[0.9375rem] leading-tight group-hover:underline group-hover:underline-offset-4 sm:text-base">
           {product.name}
         </h3>
-        <p className="mt-1 text-xs text-muted">
-          {product.size ? `${product.size} · ` : ""}
-          {product.note}
-        </p>
-        <p className="mt-3 flex items-baseline gap-2 text-sm font-semibold">
-          {formatNaira(product.priceNaira)}
-          <span className="text-[0.5625rem] font-normal uppercase tracking-[0.14em] text-muted">
-            {priceLabel(product)}
-          </span>
-        </p>
+        <p className="mt-1 line-clamp-1 text-[0.6875rem] leading-snug text-muted">{product.note}</p>
+
+        <div className="mt-auto flex items-end justify-between gap-2 pt-3">
+          <div>
+            <p className="text-sm font-semibold leading-none">{formatNaira(product.priceNaira)}</p>
+            <p className="mt-1 text-[0.5rem] uppercase leading-none tracking-[0.1em] text-muted sm:text-[0.5625rem]">
+              {priceLabel(product)}
+            </p>
+          </div>
+          {product.size ? (
+            <p className="shrink-0 text-[0.5625rem] font-semibold uppercase tracking-[0.1em] text-muted">
+              {product.size}
+            </p>
+          ) : null}
+        </div>
       </div>
     </Link>
   );
@@ -178,7 +184,7 @@ export function CatalogueBrowser({
       </p>
 
       {filtered.length ? (
-        <div className="mt-6 grid gap-x-5 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-5">
           {filtered.map((product) => (
             <ProductTile key={product.slug} product={product} />
           ))}

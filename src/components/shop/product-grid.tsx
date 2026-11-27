@@ -4,7 +4,7 @@ import type { CatalogueProduct } from "@/lib/catalogue";
 export function ProductGrid({ products }: { products: CatalogueProduct[] }) {
   return (
     <div
-      className="mt-10 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4"
+      className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-5"
       data-reveal-group
     >
       {products.map((product) => (

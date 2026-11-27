@@ -269,3 +269,13 @@ public submission form, moderation queue or upload pipeline.
 consent for publication remains the owner's responsibility, because consent cannot be verified
 from a screenshot. Phase 6 still needs a moderation and verified-purchase flow before reviews are
 collected on the site.
+
+### D-28 — Feedback lives on its own page; the home page carries no feedback teaser
+**Date:** 2026-11-27 · **Status:** accepted
+**Context:** The owner asked to remove the "Buyer feedback / In their own words" block from the
+home page, while keeping the Feedback link in the top navigation.
+**Decision:** The home page has no feedback teaser. Buyer feedback remains on `/feedback` and is
+reachable from the header and footer.
+**Consequence:** The home page is shorter and product-focused. The feedback page remains the
+single place for buyer messages.
+

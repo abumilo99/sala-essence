@@ -55,7 +55,7 @@ export const buyerFeedback: FeedbackItem[] = [
   },
   {
     image: "/testimonials/feedback/feedback-06.jpg",
-    width: 572,
+    width: 495,
     height: 640,
     name: "SÀLÀ customer",
     nameNote: "Name not shared",
@@ -65,8 +65,8 @@ export const buyerFeedback: FeedbackItem[] = [
   },
   {
     image: "/testimonials/feedback/feedback-07.jpg",
-    width: 534,
-    height: 313,
+    width: 450,
+    height: 310,
     name: "Bisola",
     quote: "It really work oooo. So this set I will buy it maybe this week.",
     alt: "WhatsApp feedback from Bisola saying the product really worked and she will buy a set this week.",

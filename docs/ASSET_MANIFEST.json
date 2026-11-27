@@ -584,33 +584,33 @@
   },
   {
     "path": "public/testimonials/feedback/feedback-06.jpg",
-    "bytes": 87985,
-    "width": 572,
+    "bytes": 73585,
+    "width": 495,
     "height": 640,
-    "sha256": "8668fefb6dd0e3a6acaa0678d8c3f7f107c407fcca4b22e319c5eefe4bd3ea03",
+    "sha256": "ae9c2e3d6d230d0ed0eb0afe19a76967b5ac97f6832581f430d3a60530bab96a",
     "derivedFrom": "private/testimonials/original/IMG-20261119-WA0024.jpg",
     "cropBox": [
       40,
       400,
-      612,
+      535,
       1040
     ],
-    "redaction": "Chat header, phone number and profile photo removed by crop; message text unchanged."
+    "redaction": "Chat header, phone number and profile photo removed by crop. The personal chat wallpaper, including a person visible in it, is also cropped out. Message text unchanged."
   },
   {
     "path": "public/testimonials/feedback/feedback-07.jpg",
-    "bytes": 43989,
-    "width": 534,
-    "height": 313,
-    "sha256": "dfca5afaab96218bd01e599f56b49a9c10d6ca68fb6374e1ff30eab4b886331f",
+    "bytes": 33966,
+    "width": 450,
+    "height": 310,
+    "sha256": "abd34c9df3967d0be8c1a5a55f2f918c3826f2777cd8e9de77101d405b9aaeab",
     "derivedFrom": "private/testimonials/original/IMG-20261119-WA0025.jpg",
     "cropBox": [
-      28,
+      50,
       435,
-      562,
-      748
+      500,
+      745
     ],
-    "redaction": "Chat header, phone number and profile photo removed by crop; message text unchanged."
+    "redaction": "Chat header, phone number and profile photo removed by crop. The personal chat wallpaper, including a person visible in it, is also cropped out. Message text unchanged."
   },
   {
     "path": "public/testimonials/feedback/feedback-08.jpg",

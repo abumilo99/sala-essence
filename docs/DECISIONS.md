@@ -259,7 +259,8 @@ WhatsApp screenshots. Some contain the buyer's name, phone number, profile photo
 One also shows a customer's face in a video thumbnail, and one message mentions lice treatment
 and a "3in1" product that the site cannot support as a claim.
 **Decision:** Publish a manual `/feedback` page using eight cropped derivatives. Every crop
-removes the chat header, phone number and profile photo. A first name is shown only where it was
+removes the chat header, phone number and profile photo. Where a personal chat wallpaper showed a
+person, the crop also removes that wallpaper. A first name is shown only where it was
 visible in the chat; otherwise the card reads "SÀLÀ customer". Message wording is not edited. The
 screenshot mentioning lice treatment and "3in1" is not published. No review, rating, aggregate
 rating or verified-purchase markup is emitted. This is not the Phase 6 review system: there is no

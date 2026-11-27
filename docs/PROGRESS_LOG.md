@@ -12,9 +12,10 @@ remains open.
 ### Completed
 
 - Cropped eight feedback derivatives from the owner-supplied WhatsApp screenshots. Every crop
-  removes the chat header, phone number and profile photo. The screenshot that mentions lice
-  treatment and "3in1" was not used. Crop boxes and checksums are recorded in
-  `docs/ASSET_MANIFEST.json` with the source path for each derivative.
+  removes the chat header, phone number and profile photo. Two screenshots used a personal chat
+  wallpaper that showed a person, so those crops were tightened to remove the wallpaper as well.
+  The screenshot that mentions lice treatment and "3in1" was not used. Crop boxes and checksums
+  are recorded in `docs/ASSET_MANIFEST.json` with the source path for each derivative.
 - Added `/feedback`, with the eight messages, the names that were visible in the chats, a short
   quote under each card, a privacy note and a WhatsApp feedback CTA.
 - Added a compact feedback teaser on the home page, and linked the page from the header,

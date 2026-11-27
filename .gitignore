@@ -41,4 +41,3 @@ Thumbs.db
 # Supabase local state
 supabase/.temp/
 supabase/.branches/
-.env*

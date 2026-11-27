@@ -30,8 +30,8 @@ The image is immutable and listed in `docs/ASSET_MANIFEST.json`.
 | Hair Growth Oil | 100 ml | ₦7,000 |
 | Hair Growth Spray | 100 ml | ₦4,000 |
 | Hair Shampoo | 250 ml | ₦3,500 |
-| Deep Conditioner | 250 ml | ₦3,500 |
-| Leave-In Conditioner | 250 g | ₦5,500 |
+| Deep Conditioner | 250 g | ₦3,500 |
+| Leave-In Conditioner | 250 ml | ₦5,500 |
 | Hair Growth Butter | 250 g | ₦6,000 |
 | Hair Mask | — | ₦4,000 |
 | Set 1 | — | ₦33,500 |
@@ -39,6 +39,11 @@ The image is immutable and listed in `docs/ASSET_MANIFEST.json`.
 | Set 3 | — | ₦17,000 |
 | Set 4 | — | ₦13,500 |
 | Set 5 | — | ₦11,000 |
+
+**Size correction (27 Nov 2026):** the owner's typed list shows the Deep Conditioner as 250 ml and the
+Leave-In Conditioner as 250 g. The printed pack labels say the reverse: Deep Conditioner
+**250 g** and Leave-In Conditioner **250 ml**. The site follows the pack labels. The owner should
+confirm the typed list at handover.
 
 ### Not yet listed on the site
 

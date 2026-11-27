@@ -626,5 +626,20 @@
       715
     ],
     "redaction": "Chat header, phone number and profile photo removed by crop; message text unchanged."
+  },
+  {
+    "path": "public/products/processed/hair-care/deep-conditioner-front.jpg",
+    "bytes": 42508,
+    "width": 390,
+    "height": 460,
+    "sha256": "6984f5939d5a3064a10d7a017d3c33d97e9f92babee7a59a85872363426338bc",
+    "derivedFrom": "public/products/original/hair-care/IMG-20261119-WA0003.jpg",
+    "cropBox": [
+      85,
+      620,
+      475,
+      1080
+    ],
+    "redaction": "Cropped from a group photo to isolate the Deep Conditioner front label. No text edited."
   }
 ]

@@ -5,6 +5,36 @@ remains open.
 
 ---
 
+## 2026-11-27 — Bordered product boxes across the catalogue; Deep Conditioner photo corrected
+
+**State:** LIVE ON THE PUBLIC PREVIEW
+
+### Completed
+
+- The compact bordered product card now covers the home Featured grid, `/hair-care`, `/perfume`,
+  `/skincare`, the `/shop` catalogue and the "More ..." related products on every product page.
+- Replaced the Deep Conditioner image. The old image was the back label of a jar; the new image is
+  a cropped front-label shot of the Deep Conditioner jar, recorded in `docs/ASSET_MANIFEST.json`
+  with its source and crop box.
+- Corrected the Deep Conditioner size to 250 g and the Leave-In Conditioner size to 250 ml to
+  match the printed pack labels. The owner's typed price list shows the reverse; noted in
+  `docs/PRICE_RESEARCH.md` for owner confirmation.
+
+### Verified
+
+- `npm run typecheck`, `npm run lint` and `npm run build` pass.
+- `/hair-care` shows 6 bordered cards, `/perfume` 3, `/skincare` 14 and `/shop` 23.
+- A product page shows the compact bordered cards in its "More ..." section.
+- The Deep Conditioner page shows the front-label image and 250 g.
+
+### Open
+
+- The Hair Growth Spray photo shows a 250 ml bottle, but the owner's price list says 100 ml. A
+  100 ml photo or owner confirmation is needed.
+- The owner should confirm the Deep Conditioner and Leave-In sizes against the typed price list.
+
+---
+
 ## 2026-11-27 — Home feedback teaser removed; compact catalogue grid
 
 **State:** LIVE ON THE PUBLIC PREVIEW

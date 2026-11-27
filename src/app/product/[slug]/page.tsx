@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AddToCart } from "@/components/cart/add-to-cart";
+import { ProductCard } from "@/components/home/product-card";
 import { ButtonLink } from "@/components/ui/button";
 import {
   categoryLabel,
@@ -237,34 +238,9 @@ export default async function ProductPage({ params }: PageProps) {
             </Link>
           </div>
 
-          <div className="mt-8 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-5">
             {related.map((item) => (
-              <Link
-                key={item.slug}
-                href={`/product/${item.slug}`}
-                className="group block focus-visible:outline-2"
-                aria-label={`View ${item.name}`}
-              >
-                <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-sand">
-                  <Image
-                    src={item.image}
-                    alt={item.imageAlt}
-                    fill
-                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
-                    className="object-cover transition-transform duration-[900ms] ease-[var(--ease-out-soft)] group-hover:scale-[1.04]"
-                    style={item.position ? { objectPosition: item.position } : undefined}
-                  />
-                </div>
-                <h3 className="mt-4 font-display text-xl leading-tight group-hover:underline group-hover:underline-offset-4">
-                  {item.name}
-                </h3>
-                <p className="mt-1 flex items-baseline gap-2 text-sm font-semibold">
-                  {formatNaira(item.priceNaira)}
-                  <span className="text-[0.5625rem] font-normal uppercase tracking-[0.14em] text-muted">
-                    {priceLabel(item)}
-                  </span>
-                </p>
-              </Link>
+              <ProductCard key={item.slug} product={item} />
             ))}
           </div>
         </section>

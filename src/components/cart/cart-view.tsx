@@ -245,6 +245,25 @@ export function CartView() {
         >
           Continue shopping
         </Link>
+
+        <div className="mt-10 rounded-2xl border border-line bg-sand/40 p-5">
+          <h3 className="font-display text-lg">How ordering works</h3>
+          <ul className="mt-3 space-y-2 text-xs leading-relaxed text-muted">
+            <li>Nothing is paid on this site. There is no online checkout and no account.</li>
+            <li>
+              Your order and delivery details go straight to SÀLÀ ESSENCE on WhatsApp.
+            </li>
+            <li>
+              Stock, the final total and delivery are confirmed in the chat before payment.{" "}
+              <Link
+                href="/#delivery"
+                className="underline underline-offset-4 hover:text-black"
+              >
+                Delivery and ordering
+              </Link>
+            </li>
+          </ul>
+        </div>
       </div>
 
       <aside className="h-fit rounded-2xl border border-line bg-white/70 p-6 lg:sticky lg:top-24">

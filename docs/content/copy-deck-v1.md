@@ -138,7 +138,7 @@ placeholder and is removed before launch.
 > Message the brand on WhatsApp for product questions, availability and delivery to your
 > location.
 
-**Details shown:** WhatsApp `+234 708 400 3218`, Orelopesalamat@gmail.com, Instagram
+**Details shown:** WhatsApp `+234 708 400 3218`, Salaessence18@gmail.com, Instagram
 `@sala_essence_`, Ilorin (Kwara State) and Oríle Iganmu (Lagos).
 **[OWNER INPUT]** confirm the number and email are for public use; supply the full TikTok URL.
 

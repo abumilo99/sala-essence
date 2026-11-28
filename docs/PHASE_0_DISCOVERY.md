@@ -119,6 +119,7 @@ owner-written caption.
 | Business name | SÀLÀ ESSENCE | supplied logo / brief |
 | WhatsApp | **+234 708 400 3218** | profile screenshot — *owner confirmation requested* |
 | Email | Orelopesalamat@gmail.com | profile screenshot |
+| Email (current) | **Salaessence18@gmail.com** | owner instruction, 28 Nov 2026 |
 | Instagram | `@sala_essence_` | profile screenshot |
 | TikTok | `https://www.tiktok.com/@jux…` — **truncated** | profile screenshot |
 | Locations | Kwara State, Ilorin · Oríle Iganmu, Lagos | profile screenshot |

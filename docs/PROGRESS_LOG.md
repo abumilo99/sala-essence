@@ -5,6 +5,28 @@ remains open.
 
 ---
 
+## 2026-11-28 — Business email changed to Salaessence18@gmail.com
+
+**State:** READY TO DEPLOY
+
+### Completed
+
+- Replaced the public contact email `Orelopesalamat@gmail.com` with
+  `Salaessence18@gmail.com` in `NEXT_PUBLIC_CONTACT_EMAIL` for the local environment and for
+  the Vercel production, preview and development environments.
+- The footer, the contact section and the structured data pick the new address up from the
+  environment variable, so no component code changed.
+- Noted the current email in `docs/PHASE_0_DISCOVERY.md` and updated the contact copy in
+  `docs/content/copy-deck-v1.md`.
+
+### Verified
+
+- `npm run typecheck`, `npm run lint` and `npm run build` pass.
+- The built pages show `Salaessence18@gmail.com` in the footer and the contact section, with a
+  `mailto:` link.
+
+---
+
 ## 2026-11-28 — Rounded product boxes; cart becomes the WhatsApp order page
 
 **State:** READY TO DEPLOY

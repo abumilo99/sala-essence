@@ -278,4 +278,13 @@ home page, while keeping the Feedback link in the top navigation.
 reachable from the header and footer.
 **Consequence:** The home page is shorter and product-focused. The feedback page remains the
 single place for buyer messages.
+### D-29 — One cart page carries the customer details and the WhatsApp order
+**Date:** 2026-11-28 · **Status:** accepted
+**Context:** The cart sent buyers to a separate `/checkout` page to enter delivery details, which
+split one short flow across two screens.
+**Decision:** `/cart` holds the items, quantity controls, delivery details form and the
+"Send order on WhatsApp" button. The order record is still created through `/api/orders` before
+WhatsApp opens. `/checkout` redirects to `/cart`.
+**Consequence:** Buyers complete the order in one place. The guest order record and manual
+WhatsApp confirmation are unchanged. There is still no online payment and no account.
 

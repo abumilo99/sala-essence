@@ -21,7 +21,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
   return (
     <article
       data-reveal
-      className="group flex overflow-hidden rounded-sm border border-line bg-white/70 transition-colors duration-300 hover:border-black/25"
+      className="group flex overflow-hidden rounded-2xl border border-line bg-white/70 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-[border-color,box-shadow] duration-300 hover:border-black/20 hover:shadow-[0_10px_30px_-12px_rgba(0,0,0,0.18)]"
     >
       <Link
         href={`/product/${product.slug}`}
@@ -37,7 +37,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
             className="object-cover transition-transform duration-[900ms] ease-[var(--ease-out-soft)] group-hover:scale-[1.04]"
             style={product.position ? { objectPosition: product.position } : undefined}
           />
-          <span className="absolute left-2 top-2 rounded-sm bg-cream/95 px-2 py-0.5 text-[0.5625rem] font-semibold uppercase tracking-[0.14em] text-black">
+          <span className="absolute left-2 top-2 rounded-full bg-cream/95 px-2.5 py-1 text-[0.5625rem] font-semibold uppercase tracking-[0.14em] text-black">
             {product.ownership === "own_brand" ? "Own line" : "Curated resale"}
           </span>
         </div>
@@ -153,12 +153,12 @@ export function CollectionTile({
     <Link
       href={href}
       data-reveal
-      className="group relative block aspect-[4/5] overflow-hidden rounded-sm focus-visible:outline-2"
+      className="group relative block aspect-[4/5] overflow-hidden rounded-2xl focus-visible:outline-2"
     >
       {body}
     </Link>
   ) : (
-    <div data-reveal className="group relative block aspect-[4/5] overflow-hidden rounded-sm">
+    <div data-reveal className="group relative block aspect-[4/5] overflow-hidden rounded-2xl">
       {body}
     </div>
   );

@@ -29,11 +29,12 @@ export default function CartPage() {
             <span className="text-black">Cart</span>
           </nav>
 
-          <p className="mt-8 eyebrow text-muted">Your selection</p>
+          <p className="mt-8 eyebrow text-muted">Order on WhatsApp</p>
           <h1 className="mt-4 font-display text-4xl leading-[1.02] md:text-6xl">Your cart</h1>
           <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted">
-            Nothing is charged online. When you are ready, send the order on WhatsApp and
-            SÀLÀ ESSENCE will confirm availability, delivery and payment with you.
+            Review your items, add your delivery details, then send the order straight to
+            SÀLÀ ESSENCE on WhatsApp. Nothing is charged online, and a reply from the brand
+            confirms the order.
           </p>
         </div>
       </section>

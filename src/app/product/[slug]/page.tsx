@@ -115,7 +115,7 @@ export default async function ProductPage({ params }: PageProps) {
       </div>
 
       <section className="container-sala mt-8 grid gap-10 md:mt-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-sand">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-sand">
           <Image
             src={product.image}
             alt={product.imageAlt}
@@ -136,7 +136,7 @@ export default async function ProductPage({ params }: PageProps) {
 
           <div className="mt-7 flex flex-wrap items-baseline gap-x-3 gap-y-2 border-y border-line py-5">
             <p className="text-2xl font-semibold">{formatNaira(product.priceNaira)}</p>
-            <span className="rounded-sm bg-brand px-2 py-1 text-[0.5625rem] font-semibold uppercase tracking-[0.14em] text-black">
+            <span className="rounded-full bg-brand px-2.5 py-1 text-[0.5625rem] font-semibold uppercase tracking-[0.14em] text-black">
               {priceLabel(product)}
             </span>
             {product.size ? (

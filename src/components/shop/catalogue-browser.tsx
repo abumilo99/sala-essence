@@ -25,7 +25,7 @@ function ProductTile({ product }: { product: CatalogueProduct }) {
   return (
     <Link
       href={`/product/${product.slug}`}
-      className="group flex flex-col overflow-hidden rounded-sm border border-line bg-white/70 transition-colors duration-300 hover:border-black/25 focus-visible:outline-2"
+      className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white/70 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-[border-color,box-shadow] duration-300 hover:border-black/20 hover:shadow-[0_10px_30px_-12px_rgba(0,0,0,0.18)] focus-visible:outline-2"
       aria-label={`View ${product.name}`}
     >
       <div className="relative aspect-[4/5] overflow-hidden bg-sand">
@@ -37,7 +37,7 @@ function ProductTile({ product }: { product: CatalogueProduct }) {
           className="object-cover transition-transform duration-[900ms] ease-[var(--ease-out-soft)] group-hover:scale-[1.04]"
           style={product.position ? { objectPosition: product.position } : undefined}
         />
-        <span className="absolute left-2 top-2 rounded-sm bg-cream/95 px-2 py-0.5 text-[0.5625rem] font-semibold uppercase tracking-[0.14em] text-black">
+        <span className="absolute left-2 top-2 rounded-full bg-cream/95 px-2.5 py-1 text-[0.5625rem] font-semibold uppercase tracking-[0.14em] text-black">
           {product.ownership === "own_brand" ? "Own brand" : "Curated resale"}
         </span>
       </div>
@@ -190,7 +190,7 @@ export function CatalogueBrowser({
           ))}
         </div>
       ) : (
-        <div className="mt-8 rounded-sm border border-line bg-white/40 p-8">
+        <div className="mt-8 rounded-2xl border border-line bg-white/40 p-8">
           <p className="font-display text-2xl">No products match</p>
           <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">
             Try a different search or category.

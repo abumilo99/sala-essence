@@ -5,6 +5,38 @@ remains open.
 
 ---
 
+## 2026-11-28 — Rounded product boxes; cart becomes the WhatsApp order page
+
+**State:** READY TO DEPLOY
+
+### Completed
+
+- Rounded every product box to a soft curve (`rounded-2xl`) with a light resting shadow and a
+  deeper hover shadow. The ownership badge is now a pill (`rounded-full`).
+- Applied the same rounded treatment to the home Featured grid, the home Curated perfume and
+  skincare selections, the `/shop` catalogue, the category pages and the "More ..." section on
+  product pages.
+- The home Curated section now uses the same compact bordered card as the rest of the catalogue.
+- Merged checkout into the cart. `/cart` now shows the items, the quantity controls, the
+  delivery details form and the "Send order on WhatsApp" button on one page.
+- The order record is still created through `/api/orders` before WhatsApp opens, with the same
+  validation and the same guest order reference.
+- After an order is created the form is replaced by the confirmation panel: status, reference,
+  "Open WhatsApp again" and "Clear cart and start again".
+- `/checkout` now redirects to `/cart` so old links keep working; the separate checkout form
+  component was removed.
+
+### Verified
+
+- `npm run typecheck`, `npm run lint` and `npm run build` pass.
+- The cart form validates the four required fields before submitting.
+- A stubbed order submission posts the items and customer details, opens the WhatsApp link and
+  shows the order reference.
+- `/checkout` returns `307` to `/cart`.
+- No horizontal overflow on `/cart` or `/shop` at 390 px.
+
+---
+
 ## 2026-11-27 — Bordered product boxes across the catalogue; Deep Conditioner photo corrected
 
 **State:** LIVE ON THE PUBLIC PREVIEW

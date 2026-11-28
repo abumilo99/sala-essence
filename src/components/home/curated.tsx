@@ -1,11 +1,5 @@
-import Image from "next/image";
-import Link from "next/link";
-import {
-  formatNaira,
-  priceLabel,
-  products,
-  type CatalogueProduct,
-} from "@/lib/catalogue";
+import { ProductCard } from "@/components/home/product-card";
+import { products, type CatalogueProduct } from "@/lib/catalogue";
 
 const perfumeSelection = products.filter((product) => product.category === "perfume");
 const skincareSelection = [
@@ -17,48 +11,6 @@ const skincareSelection = [
 ]
   .map((slug) => products.find((product) => product.slug === slug))
   .filter((product): product is CatalogueProduct => Boolean(product));
-
-function CuratedCard({ product }: { product: CatalogueProduct }) {
-  return (
-    <article data-reveal className="group">
-      <Link
-        href={`/product/${product.slug}`}
-        className="block focus-visible:outline-2"
-        aria-label={`View ${product.name}`}
-      >
-        <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-sand">
-          <Image
-            src={product.image}
-            alt={product.imageAlt}
-            fill
-            sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 80vw"
-            className="object-cover transition-transform duration-[900ms] ease-[var(--ease-out-soft)] group-hover:scale-[1.04]"
-            style={product.position ? { objectPosition: product.position } : undefined}
-          />
-          <span className="absolute left-3 top-3 rounded-sm bg-cream/95 px-2 py-1 text-[0.5625rem] font-semibold uppercase tracking-[0.14em] text-black">
-            Curated resale
-          </span>
-        </div>
-
-        <div className="mt-4">
-          {product.manufacturer ? (
-            <p className="text-[0.625rem] font-semibold uppercase tracking-[0.18em] text-muted">
-              {product.manufacturer}
-            </p>
-          ) : null}
-          <h3 className="mt-1 font-display text-lg leading-tight">{product.name}</h3>
-          <p className="mt-1 text-xs text-muted">{product.note}</p>
-          <p className="mt-3 flex items-baseline gap-2 text-sm font-semibold">
-            {formatNaira(product.priceNaira)}
-            <span className="text-[0.5625rem] font-normal uppercase tracking-[0.14em] text-muted">
-              {priceLabel(product)}
-            </span>
-          </p>
-        </div>
-      </Link>
-    </article>
-  );
-}
 
 export function Curated() {
   return (
@@ -83,9 +35,12 @@ export function Curated() {
             {perfumeSelection.length} shown
           </span>
         </div>
-        <div className="mt-6 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3" data-reveal-group>
+        <div
+          className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-5"
+          data-reveal-group
+        >
           {perfumeSelection.map((product) => (
-            <CuratedCard key={product.slug} product={product} />
+            <ProductCard key={product.slug} product={product} />
           ))}
         </div>
 
@@ -95,13 +50,16 @@ export function Curated() {
             {skincareSelection.length} shown
           </span>
         </div>
-        <div className="mt-6 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-5" data-reveal-group>
+        <div
+          className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-5"
+          data-reveal-group
+        >
           {skincareSelection.map((product) => (
-            <CuratedCard key={product.slug} product={product} />
+            <ProductCard key={product.slug} product={product} />
           ))}
         </div>
 
-        <div data-reveal className="mt-12 rounded-sm border border-line bg-sand/50 p-5">
+        <div data-reveal className="mt-12 rounded-2xl border border-line bg-sand/50 p-5">
           <p className="text-xs leading-relaxed text-muted">
             <strong className="font-semibold text-black">Reference prices.</strong> Perfume and
             skincare prices are researched from Nigerian retail listings, not confirmed by the

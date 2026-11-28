@@ -30,7 +30,7 @@ export function AddToCart({ product }: AddToCartProps) {
   return (
     <div>
       <div className="flex flex-wrap items-stretch gap-2">
-        <div className="flex items-center rounded-sm border border-line bg-cream">
+        <div className="flex items-center rounded-lg border border-line bg-cream">
           <button
             type="button"
             onClick={() => setQuantity((value) => Math.max(1, value - 1))}

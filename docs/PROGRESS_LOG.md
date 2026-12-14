@@ -5,6 +5,48 @@ remains open.
 
 ---
 
+## 2026-12-14 — Phase 5 step 2: admin allowlist, TOTP sign-in and dashboard shell
+
+**State:** CODE COMPLETE AND TESTED LOCALLY, WAITING ON THE STEP 2 SQL AND THE AUTH USER
+
+### Completed
+
+- Added `supabase/migrations/20261214110000_admin_auth.sql` and a runnable
+  `supabase/apply/phase5_step2.sql`:
+  - `admin_users` allowlist seeded with `orelopesalamat@gmail.com`.
+  - `public.is_admin()` returns true only for an allowlisted email whose session is at `aal2`
+    (verified TOTP factor).
+  - `site_settings` for editable website content: public read, admin write.
+  - Admin read and update access to orders; the public still cannot read orders.
+- Added Supabase server and browser clients plus an admin session helper that checks the
+  allowlist and the MFA level through Row Level Security.
+- Added `/admin` (sign in), `/admin/mfa` (enrol or verify an authenticator) and a guarded
+  `/admin` dashboard shell with an overview: product and photo counts, orders by state,
+  latest orders and a phase checklist.
+- Moved the storefront pages into an `(storefront)` route group so the admin pages no longer
+  inherit the shop header, footer and cart.
+- Added a middleware that refreshes admin session cookies and excluded `/admin` in robots.
+
+### Verified
+
+- Step 2 SQL ran twice against local PostgreSQL 16 (PGlite) with mocked Supabase auth claims:
+  idempotent, allowlist seeded once, email shape check enforced.
+- Policy behaviour: anonymous and aal1 sessions cannot write settings; a non-allowlisted
+  authenticated user cannot read orders or admin rows; an aal2 allowlisted admin can write
+  settings, read and update orders, and read only their own allowlist row.
+- Local production server: `/admin` and `/admin/mfa` redirect to `/admin/login` without a
+  session; the sign-in page renders on desktop and mobile; wrong credentials show
+  "Email or password is not correct."; storefront pages still return 200.
+- `npm run typecheck`, `npm run lint` and `npm run build` pass.
+
+### Open
+
+- The owner must run `supabase/apply/phase5_step2.sql` and create the auto-confirmed auth user
+  for `Orelopesalamat@gmail.com`, then scan the QR code once (see `docs/ADMIN_SETUP.md`).
+- Products, orders, website content and stock screens are the remaining Phase 5 steps.
+
+---
+
 ## 2026-12-14 — Phase 5 step 1 applied to Supabase and verified
 
 **State:** LIVE DATA SOURCE VERIFIED LOCALLY, READY TO DEPLOY

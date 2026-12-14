@@ -29,6 +29,8 @@ type ImageRow = {
   is_cover: boolean;
   sort_order: number;
   approval_status: string;
+  focal_point: string | null;
+  note: string | null;
 };
 
 type ProductRow = {
@@ -37,9 +39,12 @@ type ProductRow = {
   ownership: "own_brand" | "resale";
   manufacturer_name: string | null;
   size_label: string | null;
+  size_note: string | null;
   short_description: string;
   description: string;
   price_kobo: number;
+  price_source: "owner_list" | "reference";
+  sort_order: number;
   categories: { slug: string } | { slug: string }[] | null;
   product_images: ImageRow[] | null;
 };
@@ -75,12 +80,15 @@ function mapRow(row: ProductRow): CatalogueProduct | null {
     ownership: row.ownership,
     manufacturer: row.manufacturer_name ?? undefined,
     size: row.size_label ?? undefined,
+    sizeNote: row.size_note ?? undefined,
     note: row.short_description,
     description: row.description,
     priceNaira: Math.round(row.price_kobo / 100),
-    priceSource: "owner_list",
+    priceSource: row.price_source === "owner_list" ? "owner_list" : "reference",
     image: publicImageUrl(cover.storage_path),
     imageAlt: cover.alt_text || row.name,
+    imageNote: cover.note ?? undefined,
+    position: cover.focal_point ?? undefined,
   };
 }
 
@@ -94,15 +102,18 @@ async function fetchCatalogueRows(): Promise<ProductRow[] | null> {
       "ownership",
       "manufacturer_name",
       "size_label",
+      "size_note",
       "short_description",
       "description",
       "price_kobo",
+      "price_source",
+      "sort_order",
       "categories!inner(slug)",
-      "product_images(storage_path,alt_text,is_cover,sort_order,approval_status)",
+      "product_images(storage_path,alt_text,is_cover,sort_order,approval_status,focal_point,note)",
     ].join(","),
     is_active: "eq.true",
     archived_at: "is.null",
-    order: "is_featured.desc,name.asc",
+    order: "sort_order.asc,name.asc",
   });
 
   try {

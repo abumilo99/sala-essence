@@ -5,6 +5,46 @@ remains open.
 
 ---
 
+## 2026-12-14 — Phase 5 started: catalogue moved into the database (prepared)
+
+**State:** SQL PREPARED AND TESTED, WAITING TO BE APPLIED TO SUPABASE
+
+### Completed
+
+- Added the schema fields the catalogue move and the admin need: `products.sort_order`,
+  `products.price_source` (with a CHECK for `owner_list` / `reference`), `products.size_note`,
+  `product_images.focal_point` and `product_images.note`, plus a unique index on
+  `(product_id, storage_path)`.
+- Wrote `scripts/export-catalogue-seed.ts`, which transcribes the 23 products from
+  `src/lib/catalogue.ts` into SQL with their real names, prices, sizes, notes, image paths,
+  crop positions and SHA-256 checksums. Nothing is invented.
+- Generated `supabase/seed/catalogue_seed.sql` and a single runnable file,
+  `supabase/apply/phase5_step1.sql` (migration plus seed, wrapped in one transaction).
+- Updated `src/lib/catalogue-source.ts` to read the new fields and keep the public price labels
+  honest, and to order products by `sort_order`.
+- Moved the home Featured hair care grid and the home Curated perfume and skincare selections
+  from the static file to the database source, so admin edits will appear there too.
+- The static catalogue remains as a fallback if the database is empty or unreachable, so the
+  site cannot break while the SQL is not yet applied.
+
+### Verified
+
+- `npm run typecheck`, `npm run lint` and `npm run build` pass.
+- The migration and seed were run twice against a local PostgreSQL 16 (PGlite) instance built
+  from the real migrations: 23 products and 23 images, no duplicates on the second run.
+- The `price_source` CHECK rejects an invalid value; `create_order()` still creates an order
+  against the seeded catalogue.
+- The public catalogue query returns 23 rows with the expected order, prices and labels.
+
+### Open
+
+- The SQL still has to be applied to Supabase project `bejcsivuktweczfqmuri`. The owner was
+  asked to run `supabase/apply/phase5_step1.sql` in the SQL editor.
+- Stock is seeded at 0 and is not shown or enforced yet; the storefront stock display is a
+  later step in this phase.
+
+---
+
 ## 2026-11-28 — Business email changed to Salaessence18@gmail.com
 
 **State:** READY TO DEPLOY

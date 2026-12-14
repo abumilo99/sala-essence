@@ -1,18 +1,20 @@
 import { ProductCard } from "@/components/home/product-card";
-import { products, type CatalogueProduct } from "@/lib/catalogue";
+import type { CatalogueProduct } from "@/lib/catalogue";
+import { loadShopProducts } from "@/lib/catalogue-source";
 
-const perfumeSelection = products.filter((product) => product.category === "perfume");
-const skincareSelection = [
-  "estelin-turmeric-vitamin-c-cream",
-  "estelin-ceramide-centella-toner",
-  "estelin-retinol-fullerene-serum",
-  "advanced-korean-skin-body-wash",
-  "face-facts-oil-control-cleanser",
-]
-  .map((slug) => products.find((product) => product.slug === slug))
-  .filter((product): product is CatalogueProduct => Boolean(product));
+export async function Curated() {
+  const catalogue = await loadShopProducts();
+  const perfumeSelection = catalogue.filter((product) => product.category === "perfume");
+  const skincareSelection = [
+    "estelin-turmeric-vitamin-c-cream",
+    "estelin-ceramide-centella-toner",
+    "estelin-retinol-fullerene-serum",
+    "advanced-korean-skin-body-wash",
+    "face-facts-oil-control-cleanser",
+  ]
+    .map((slug) => catalogue.find((product) => product.slug === slug))
+    .filter((product): product is CatalogueProduct => Boolean(product));
 
-export function Curated() {
   return (
     <section id="curated" className="scroll-mt-24 py-20 md:py-28">
       <div className="container-sala">

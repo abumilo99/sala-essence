@@ -287,4 +287,16 @@ split one short flow across two screens.
 WhatsApp opens. `/checkout` redirects to `/cart`.
 **Consequence:** Buyers complete the order in one place. The guest order record and manual
 WhatsApp confirmation are unchanged. There is still no online payment and no account.
+### D-30 — Phase 5 approved; the dashboard also manages website content
+**Date:** 2026-12-14 · **Status:** accepted
+**Context:** After the cart and WhatsApp order flow went live, the owner approved the admin
+dashboard phase and asked whether the dashboard can manage website content.
+**Decision:** Phase 5 is approved. The admin logs in with `Orelopesalamat@gmail.com` and TOTP
+MFA; the public contact email stays `Salaessence18@gmail.com`. The dashboard includes a Website
+content section for homepage copy, category intros, contact links, announcement text and
+homepage or category photos, in addition to products, orders and stock. The logo, layout, the
+own-brand/resale rule and legal wording stay locked. Stock decrements when the owner confirms an
+order; sold out products block the cart; the five test orders stay until launch.
+**Consequence:** The catalogue must move into Supabase before the dashboard can manage it, so
+Phase 5 starts with the catalogue migration and seed.
 

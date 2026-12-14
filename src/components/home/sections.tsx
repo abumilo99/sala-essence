@@ -1,10 +1,8 @@
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/button";
 import { CollectionTile, ProductCard } from "@/components/home/product-card";
-import { products as catalogueProducts } from "@/lib/catalogue";
+import { loadShopProducts } from "@/lib/catalogue-source";
 import { formatWhatsApp, site, whatsappLink } from "@/lib/site";
-
-const products = catalogueProducts.filter((product) => product.category === "hair-care");
 
 export function Collections() {
   return (
@@ -62,7 +60,11 @@ export function Collections() {
   );
 }
 
-export function Featured() {
+export async function Featured() {
+  const products = (await loadShopProducts()).filter(
+    (product) => product.category === "hair-care",
+  );
+
   return (
     <section id="featured" className="scroll-mt-24 border-y border-line bg-white/40 py-20 md:py-28">
       <div className="container-sala">

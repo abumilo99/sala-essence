@@ -116,27 +116,40 @@ async function fetchCatalogueRows(): Promise<ProductRow[] | null> {
     order: "sort_order.asc,name.asc",
   });
 
-  try {
-    const response = await fetch(`${supabaseUrl}/rest/v1/products?${params}`, {
-      headers: {
-        apikey: supabaseKey,
-        Authorization: `Bearer ${supabaseKey}`,
-      },
-      next: { revalidate: 60 },
-      signal: AbortSignal.timeout(4000),
-    });
+  const endpoint = `${supabaseUrl}/rest/v1/products?${params}`;
 
-    if (!response.ok) {
-      console.error(`[catalogue] Supabase responded ${response.status}; using the static catalogue.`);
-      return null;
+  // The first request after a cold start can take a couple of seconds while DNS and TLS are
+  // set up, so one timeout is retried before falling back to the static catalogue.
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      const response = await fetch(endpoint, {
+        headers: {
+          apikey: supabaseKey,
+          Authorization: `Bearer ${supabaseKey}`,
+        },
+        next: { revalidate: 60 },
+        signal: AbortSignal.timeout(8000),
+      });
+
+      if (!response.ok) {
+        console.error(
+          `[catalogue] Supabase responded ${response.status}; using the static catalogue.`,
+        );
+        return null;
+      }
+
+      const rows: unknown = await response.json();
+      return Array.isArray(rows) ? (rows as ProductRow[]) : null;
+    } catch (error) {
+      if (attempt === 1) {
+        console.error("[catalogue] Supabase unavailable; using the static catalogue.", error);
+        return null;
+      }
+      console.warn("[catalogue] Supabase fetch timed out; retrying once.");
     }
-
-    const rows: unknown = await response.json();
-    return Array.isArray(rows) ? (rows as ProductRow[]) : null;
-  } catch (error) {
-    console.error("[catalogue] Supabase unavailable; using the static catalogue.", error);
-    return null;
   }
+
+  return null;
 }
 
 /** Published products, or the static catalogue while the database is empty. */
@@ -148,7 +161,13 @@ export const loadShopProducts = cache(async (): Promise<CatalogueProduct[]> => {
     .map(mapRow)
     .filter((product): product is CatalogueProduct => product !== null);
 
-  return products.length ? products : staticProducts;
+  if (products.length) {
+    console.info(`[catalogue] served ${products.length} products from Supabase.`);
+    return products;
+  }
+
+  console.info("[catalogue] no published products in Supabase; using the static catalogue.");
+  return staticProducts;
 });
 
 export async function loadProduct(slug: string): Promise<CatalogueProduct | undefined> {

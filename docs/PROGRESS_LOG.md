@@ -5,9 +5,43 @@ remains open.
 
 ---
 
+## 2026-12-14 — Phase 5 step 1 applied to Supabase and verified
+
+**State:** LIVE DATA SOURCE VERIFIED LOCALLY, READY TO DEPLOY
+
+### Completed
+
+- The owner ran `supabase/apply/phase5_step1.sql` in the Supabase SQL editor. Verified the
+  project now has 23 products, 23 images, correct `sort_order` 0 to 22, correct `price_source`
+  (`owner_list` for the 6 hair care products, `reference` for the 17 resale products) and all
+  images approved.
+- The catalogue loader now logs which source served the page, waits up to 8 seconds and retries
+  once before falling back, so a slow cold start does not drop to the static file.
+
+### Verified
+
+- Local production server: cold start served 23 products from Supabase with no fallback warning.
+- Local pages render from the database source: shop shows 23 products, hair care 6, perfume 3
+  (no sizes shown, reference price labels, resale wording), skincare 14; home shows the 6 hair
+  care Featured products and the perfume and skincare Curated selection.
+- Product page for Fakhar shows Lattafa, "Curated resale", "Reference price · to be confirmed"
+  and no size. Deep Conditioner shows 250 g and the confirmed price.
+- `/cart` 200, `/checkout` 307 to `/cart`, invalid order payload rejected with 400 and no row
+  created, orders table still not readable with the publishable key (401).
+- `npm run typecheck`, `npm run lint` and `npm run build` pass; build logs contain no catalogue
+  fallback warnings.
+
+### Open
+
+- Push and deploy, then confirm the live site reads the same data.
+- Stock is stored at 0 and is not shown or enforced yet; the storefront stock display is a
+  later step in this phase.
+
+---
+
 ## 2026-12-14 — Phase 5 started: catalogue moved into the database (prepared)
 
-**State:** SQL PREPARED AND TESTED, WAITING TO BE APPLIED TO SUPABASE
+**State:** SUPERSEDED BY THE ENTRY ABOVE; SQL APPLIED TO SUPABASE
 
 ### Completed
 

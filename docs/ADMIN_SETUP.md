@@ -53,6 +53,12 @@ The dashboard is for the store owner only: `Orelopesalamat@gmail.com`. Customers
 
 ## If access is lost
 
-Supabase Dashboard > Authentication > Users can reset the password or remove authenticator
-factors for the account. If the allowlist row is ever removed, re-run
-`supabase/apply/phase5_step2.sql` to restore it, or add the email to `public.admin_users`.
+**Lost, replaced or borrowed authenticator.** Google Authenticator has no "deactivate" switch, and
+deleting the entry on a phone only clears that phone: the factor stays on the server, so sign-in
+keeps asking for a code nobody has. Run `supabase/apply/reset_admin_mfa.sql` in the Supabase SQL
+editor. It removes the authenticator factors on `Orelopesalamat@gmail.com` and confirms the
+allowlist row is active. The next sign-in shows a fresh QR code, so the owner enrols her own app.
+
+**Forgotten password.** Supabase Dashboard > Authentication > Users can reset the password for the
+account. If the allowlist row is ever removed, re-run `supabase/apply/phase5_step2.sql` to restore
+it, or add the email to `public.admin_users`.

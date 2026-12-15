@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/button";
+import { InstagramIcon, TikTokIcon } from "@/components/ui/social-icons";
 import { CollectionTile, ProductCard } from "@/components/home/product-card";
 import { loadShopProducts } from "@/lib/catalogue-source";
 import { formatWhatsApp, waLinkFor } from "@/lib/site";
@@ -270,23 +271,40 @@ export async function Contact() {
                     <dd><a className="break-all font-medium underline-offset-4 hover:underline" href={`mailto:${content.contact.email}`}>{content.contact.email}</a></dd>
                   </div>
                 ) : null}
-                {content.contact.instagram ? (
-                  <div className="flex gap-3">
-                    <dt className="w-24 shrink-0 text-[0.6875rem] uppercase tracking-[0.14em] text-black/50">Instagram</dt>
-                    <dd><a className="font-medium underline-offset-4 hover:underline" href={content.contact.instagram} target="_blank" rel="noopener noreferrer">{content.contact.instagramLabel}</a></dd>
-                  </div>
-                ) : null}
-                {content.contact.tiktok ? (
-                  <div className="flex gap-3">
-                    <dt className="w-24 shrink-0 text-[0.6875rem] uppercase tracking-[0.14em] text-black/50">TikTok</dt>
-                    <dd><a className="font-medium underline-offset-4 hover:underline" href={content.contact.tiktok} target="_blank" rel="noopener noreferrer">{content.contact.tiktokLabel}</a></dd>
-                  </div>
-                ) : null}
                 <div className="flex gap-3">
                   <dt className="w-24 shrink-0 text-[0.6875rem] uppercase tracking-[0.14em] text-black/50">Based in</dt>
                   <dd className="font-medium">{content.contact.locations.join(" · ")}</dd>
                 </div>
               </dl>
+
+              {content.contact.instagram || content.contact.tiktok ? (
+                <div className="mt-6 flex flex-wrap items-center gap-2.5">
+                  {content.contact.instagram ? (
+                    <a
+                      href={content.contact.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Instagram ${content.contact.instagramLabel}`}
+                      className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white/70 px-4 py-2 text-xs font-semibold text-black transition-colors hover:border-black hover:bg-black hover:text-cream"
+                    >
+                      <InstagramIcon className="size-4" />
+                      <span>{content.contact.instagramLabel || "Instagram"}</span>
+                    </a>
+                  ) : null}
+                  {content.contact.tiktok ? (
+                    <a
+                      href={content.contact.tiktok}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`TikTok ${content.contact.tiktokLabel}`}
+                      className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white/70 px-4 py-2 text-xs font-semibold text-black transition-colors hover:border-black hover:bg-black hover:text-cream"
+                    >
+                      <TikTokIcon className="size-4" />
+                      <span>{content.contact.tiktokLabel || "TikTok"}</span>
+                    </a>
+                  ) : null}
+                </div>
+              ) : null}
             </div>
           </div>
         </div>

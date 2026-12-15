@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { InstagramIcon, TikTokIcon } from "@/components/ui/social-icons";
 import { formatWhatsApp, waLinkFor } from "@/lib/site";
 import { loadSiteContent } from "@/lib/site-content";
 import { normaliseWhatsApp } from "@/lib/site-content-types";
@@ -75,11 +76,12 @@ export async function Footer() {
             {content.contact.instagram ? (
               <li>
                 <a
-                  className="hover:text-brand"
+                  className="inline-flex items-center gap-2 hover:text-brand"
                   href={content.contact.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
+                  <InstagramIcon className="size-3.5" />
                   {content.contact.instagramLabel || "Instagram"}
                 </a>
               </li>
@@ -87,11 +89,12 @@ export async function Footer() {
             {content.contact.tiktok ? (
               <li>
                 <a
-                  className="hover:text-brand"
+                  className="inline-flex items-center gap-2 hover:text-brand"
                   href={content.contact.tiktok}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
+                  <TikTokIcon className="size-3.5" />
                   {content.contact.tiktokLabel || "TikTok"}
                 </a>
               </li>

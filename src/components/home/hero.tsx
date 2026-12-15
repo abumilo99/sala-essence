@@ -1,10 +1,14 @@
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/button";
 import { HeroHalo } from "@/components/three/hero-halo";
-import { whatsappLink } from "@/lib/site";
+import { loadSiteContent } from "@/lib/site-content";
+import { waLinkFor } from "@/lib/site";
+import { normaliseWhatsApp } from "@/lib/site-content-types";
 
-export function Hero() {
-  const enquiry = whatsappLink(
+export async function Hero() {
+  const content = await loadSiteContent();
+  const enquiry = waLinkFor(
+    normaliseWhatsApp(content.contact.whatsapp),
     "Hello SÀLÀ ESSENCE, I would like to ask about your hair care range.",
   );
 
@@ -17,23 +21,21 @@ export function Hero() {
       <div className="container-sala grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         <div className="relative z-10">
           <p className="hero-enter text-[0.6875rem] font-semibold uppercase tracking-[0.24em] text-brand">
-            Beauty &amp; Lifestyle · Nationwide delivery
+            {content.hero.eyebrow}
           </p>
 
           <h1 className="hero-enter hero-enter-1 mt-6 max-w-2xl font-display text-[2.75rem] leading-[1.02] tracking-[-0.01em] sm:text-6xl lg:text-[4.5rem]">
-            Hair care, perfume and skincare.{" "}
-            <em className="text-brand">made for everyday elegance.</em>
+            {content.hero.title}{" "}
+            <em className="text-brand">{content.hero.accent}</em>
           </h1>
 
           <p className="hero-enter hero-enter-2 mt-6 max-w-lg text-[0.9375rem] leading-relaxed text-cream/70">
-            SÀLÀ ESSENCE makes its own hair care line and curates perfume and skincare from
-            external brands. Start with our hair care, made for HIM &amp; HER and for all hair
-            types, and order in a few simple steps on WhatsApp.
+            {content.hero.body}
           </p>
 
           <div className="hero-enter hero-enter-3 mt-9 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href="#featured" variant="light">
-              Explore hair care
+            <ButtonLink href={content.hero.primaryHref || "#featured"} variant="light">
+              {content.hero.primaryLabel}
             </ButtonLink>
             {enquiry ? (
               <ButtonLink
@@ -43,7 +45,7 @@ export function Hero() {
                 variant="outline"
                 className="border-cream/30 text-cream hover:border-cream hover:bg-cream hover:text-black"
               >
-                Talk to us on WhatsApp
+                {content.hero.secondaryLabel}
               </ButtonLink>
             ) : null}
           </div>

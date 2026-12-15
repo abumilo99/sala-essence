@@ -2,22 +2,27 @@ import Image from "next/image";
 import { ButtonLink } from "@/components/ui/button";
 import { CollectionTile, ProductCard } from "@/components/home/product-card";
 import { loadShopProducts } from "@/lib/catalogue-source";
-import { formatWhatsApp, site, whatsappLink } from "@/lib/site";
+import { formatWhatsApp, waLinkFor } from "@/lib/site";
+import { loadSiteContent } from "@/lib/site-content";
+import { normaliseWhatsApp } from "@/lib/site-content-types";
+import { publicStorageUrl } from "@/lib/image-url";
 
-export function Collections() {
+export async function Collections() {
+  const content = await loadSiteContent();
+  const images = content.collectionImages;
+
   return (
     <section id="collections" className="scroll-mt-24 py-20 md:py-28">
       <div className="container-sala">
         <div data-reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="eyebrow text-muted">Collections</p>
+            <p className="eyebrow text-muted">{content.collections.eyebrow}</p>
             <h2 className="mt-4 max-w-xl font-display text-4xl leading-[1.05] md:text-5xl">
-              Shop by collection
+              {content.collections.title}
             </h2>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-muted">
-            Our own hair care line sits alongside a curated selection of perfumes and skincare
-            from external brands. Each collection is presented for what it is.
+            {content.collections.body}
           </p>
         </div>
 
@@ -27,8 +32,8 @@ export function Collections() {
             title="Hair Care Solutions"
             copy="Our own line: shampoo, conditioner, leave-in, oil, spray and butter, a routine for all hair types."
             href="/hair-care"
-            image="/products/original/hair-care/IMG-20261119-WA0003.jpg"
-            imageAlt="The SÀLÀ ESSENCE hair care range arranged together"
+            image={publicStorageUrl(images.hairCare, "site-images")}
+            imageAlt={images.hairCareAlt}
             tone="dark"
             label="Own brand"
           />
@@ -36,8 +41,8 @@ export function Collections() {
             index="02"
             title="Perfumes"
             copy="A curated selection sourced from external perfume houses. Original brands and packaging are preserved."
-            image="/products/original/perfume/IMG-20261119-WA0057.jpg"
-            imageAlt="A Lattafa Fakhar perfume bottle and its gold box"
+            image={publicStorageUrl(images.perfume, "site-images")}
+            imageAlt={images.perfumeAlt}
             href="/perfume"
             imagePosition="50% 58%"
             tone="dark"
@@ -48,8 +53,8 @@ export function Collections() {
             title="Skincare"
             copy="A curated selection of skincare sourced from external brands, presented with their original manufacturer branding."
             href="/skincare"
-            image="/products/original/skincare/skincare.jpg"
-            imageAlt="Estelin Turmeric + Vitamin C toner, cream and serum range"
+            image={publicStorageUrl(images.skincare, "site-images")}
+            imageAlt={images.skincareAlt}
             imagePosition="50% 55%"
             tone="sand"
             label="Curated resale"
@@ -61,74 +66,69 @@ export function Collections() {
 }
 
 export async function Featured() {
-  const products = (await loadShopProducts()).filter(
-    (product) => product.category === "hair-care",
-  );
+  const [products, content] = await Promise.all([
+    loadShopProducts(),
+    loadSiteContent(),
+  ]);
+  const hairCare = products.filter((product) => product.category === "hair-care");
 
   return (
     <section id="featured" className="scroll-mt-24 border-y border-line bg-white/40 py-20 md:py-28">
       <div className="container-sala">
         <div data-reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="eyebrow text-muted">Our own line · Hair care</p>
+            <p className="eyebrow text-muted">{content.featured.eyebrow}</p>
             <h2 className="mt-4 max-w-2xl font-display text-4xl leading-[1.05] md:text-5xl">
-              Everyday care, from cleanse to finish
+              {content.featured.title}
             </h2>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-muted">
-            Made by SÀLÀ ESSENCE for HIM &amp; HER and for all hair types. Perfume and skincare
-            are curated from external brands and labelled separately.
+            {content.featured.body}
           </p>
         </div>
 
         <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-5" data-reveal-group>
-          {products.map((product) => (
+          {hairCare.map((product) => (
             <ProductCard key={product.name} product={product} />
           ))}
         </div>
 
-        <p className="mt-10 text-sm text-muted">
-          Hair care prices are taken from the owner&apos;s current price list. Sizes and
-          availability are confirmed on WhatsApp.
-        </p>
+        <p className="mt-10 text-sm text-muted">{content.featured.note}</p>
       </div>
     </section>
   );
 }
 
-export function Story() {
+export async function Story() {
+  const content = await loadSiteContent();
+
   return (
     <section id="story" className="scroll-mt-24 py-20 md:py-28">
       <div className="container-sala grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <div data-reveal className="relative">
           <div className="absolute -left-3 -top-3 h-full w-full rounded-sm border border-black/10" aria-hidden="true" />
           <div data-parallax className="relative aspect-[4/5] overflow-hidden rounded-sm bg-sand">
-            <Image
-              src="/products/original/hair-care/IMG-20261119-WA0002.jpg"
-              alt="SÀLÀ ESSENCE hair care products"
-              fill
-              sizes="(min-width: 1024px) 45vw, 90vw"
-              className="object-cover"
-            />
+            {content.story.image ? (
+              <Image
+                src={publicStorageUrl(content.story.image, "site-images")}
+                alt={content.story.imageAlt}
+                fill
+                sizes="(min-width: 1024px) 45vw, 90vw"
+                className="object-cover"
+              />
+            ) : null}
           </div>
         </div>
 
         <div data-reveal>
-          <p className="eyebrow text-muted">Our story</p>
+          <p className="eyebrow text-muted">{content.story.eyebrow}</p>
           <h2 className="mt-4 font-display text-4xl leading-[1.05] md:text-5xl">
-            A beauty house built around everyday care
+            {content.story.title}
           </h2>
           <div className="mt-6 space-y-4 text-[0.9375rem] leading-relaxed text-muted">
-            <p>
-              SÀLÀ ESSENCE is a beauty and lifestyle brand. Our own line is hair care, made for
-              HIM &amp; HER and for all hair types, with a routine that moves from cleansing to
-              conditioning to daily care. We also curate perfumes and skincare from external
-              brands, and present those products with their original branding.
-            </p>
-            <p>
-              We serve customers across Nigeria with nationwide delivery, and take orders
-              directly on WhatsApp so that every order is confirmed by a real person.
-            </p>
+            {content.story.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </div>
         </div>
       </div>
@@ -221,11 +221,14 @@ export function Delivery() {
   );
 }
 
-export function Contact() {
-  const orderLink = whatsappLink(
+export async function Contact() {
+  const content = await loadSiteContent();
+  const digits = normaliseWhatsApp(content.contact.whatsapp);
+  const orderLink = waLinkFor(
+    digits,
     "Hello SÀLÀ ESSENCE, I would like to ask about your products.",
   );
-  const whatsappLabel = formatWhatsApp(site.whatsappDigits);
+  const whatsappLabel = formatWhatsApp(digits);
 
   return (
     <section id="contact" className="scroll-mt-24 pb-20 md:pb-28">
@@ -261,19 +264,27 @@ export function Contact() {
                     <dd className="font-medium">{whatsappLabel}</dd>
                   </div>
                 ) : null}
-                {site.contactEmail ? (
+                {content.contact.email ? (
                   <div className="flex gap-3">
                     <dt className="w-24 shrink-0 text-[0.6875rem] uppercase tracking-[0.14em] text-black/50">Email</dt>
-                    <dd><a className="break-all font-medium underline-offset-4 hover:underline" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></dd>
+                    <dd><a className="break-all font-medium underline-offset-4 hover:underline" href={`mailto:${content.contact.email}`}>{content.contact.email}</a></dd>
+                  </div>
+                ) : null}
+                {content.contact.instagram ? (
+                  <div className="flex gap-3">
+                    <dt className="w-24 shrink-0 text-[0.6875rem] uppercase tracking-[0.14em] text-black/50">Instagram</dt>
+                    <dd><a className="font-medium underline-offset-4 hover:underline" href={content.contact.instagram} target="_blank" rel="noopener noreferrer">{content.contact.instagramLabel}</a></dd>
+                  </div>
+                ) : null}
+                {content.contact.tiktok ? (
+                  <div className="flex gap-3">
+                    <dt className="w-24 shrink-0 text-[0.6875rem] uppercase tracking-[0.14em] text-black/50">TikTok</dt>
+                    <dd><a className="font-medium underline-offset-4 hover:underline" href={content.contact.tiktok} target="_blank" rel="noopener noreferrer">{content.contact.tiktokLabel}</a></dd>
                   </div>
                 ) : null}
                 <div className="flex gap-3">
-                  <dt className="w-24 shrink-0 text-[0.6875rem] uppercase tracking-[0.14em] text-black/50">Instagram</dt>
-                  <dd><a className="font-medium underline-offset-4 hover:underline" href={site.instagramUrl} target="_blank" rel="noopener noreferrer">@sala_essence_</a></dd>
-                </div>
-                <div className="flex gap-3">
                   <dt className="w-24 shrink-0 text-[0.6875rem] uppercase tracking-[0.14em] text-black/50">Based in</dt>
-                  <dd className="font-medium">{site.locations.join(" · ")}</dd>
+                  <dd className="font-medium">{content.contact.locations.join(" · ")}</dd>
                 </div>
               </dl>
             </div>

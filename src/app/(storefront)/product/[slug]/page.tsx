@@ -9,14 +9,18 @@ import {
   categoryLabel,
   categoryPaths,
   formatNaira,
+  isSoldOut,
   ownershipLabel,
   priceDetail,
   priceLabel,
   shopProducts,
+  stockLabel,
 } from "@/lib/catalogue";
 import { loadProduct, loadShopProducts } from "@/lib/catalogue-source";
 import { JsonLd } from "@/components/seo/json-ld";
-import { site, whatsappLink } from "@/lib/site";
+import { site, waLinkFor } from "@/lib/site";
+import { loadSiteContent } from "@/lib/site-content";
+import { normaliseWhatsApp } from "@/lib/site-content-types";
 import { breadcrumbSchema, productSchema } from "@/lib/structured-data";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -74,7 +78,9 @@ export default async function ProductPage({ params }: PageProps) {
     .filter((item) => item.category === product.category && item.slug !== product.slug)
     .slice(0, 3);
 
-  const orderLink = whatsappLink(
+  const content = await loadSiteContent();
+  const orderLink = waLinkFor(
+    normaliseWhatsApp(content.contact.whatsapp),
     `Hello SÀLÀ ESSENCE, I'm interested in the ${product.name}${
       product.size ? ` (${product.size})` : ""
     }. Please confirm availability and delivery.`,
@@ -144,6 +150,17 @@ export default async function ProductPage({ params }: PageProps) {
                 {product.size}
               </span>
             ) : null}
+            {stockLabel(product) ? (
+              <span
+                className={
+                  isSoldOut(product)
+                    ? "rounded-full bg-black px-2.5 py-1 text-[0.5625rem] font-semibold uppercase tracking-[0.14em] text-cream"
+                    : "rounded-full border border-black/20 px-2.5 py-1 text-[0.5625rem] font-semibold uppercase tracking-[0.14em]"
+                }
+              >
+                {stockLabel(product)}
+              </span>
+            ) : null}
           </div>
 
           <div className="mt-6">
@@ -157,7 +174,10 @@ export default async function ProductPage({ params }: PageProps) {
                 priceNaira: product.priceNaira,
                 image: product.image,
                 imageAlt: product.imageAlt,
+                stockAvailable: product.stock?.tracked ? product.stock.quantity : undefined,
               }}
+              soldOut={isSoldOut(product)}
+              maxQuantity={product.stock?.tracked ? product.stock.quantity : undefined}
             />
           </div>
 

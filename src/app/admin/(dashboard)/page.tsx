@@ -119,7 +119,14 @@ export default async function AdminOverviewPage() {
                 <tbody>
                   {recentOrders.map((order) => (
                     <tr key={order.reference} className="border-b border-line/70 last:border-0">
-                      <td className="px-5 py-3 font-mono text-xs">{order.reference}</td>
+                      <td className="px-5 py-3 font-mono text-xs">
+                        <Link
+                          href={`/admin/orders/${order.reference}`}
+                          className="underline-offset-4 hover:underline"
+                        >
+                          {order.reference}
+                        </Link>
+                      </td>
                       <td className="px-5 py-3">
                         <span className="font-medium">{order.customer_name}</span>
                         <span className="block text-xs text-muted">{order.city}</span>
@@ -142,14 +149,42 @@ export default async function AdminOverviewPage() {
         </div>
       </section>
 
-      <section aria-labelledby="next" className="grid gap-4 md:grid-cols-2">
+      <section aria-labelledby="manage" className="grid gap-4 md:grid-cols-2">
         <div className="rounded-2xl border border-line bg-cream p-6">
-          <h2 id="next" className="font-display text-2xl">What is next in this phase</h2>
-          <ul className="mt-4 space-y-3 text-sm text-muted">
-            <li>Products: edit copy, prices, sizes, photos and visibility.</li>
-            <li>Orders: confirm, progress and complete an order, which reduces stock.</li>
-            <li>Website content: homepage copy, category intros, contact links and the announcement.</li>
-            <li>Stock: quantities, low stock warnings and sold out handling.</li>
+          <h2 id="manage" className="font-display text-2xl">Manage the shop</h2>
+          <ul className="mt-4 space-y-3 text-sm">
+            <li>
+              <Link href="/admin/products" className="font-medium underline-offset-4 hover:underline">
+                Products
+              </Link>
+              <span className="block text-xs text-muted">
+                Copy, prices, sizes, photos and visibility.
+              </span>
+            </li>
+            <li>
+              <Link href="/admin/orders" className="font-medium underline-offset-4 hover:underline">
+                Orders
+              </Link>
+              <span className="block text-xs text-muted">
+                Confirm, progress and complete an order.
+              </span>
+            </li>
+            <li>
+              <Link href="/admin/stock" className="font-medium underline-offset-4 hover:underline">
+                Stock
+              </Link>
+              <span className="block text-xs text-muted">
+                Quantities, low stock warnings and sold out handling.
+              </span>
+            </li>
+            <li>
+              <Link href="/admin/content" className="font-medium underline-offset-4 hover:underline">
+                Website content
+              </Link>
+              <span className="block text-xs text-muted">
+                Homepage copy, category intros, photos, contact links and the announcement.
+              </span>
+            </li>
           </ul>
         </div>
 

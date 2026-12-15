@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { RevealObserver } from "@/components/motion/reveal-observer";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ProductGrid } from "@/components/shop/product-grid";
 import { loadShopProducts } from "@/lib/catalogue-source";
-import { absoluteUrl, site, whatsappLink } from "@/lib/site";
+import { absoluteUrl, waLinkFor } from "@/lib/site";
+import { loadSiteContent } from "@/lib/site-content";
+import { normaliseWhatsApp } from "@/lib/site-content-types";
+import { publicStorageUrl } from "@/lib/image-url";
 import { breadcrumbSchema, faqSchema, itemListSchema } from "@/lib/structured-data";
 
 const faqs = [
@@ -66,13 +70,16 @@ export const metadata: Metadata = {
 };
 
 export default async function SkincarePage() {
-  const skincareProducts = (await loadShopProducts()).filter(
-    (product) => product.category === "skincare",
-  );
+  const [allProducts, content] = await Promise.all([loadShopProducts(), loadSiteContent()]);
+  const skincareProducts = allProducts.filter((product) => product.category === "skincare");
   const manufacturers = Array.from(
     new Set(skincareProducts.map((product) => product.manufacturer).filter(Boolean)),
   );
-  const orderLink = whatsappLink("Hello SÀLÀ ESSENCE, I would like to ask about skincare.");
+  const categoryContent = content.categories.skincare;
+  const orderLink = waLinkFor(
+    normaliseWhatsApp(content.contact.whatsapp),
+    "Hello SÀLÀ ESSENCE, I would like to ask about skincare.",
+  );
 
   return (
     <>
@@ -108,22 +115,32 @@ export default async function SkincarePage() {
 
             <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_0.75fr] lg:items-end">
               <div>
-                <p className="eyebrow text-muted">Skincare · Curated resale</p>
+                <p className="eyebrow text-muted">{categoryContent.eyebrow}</p>
                 <h1 className="mt-4 max-w-3xl font-display text-4xl leading-[1.02] md:text-6xl">
-                  Skincare, curated from external brands
+                  {categoryContent.title}
                 </h1>
               </div>
               <div>
                 <p className="max-w-md text-sm leading-relaxed text-muted">
-                  SÀLÀ ESSENCE resells these skincare products. We do not make them, and each
-                  listing names the manufacturer. Original branding and packaging are preserved.
+                  {categoryContent.intro}
                 </p>
                 <p className="mt-4 max-w-md border-l-2 border-brand pl-4 text-xs leading-relaxed text-muted">
-                  Prices are researched references, not confirmed selling prices. The final price,
-                  availability and delivery are agreed on WhatsApp.
+                  {categoryContent.note}
                 </p>
               </div>
             </div>
+
+            {categoryContent.image ? (
+              <div className="relative mt-10 aspect-[16/7] overflow-hidden rounded-2xl bg-sand">
+                <Image
+                  src={publicStorageUrl(categoryContent.image, "site-images")}
+                  alt={categoryContent.imageAlt}
+                  fill
+                  sizes="(min-width: 1024px) 1100px, 92vw"
+                  className="object-cover"
+                />
+              </div>
+            ) : null}
           </div>
         </section>
 
@@ -201,7 +218,7 @@ export default async function SkincarePage() {
             </Link>
           </div>
           <p className="mt-8 text-xs text-muted">
-            {site.name} · {site.locations.join(" · ")}
+            SÀLÀ ESSENCE · {content.contact.locations.join(" · ")}
           </p>
         </section>
       </div>

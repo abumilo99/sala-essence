@@ -10,11 +10,31 @@ The dashboard is for the store owner only: `Orelopesalamat@gmail.com`. Customers
 2. **Create the dashboard account in Supabase Auth.** Supabase Dashboard > Authentication >
    Users > Add user. Email `Orelopesalamat@gmail.com`, choose a strong password, and tick
    "Auto confirm user". This is the account whose email is on the allowlist.
-3. **Sign in once and turn on two-step verification.** Open `/admin`, sign in, then scan the
+3. **Apply the step 3 SQL.** Run `supabase/apply/phase5_step3.sql` in the same SQL editor. It
+   adds admin write access to the catalogue, the `product-images` and `site-images` buckets,
+   stock tracking, order events and the order status function. It is safe to re-run and must run
+   after step 2.
+4. **Sign in once and turn on two-step verification.** Open `/admin`, sign in, then scan the
    QR code with an authenticator app (Google Authenticator, Authy or similar) and enter the six
    digit code. The QR code and key are shown only during setup.
-4. **Keep the authenticator enrolled.** Each new sign-in asks for the email, password and a
+5. **Keep the authenticator enrolled.** Each new sign-in asks for the email, password and a
    fresh six digit code.
+
+## What you can manage
+
+- **Products:** copy, price and price label, size, stock, visibility, featured order. Perfume
+  sizes are left empty. Resale products must name their manufacturer.
+- **Photos:** upload a new photo to a product, set the cover, edit its description, or hide it.
+  Original files are never overwritten. Product photos live in the `product-images` bucket and
+  website photos in `site-images`.
+- **Stock:** off by default. When on, the storefront shows the quantity, a sold out product
+  cannot be added to the cart, and confirming an order reduces the quantity once.
+- **Orders:** confirm, process, fulfil or cancel. Confirming reduces tracked stock once;
+  cancelling a confirmed order returns it. Every change is recorded with your email and time.
+  The private note is never shown to the customer.
+- **Website content:** announcement bar, homepage hero and section copy, story, collection
+  photos, category introductions and banner photos, and contact links. The logo, yellow and
+  black identity, own-brand/resale rule and legal wording stay fixed.
 
 ## How access is protected
 

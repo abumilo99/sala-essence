@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { DashboardNav } from "@/components/admin/dashboard-nav";
 import { getAdminSession } from "@/lib/admin/session";
 import { signOutAction } from "../actions";
 
@@ -48,17 +49,7 @@ export default async function AdminDashboardLayout({
           </div>
         </div>
 
-        <nav aria-label="Dashboard" className="border-t border-cream/10">
-          <div className="mx-auto flex max-w-6xl gap-6 overflow-x-auto px-4 text-xs uppercase tracking-wide sm:px-6">
-            <Link href="/admin" className="border-b-2 border-brand py-3 font-semibold text-brand">
-              Overview
-            </Link>
-            <span className="cursor-default py-3 text-cream/40">Products</span>
-            <span className="cursor-default py-3 text-cream/40">Orders</span>
-            <span className="cursor-default py-3 text-cream/40">Website content</span>
-            <span className="cursor-default py-3 text-cream/40">Stock</span>
-          </div>
-        </nav>
+        <DashboardNav />
       </header>
 
       <main id="main" className="mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-14">

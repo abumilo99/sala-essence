@@ -19,6 +19,19 @@ export type CategorySlug = "hair-care" | "perfume" | "skincare";
  */
 export type PriceSource = "owner_list" | "reference";
 
+/**
+ * Live stock, when the owner tracks it for a product.
+ *
+ * Products are untracked by default, which keeps the earlier behaviour: stock is not shown
+ * and every order is confirmed on WhatsApp. A tracked product shows its quantity, cannot be
+ * added to the cart once it reaches zero, and is reduced when the owner confirms an order.
+ */
+export type ProductStock = {
+  tracked: boolean;
+  quantity: number;
+  lowThreshold: number;
+};
+
 export type CatalogueProduct = {
   slug: string;
   name: string;
@@ -31,6 +44,7 @@ export type CatalogueProduct = {
   description: string;
   priceNaira: number;
   priceSource?: PriceSource;
+  stock?: ProductStock;
   priceNote?: string;
   image: string;
   imageAlt: string;
@@ -474,6 +488,20 @@ export function formatNaira(amount: number): string {
     currency: "NGN",
     maximumFractionDigits: 0,
   }).format(amount);
+}
+
+/** True when the owner tracks this product and none are left. */
+export function isSoldOut(product: Pick<CatalogueProduct, "stock">): boolean {
+  return Boolean(product.stock?.tracked) && (product.stock?.quantity ?? 0) <= 0;
+}
+
+/** Storefront stock text, or null when the product is not tracked. */
+export function stockLabel(product: Pick<CatalogueProduct, "stock">): string | null {
+  if (!product.stock?.tracked) return null;
+  const { quantity, lowThreshold } = product.stock;
+  if (quantity <= 0) return "Sold out";
+  if (quantity <= lowThreshold) return `Only ${quantity} left`;
+  return "In stock";
 }
 
 /** Short badge text for a displayed price. */

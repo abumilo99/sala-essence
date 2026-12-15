@@ -21,6 +21,8 @@ export type CartItem = {
   image: string;
   imageAlt: string;
   quantity: number;
+  /** Remaining stock when the owner tracks it; undefined means untracked. */
+  stockAvailable?: number;
 };
 
 type CartContextValue = {
@@ -53,12 +55,20 @@ function isCartItem(value: unknown): value is CartItem {
     (item.manufacturer === undefined || typeof item.manufacturer === "string") &&
     typeof item.quantity === "number" &&
     Number.isInteger(item.quantity) &&
-    item.quantity > 0
+    item.quantity > 0 &&
+    (item.stockAvailable === undefined ||
+      (typeof item.stockAvailable === "number" && item.stockAvailable >= 0))
   );
 }
 
 function clampQuantity(quantity: number): number {
   return Math.min(MAX_QUANTITY, Math.max(1, Math.round(quantity)));
+}
+
+/** Quantity ceiling for a line: the tracked stock, otherwise the cart maximum. */
+function quantityCap(available?: number): number {
+  if (available === undefined) return MAX_QUANTITY;
+  return Math.max(1, Math.min(MAX_QUANTITY, Math.floor(available)));
 }
 
 export function CartProvider({ children }: { children: ReactNode }) {
@@ -88,23 +98,38 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [items, ready]);
 
   const addItem = useCallback((item: Omit<CartItem, "quantity">, quantity = 1) => {
+    if (item.stockAvailable !== undefined && item.stockAvailable <= 0) return;
+
     setItems((current) => {
       const existing = current.find((line) => line.slug === item.slug);
       if (existing) {
+        const cap = quantityCap(item.stockAvailable ?? existing.stockAvailable);
         return current.map((line) =>
           line.slug === item.slug
-            ? { ...line, quantity: clampQuantity(line.quantity + quantity) }
+            ? {
+                ...line,
+                stockAvailable: item.stockAvailable ?? line.stockAvailable,
+                quantity: Math.min(cap, clampQuantity(line.quantity + quantity)),
+              }
             : line,
         );
       }
-      return [...current, { ...item, quantity: clampQuantity(quantity) }];
+      return [
+        ...current,
+        {
+          ...item,
+          quantity: Math.min(quantityCap(item.stockAvailable), clampQuantity(quantity)),
+        },
+      ];
     });
   }, []);
 
   const setQuantity = useCallback((slug: string, quantity: number) => {
     setItems((current) =>
       current.map((line) =>
-        line.slug === slug ? { ...line, quantity: clampQuantity(quantity) } : line,
+        line.slug === slug
+          ? { ...line, quantity: Math.min(quantityCap(line.stockAvailable), clampQuantity(quantity)) }
+          : line,
       ),
     );
   }, []);

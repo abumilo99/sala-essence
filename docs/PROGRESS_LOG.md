@@ -5,6 +5,56 @@ remains open.
 
 ---
 
+## 2026-12-15 — Phase 5 step 3: product, stock, order and website content screens
+
+**State:** CODE COMPLETE AND BUILT LOCALLY, WAITING ON THE STEP 3 SQL BEFORE DEPLOY
+
+### Completed
+
+- Added `supabase/migrations/20261214130000_admin_capabilities.sql` and the runnable
+  `supabase/apply/phase5_step3.sql`:
+  - admin write policies for categories, products, variants and images;
+  - public `product-images` and `site-images` storage buckets with admin-only writes;
+  - `products.track_stock` so stock display and enforcement are opt-in per product;
+  - `orders.stock_committed` and `orders.owner_note`;
+  - `order_events` audit trail and `admin_set_order_status()` which reduces tracked stock once
+    on confirmation and restores it if a confirmed order is cancelled.
+- Added the dashboard screens: products list with category/status/search filters, new product,
+  product editor with photo uploads and cover/alt/visibility controls, stock, orders list and
+  order detail with status workflow, private note and history.
+- Added the website content manager: announcement bar, homepage hero, collections, featured
+  section, story, contact links (WhatsApp, email, Instagram, TikTok, locations), collection
+  photos and category introductions with optional banner photos.
+- Wired the storefront to the saved content with the approved live copy as defaults, so the
+  site does not change until the owner edits a field.
+- Added storefront stock states: badges on cards and product pages, sold out blocking, cart
+  quantity caps and server-side stock checks in `POST /api/orders`.
+- Updated the dashboard navigation to the real screens.
+
+### Verified
+
+- Step 3 SQL applied twice against PGlite with mocked Supabase auth claims: idempotent.
+- Policy behaviour: anonymous, aal1 and non-allowlisted users cannot write products, change an
+  order status or upload to either bucket. An aal2 allowlisted admin can.
+- Stock: confirmation reduces tracked stock once, repeat confirmation is idempotent, advancing
+  to processing does not take stock again, cancelling a confirmed order restores it, cancelling
+  a pending order leaves stock, quantities floor at zero and untracked products are untouched.
+- Direct order status updates are denied; `owner_note` is the only directly editable order field.
+- `npm run typecheck`, `npm run lint` and `npm run build` pass.
+- Local production server: all storefront routes return 200; `/admin`, `/admin/products`,
+  `/admin/orders` and `/admin/content` redirect to `/admin/login` without a session; the home
+  page still renders the approved copy, contact email and TikTok link with no long dashes.
+
+### Open
+
+- The owner must run `supabase/apply/phase5_step3.sql` before the product, stock and order
+  screens can load (the public catalogue keeps working because the loader tolerates the new
+  columns being absent).
+- After the SQL: verify a product edit, a photo upload, a stock change, an order confirmation
+  and the stock reduction end to end, then deploy.
+
+---
+
 ## 2026-12-14 — Phase 5 step 2: admin allowlist, TOTP sign-in and dashboard shell
 
 **State:** CODE COMPLETE AND TESTED LOCALLY, WAITING ON THE STEP 2 SQL AND THE AUTH USER

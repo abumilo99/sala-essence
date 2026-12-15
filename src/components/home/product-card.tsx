@@ -1,6 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { formatNaira, priceLabel } from "@/lib/catalogue";
+import {
+  formatNaira,
+  isSoldOut,
+  priceLabel,
+  stockLabel,
+  type ProductStock,
+} from "@/lib/catalogue";
 import { cn } from "@/lib/cn";
 
 export type ProductCardData = {
@@ -15,6 +21,7 @@ export type ProductCardData = {
   image: string;
   imageAlt: string;
   position?: string;
+  stock?: ProductStock;
 };
 
 export function ProductCard({ product }: { product: ProductCardData }) {
@@ -40,6 +47,16 @@ export function ProductCard({ product }: { product: ProductCardData }) {
           <span className="absolute left-2 top-2 rounded-full bg-cream/95 px-2.5 py-1 text-[0.5625rem] font-semibold uppercase tracking-[0.14em] text-black">
             {product.ownership === "own_brand" ? "Own line" : "Curated resale"}
           </span>
+          {stockLabel(product) ? (
+            <span
+              className={cn(
+                "absolute right-2 top-2 rounded-full px-2.5 py-1 text-[0.5625rem] font-semibold uppercase tracking-[0.14em]",
+                isSoldOut(product) ? "bg-black text-cream" : "bg-brand text-black",
+              )}
+            >
+              {stockLabel(product)}
+            </span>
+          ) : null}
         </div>
 
         <div className="flex flex-1 flex-col px-3 pb-3 pt-2.5">

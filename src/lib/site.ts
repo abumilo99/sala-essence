@@ -42,11 +42,16 @@ export function formatWhatsApp(digits: string): string {
   return `+${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6, 9)} ${digits.slice(9)}`;
 }
 
-/** Official click-to-chat URL, or null when the number has not been configured. */
-export function whatsappLink(message?: string): string | null {
-  if (!site.whatsappDigits) return null;
-  const base = `https://wa.me/${site.whatsappDigits}`;
+/** Click-to-chat URL for a given number, or null when it is empty. */
+export function waLinkFor(digits: string, message?: string): string | null {
+  if (!digits) return null;
+  const base = `https://wa.me/${digits}`;
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+}
+
+/** Click-to-chat URL from the environment number, or null when it is not configured. */
+export function whatsappLink(message?: string): string | null {
+  return waLinkFor(site.whatsappDigits, message);
 }
 
 export const navigation = [

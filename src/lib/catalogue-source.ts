@@ -7,6 +7,7 @@ import {
   type CatalogueProduct,
   type CategorySlug,
 } from "@/lib/catalogue";
+import { publicStorageUrl } from "@/lib/image-url";
 
 /**
  * Catalogue source.
@@ -45,17 +46,12 @@ type ProductRow = {
   price_kobo: number;
   price_source: "owner_list" | "reference";
   sort_order: number;
+  track_stock?: boolean;
+  stock_quantity?: number;
+  low_stock_threshold?: number;
   categories: { slug: string } | { slug: string }[] | null;
   product_images: ImageRow[] | null;
 };
-
-function publicImageUrl(path: string): string {
-  if (path.startsWith("http://") || path.startsWith("https://") || path.startsWith("/")) {
-    return path;
-  }
-  const encoded = path.split("/").map(encodeURIComponent).join("/");
-  return `${supabaseUrl}/storage/v1/object/public/product-images/${encoded}`;
-}
 
 function mapRow(row: ProductRow): CatalogueProduct | null {
   const category = Array.isArray(row.categories) ? row.categories[0] : row.categories;
@@ -85,7 +81,12 @@ function mapRow(row: ProductRow): CatalogueProduct | null {
     description: row.description,
     priceNaira: Math.round(row.price_kobo / 100),
     priceSource: row.price_source === "owner_list" ? "owner_list" : "reference",
-    image: publicImageUrl(cover.storage_path),
+    stock: {
+      tracked: Boolean(row.track_stock),
+      quantity: Math.max(0, Number(row.stock_quantity) || 0),
+      lowThreshold: Math.max(0, Number(row.low_stock_threshold) || 0),
+    },
+    image: publicStorageUrl(cover.storage_path),
     imageAlt: cover.alt_text || row.name,
     imageNote: cover.note ?? undefined,
     position: cover.focal_point ?? undefined,
@@ -96,18 +97,9 @@ async function fetchCatalogueRows(): Promise<ProductRow[] | null> {
   if (!supabaseUrl || !supabaseKey) return null;
 
   const params = new URLSearchParams({
+    // "*" keeps the public catalogue working while newer columns are still being added.
     select: [
-      "slug",
-      "name",
-      "ownership",
-      "manufacturer_name",
-      "size_label",
-      "size_note",
-      "short_description",
-      "description",
-      "price_kobo",
-      "price_source",
-      "sort_order",
+      "*",
       "categories!inner(slug)",
       "product_images(storage_path,alt_text,is_cover,sort_order,approval_status,focal_point,note)",
     ].join(","),

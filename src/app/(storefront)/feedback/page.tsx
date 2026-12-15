@@ -5,7 +5,9 @@ import { RevealObserver } from "@/components/motion/reveal-observer";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ButtonLink } from "@/components/ui/button";
 import { buyerFeedback } from "@/lib/feedback";
-import { site, whatsappLink } from "@/lib/site";
+import { waLinkFor } from "@/lib/site";
+import { loadSiteContent } from "@/lib/site-content";
+import { normaliseWhatsApp } from "@/lib/site-content-types";
 import { breadcrumbSchema } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
@@ -45,8 +47,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default function FeedbackPage() {
-  const feedbackLink = whatsappLink(
+export default async function FeedbackPage() {
+  const content = await loadSiteContent();
+  const feedbackLink = waLinkFor(
+    normaliseWhatsApp(content.contact.whatsapp),
     "Hello SÀLÀ ESSENCE, I would like to share feedback about my order.",
   );
 
@@ -157,7 +161,7 @@ export default function FeedbackPage() {
               ) : (
                 <div className="mt-6">
                   <ButtonLink
-                    href={site.instagramUrl}
+                    href={content.contact.instagram || "#"}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -214,7 +218,7 @@ export default function FeedbackPage() {
             </div>
           </div>
           <p className="mt-8 text-xs text-muted">
-            {site.name} · {site.locations.join(" · ")}
+            SÀLÀ ESSENCE · {content.contact.locations.join(" · ")}
           </p>
         </section>
       </div>

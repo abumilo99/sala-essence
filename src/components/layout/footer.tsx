@@ -1,12 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
-import { formatWhatsApp, site, whatsappLink } from "@/lib/site";
+import { formatWhatsApp, waLinkFor } from "@/lib/site";
+import { loadSiteContent } from "@/lib/site-content";
+import { normaliseWhatsApp } from "@/lib/site-content-types";
 
-export function Footer() {
-  const orderLink = whatsappLink(
+export async function Footer() {
+  const content = await loadSiteContent();
+  const digits = normaliseWhatsApp(content.contact.whatsapp);
+  const orderLink = waLinkFor(
+    digits,
     "Hello SÀLÀ ESSENCE, I would like to ask about your products.",
   );
-  const whatsappLabel = formatWhatsApp(site.whatsappDigits);
+  const whatsappLabel = formatWhatsApp(digits);
 
   return (
     <footer className="bg-ink text-cream">
@@ -60,38 +65,40 @@ export function Footer() {
             ) : (
               <li className="text-cream/65">WhatsApp line to be published</li>
             )}
-            {site.contactEmail ? (
+            {content.contact.email ? (
               <li>
-                <a className="break-all hover:text-brand" href={`mailto:${site.contactEmail}`}>
-                  {site.contactEmail}
+                <a className="break-all hover:text-brand" href={`mailto:${content.contact.email}`}>
+                  {content.contact.email}
                 </a>
               </li>
             ) : null}
-            <li>
-              <a
-                className="hover:text-brand"
-                href={site.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Instagram
-              </a>
-            </li>
-            {site.tiktokUrl ? (
+            {content.contact.instagram ? (
               <li>
                 <a
                   className="hover:text-brand"
-                  href={site.tiktokUrl}
+                  href={content.contact.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  TikTok
+                  {content.contact.instagramLabel || "Instagram"}
+                </a>
+              </li>
+            ) : null}
+            {content.contact.tiktok ? (
+              <li>
+                <a
+                  className="hover:text-brand"
+                  href={content.contact.tiktok}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {content.contact.tiktokLabel || "TikTok"}
                 </a>
               </li>
             ) : null}
           </ul>
           <p className="mt-6 text-xs leading-relaxed text-cream/70">
-            {site.locations.join(" · ")}
+            {content.contact.locations.join(" · ")}
           </p>
         </div>
       </div>

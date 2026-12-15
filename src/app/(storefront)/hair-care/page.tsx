@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button";
 import { RevealObserver } from "@/components/motion/reveal-observer";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ProductGrid } from "@/components/shop/product-grid";
 import { loadShopProducts } from "@/lib/catalogue-source";
-import { absoluteUrl, site, whatsappLink } from "@/lib/site";
+import { absoluteUrl, waLinkFor } from "@/lib/site";
+import { loadSiteContent } from "@/lib/site-content";
+import { normaliseWhatsApp } from "@/lib/site-content-types";
+import { publicStorageUrl } from "@/lib/image-url";
 import {
   breadcrumbSchema,
   faqSchema,
@@ -84,10 +88,11 @@ export const metadata: Metadata = {
 };
 
 export default async function HairCarePage() {
-  const hairCareProducts = (await loadShopProducts()).filter(
-    (product) => product.category === "hair-care",
-  );
-  const orderLink = whatsappLink(
+  const [allProducts, content] = await Promise.all([loadShopProducts(), loadSiteContent()]);
+  const hairCareProducts = allProducts.filter((product) => product.category === "hair-care");
+  const categoryContent = content.categories["hair-care"];
+  const orderLink = waLinkFor(
+    normaliseWhatsApp(content.contact.whatsapp),
     "Hello SÀLÀ ESSENCE, I would like help choosing hair care products.",
   );
 
@@ -121,23 +126,32 @@ export default async function HairCarePage() {
 
             <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_0.75fr] lg:items-end">
               <div>
-                <p className="eyebrow text-muted">Hair care · Made by SÀLÀ ESSENCE</p>
+                <p className="eyebrow text-muted">{categoryContent.eyebrow}</p>
                 <h1 className="mt-4 max-w-3xl font-display text-4xl leading-[1.02] md:text-6xl">
-                  Hair care made in Nigeria, for all hair types
+                  {categoryContent.title}
                 </h1>
               </div>
               <div>
                 <p className="max-w-md text-sm leading-relaxed text-muted">
-                  Our own line covers the everyday steps: shampoo, deep conditioner, leave-in
-                  conditioner, hair growth oil, growth spray and hair butter. It is made for HIM
-                  &amp; HER and for all hair types.
+                  {categoryContent.intro}
                 </p>
                 <p className="mt-4 max-w-md border-l-2 border-brand pl-4 text-xs leading-relaxed text-muted">
-                  Prices come from the owner&apos;s current price list and are labelled Confirmed
-                  price. Delivery, availability and payment are agreed on WhatsApp.
+                  {categoryContent.note}
                 </p>
               </div>
             </div>
+
+            {categoryContent.image ? (
+              <div className="relative mt-10 aspect-[16/7] overflow-hidden rounded-2xl bg-sand">
+                <Image
+                  src={publicStorageUrl(categoryContent.image, "site-images")}
+                  alt={categoryContent.imageAlt}
+                  fill
+                  sizes="(min-width: 1024px) 1100px, 92vw"
+                  className="object-cover"
+                />
+              </div>
+            ) : null}
           </div>
         </section>
 
@@ -232,7 +246,7 @@ export default async function HairCarePage() {
             </div>
           </div>
           <p className="mt-8 text-xs text-muted">
-            {site.name} · {site.locations.join(" · ")}
+            SÀLÀ ESSENCE · {content.contact.locations.join(" · ")}
           </p>
         </section>
       </div>

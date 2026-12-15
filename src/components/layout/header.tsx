@@ -5,13 +5,24 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useCart } from "@/components/cart/cart-provider";
 import { ButtonLink } from "@/components/ui/button";
-import { navigation, site, whatsappLink } from "@/lib/site";
+import { navigation, waLinkFor } from "@/lib/site";
+import {
+  normaliseWhatsApp,
+  type AnnouncementContent,
+  type ContactContent,
+} from "@/lib/site-content-types";
 import { cn } from "@/lib/cn";
 
-export function Header() {
+type HeaderProps = {
+  contact: ContactContent;
+  announcement: AnnouncementContent;
+};
+
+export function Header({ contact, announcement }: HeaderProps) {
   const [open, setOpen] = useState(false);
   const { count } = useCart();
-  const orderLink = whatsappLink(
+  const orderLink = waLinkFor(
+    normaliseWhatsApp(contact.whatsapp),
     "Hello SÀLÀ ESSENCE, I would like to ask about your products.",
   );
 
@@ -26,6 +37,33 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line/70 bg-cream">
+      {announcement.enabled && announcement.text ? (
+        <div className="bg-brand text-black">
+          <div className="container-sala flex flex-wrap items-center justify-center gap-x-2 gap-y-1 py-2 text-center text-[0.6875rem] font-medium">
+            <span>{announcement.text}</span>
+            {announcement.href && announcement.linkLabel ? (
+              announcement.href.startsWith("http") ? (
+                <a
+                  href={announcement.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-4 hover:no-underline"
+                >
+                  {announcement.linkLabel}
+                </a>
+              ) : (
+                <Link
+                  href={announcement.href}
+                  className="underline underline-offset-4 hover:no-underline"
+                  onClick={() => setOpen(false)}
+                >
+                  {announcement.linkLabel}
+                </Link>
+              )
+            ) : null}
+          </div>
+        </div>
+      ) : null}
       <div className="container-sala flex h-[72px] items-center justify-between gap-4 md:h-20">
         <div className="flex items-center gap-3">
           <button
@@ -149,7 +187,7 @@ export function Header() {
             Order on WhatsApp
           </ButtonLink>
         ) : (
-          <p className="mt-5 text-xs text-muted">{site.name} WhatsApp line is not published yet.</p>
+          <p className="mt-5 text-xs text-muted">SÀLÀ ESSENCE WhatsApp line is not published yet.</p>
         )}
       </div>
     </header>

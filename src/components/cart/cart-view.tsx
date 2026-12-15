@@ -79,6 +79,18 @@ export function CartView() {
       return;
     }
 
+    const blocked = items.some(
+      (item) =>
+        item.stockAvailable !== undefined &&
+        (item.stockAvailable <= 0 || item.quantity > item.stockAvailable),
+    );
+    if (blocked) {
+      setServerError(
+        "Some items are sold out or exceed the available stock. Update your cart to continue.",
+      );
+      return;
+    }
+
     setSubmitting(true);
     try {
       const response = await fetch("/api/orders", {
@@ -144,6 +156,11 @@ export function CartView() {
   }
 
   const itemCount = items.reduce((total, item) => total + item.quantity, 0);
+  const stockBlocked = items.some(
+    (item) =>
+      item.stockAvailable !== undefined &&
+      (item.stockAvailable <= 0 || item.quantity > item.stockAvailable),
+  );
 
   return (
     <div className="mt-10 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-14">
@@ -217,7 +234,11 @@ export function CartView() {
                       <button
                         type="button"
                         onClick={() => setQuantity(item.slug, item.quantity + 1)}
-                        disabled={item.quantity >= 99}
+                        disabled={
+                          item.quantity >= 99 ||
+                          (item.stockAvailable !== undefined &&
+                            item.quantity >= item.stockAvailable)
+                        }
                         aria-label={`Increase quantity of ${item.name}`}
                         className="grid size-9 place-items-center rounded-r-lg transition-colors hover:text-black disabled:opacity-35"
                       >
@@ -234,6 +255,19 @@ export function CartView() {
                     </button>
                   </div>
                 )}
+
+                {item.stockAvailable !== undefined && item.stockAvailable <= 0 ? (
+                  <p className="text-xs text-red-700">
+                    Sold out. Remove this item to continue.
+                  </p>
+                ) : item.stockAvailable !== undefined &&
+                  item.quantity > item.stockAvailable ? (
+                  <p className="text-xs text-red-700">
+                    Only {item.stockAvailable} left. Reduce the quantity to continue.
+                  </p>
+                ) : item.stockAvailable !== undefined && item.stockAvailable <= 5 ? (
+                  <p className="text-xs text-muted">Only {item.stockAvailable} left in stock.</p>
+                ) : null}
               </div>
             </li>
           ))}
@@ -467,7 +501,14 @@ export function CartView() {
               </p>
             ) : null}
 
-            <Button type="submit" disabled={submitting} className="mt-5 w-full">
+            {stockBlocked ? (
+              <p className="mt-4 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-xs leading-relaxed text-red-800">
+                Some items are sold out or exceed the available stock. Update the quantities or
+                remove the item to continue.
+              </p>
+            ) : null}
+
+            <Button type="submit" disabled={submitting || stockBlocked} className="mt-5 w-full">
               {submitting ? "Creating order…" : "Send order on WhatsApp"}
             </Button>
 

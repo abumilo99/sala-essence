@@ -3,6 +3,7 @@ import { CartProvider } from "@/components/cart/cart-provider";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { JsonLd } from "@/components/seo/json-ld";
+import { loadSiteContent } from "@/lib/site-content";
 import { organizationSchema, websiteSchema } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
@@ -58,7 +59,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default function StorefrontLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function StorefrontLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  const content = await loadSiteContent();
+
   return (
     <>
       <a
@@ -69,7 +74,7 @@ export default function StorefrontLayout({ children }: Readonly<{ children: Reac
       </a>
       <JsonLd data={[organizationSchema(), websiteSchema()]} />
       <CartProvider>
-        <Header />
+        <Header contact={content.contact} announcement={content.announcement} />
         <main id="main">{children}</main>
         <Footer />
       </CartProvider>

@@ -2,7 +2,9 @@ import { NextResponse } from "next/server";
 import type { CartItem } from "@/components/cart/cart-provider";
 import { loadShopProducts } from "@/lib/catalogue-source";
 import { buildOrderMessage, type OrderCustomer } from "@/lib/order-message";
-import { whatsappLink } from "@/lib/site";
+import { waLinkFor } from "@/lib/site";
+import { loadSiteContent } from "@/lib/site-content";
+import { normaliseWhatsApp } from "@/lib/site-content-types";
 
 export const runtime = "nodejs";
 
@@ -102,6 +104,14 @@ export async function POST(request: Request) {
       );
     }
 
+    if (product.stock?.tracked && product.stock.quantity < quantity) {
+      const message =
+        product.stock.quantity <= 0
+          ? `${product.name} is sold out. Please remove it from your cart.`
+          : `Only ${product.stock.quantity} of ${product.name} left in stock. Update your cart and try again.`;
+      return NextResponse.json({ error: message }, { status: 409 });
+    }
+
     lines.push({
       slug: product.slug,
       name: product.name,
@@ -126,7 +136,9 @@ export async function POST(request: Request) {
     );
   }
 
-  if (!whatsappLink("")) {
+  const content = await loadSiteContent();
+  const whatsappNumber = normaliseWhatsApp(content.contact.whatsapp);
+  if (!whatsappNumber) {
     return NextResponse.json(
       { error: "The WhatsApp line is not published yet." },
       { status: 503 },
@@ -215,7 +227,7 @@ export async function POST(request: Request) {
     subtotalNaira: storedSubtotal,
   });
 
-  const link = whatsappLink(message);
+  const link = waLinkFor(whatsappNumber, message);
   if (!link) {
     return NextResponse.json(
       { error: "The WhatsApp line is not published yet." },

@@ -6,10 +6,13 @@ import { useMemo, useState } from "react";
 import {
   categories,
   formatNaira,
+  isSoldOut,
   priceLabel,
+  stockLabel,
   type CatalogueProduct,
   type CategorySlug,
 } from "@/lib/catalogue";
+import { cn } from "@/lib/cn";
 
 type CategoryFilter = CategorySlug | "all";
 type SortKey = "featured" | "price-asc" | "price-desc" | "name";
@@ -40,6 +43,16 @@ function ProductTile({ product }: { product: CatalogueProduct }) {
         <span className="absolute left-2 top-2 rounded-full bg-cream/95 px-2.5 py-1 text-[0.5625rem] font-semibold uppercase tracking-[0.14em] text-black">
           {product.ownership === "own_brand" ? "Own brand" : "Curated resale"}
         </span>
+        {stockLabel(product) ? (
+          <span
+            className={cn(
+              "absolute right-2 top-2 rounded-full px-2.5 py-1 text-[0.5625rem] font-semibold uppercase tracking-[0.14em]",
+              isSoldOut(product) ? "bg-black text-cream" : "bg-brand text-black",
+            )}
+          >
+            {stockLabel(product)}
+          </span>
+        ) : null}
       </div>
 
       <div className="flex flex-1 flex-col px-3 pb-3 pt-2.5">

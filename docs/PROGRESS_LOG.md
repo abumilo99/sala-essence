@@ -5,6 +5,27 @@ remains open.
 
 ---
 
+## 2026-12-15 — Social icons on the contact section and footer
+
+**State:** DEPLOYED AND VERIFIED LIVE
+
+### Completed
+
+- Added `src/components/ui/social-icons.tsx` with inline Instagram and TikTok glyphs drawn in the
+  current text colour, so they work on the yellow contact panel and the black footer.
+- The contact section now shows `@sala_essence_` (Instagram) and `@sala_essence` (TikTok) as
+  rounded chips with icons, next to WhatsApp, email and locations.
+- The footer contact list shows the same two icons before each handle.
+
+### Verified
+
+- `npm run typecheck`, `npm run lint` and `npm run build` pass.
+- Live check at `https://sala-essence.vercel.app`: four social icons render (contact and footer),
+  Instagram links to `https://www.instagram.com/sala_essence_/` and TikTok to
+  `https://www.tiktok.com/@sala_essence`.
+
+---
+
 ## 2026-12-15 — Phase 5 step 3b: real order list and photos while adding a product
 
 **State:** CODE COMPLETE AND BUILT LOCALLY, WAITING ON THE CLEANUP SQL AND DEPLOY

@@ -14,17 +14,21 @@ The dashboard is for the store owner only: `Orelopesalamat@gmail.com`. Customers
    adds admin write access to the catalogue, the `product-images` and `site-images` buckets,
    stock tracking, order events and the order status function. It is safe to re-run and must run
    after step 2.
-4. **Sign in once and turn on two-step verification.** Open `/admin`, sign in, then scan the
+4. **Apply the order cleanup SQL before launch.** Run
+   `supabase/apply/phase5_step3b_test_orders.sql`. It removes the five sample orders used to
+   test the WhatsApp flow and stores every new order as a real order. It is safe to re-run.
+5. **Sign in once and turn on two-step verification.** Open `/admin`, sign in, then scan the
    QR code with an authenticator app (Google Authenticator, Authy or similar) and enter the six
    digit code. The QR code and key are shown only during setup.
-5. **Keep the authenticator enrolled.** Each new sign-in asks for the email, password and a
+6. **Keep the authenticator enrolled.** Each new sign-in asks for the email, password and a
    fresh six digit code.
 
 ## What you can manage
 
 - **Products:** copy, price and price label, size, stock, visibility, featured order. Perfume
   sizes are left empty. Resale products must name their manufacturer.
-- **Photos:** upload a new photo to a product, set the cover, edit its description, or hide it.
+- **Photos:** add photos while creating a product, or upload more to an existing one. Set the
+  cover, edit its description, or hide it. The first photo on a new product becomes the cover.
   Original files are never overwritten. Product photos live in the `product-images` bucket and
   website photos in `site-images`.
 - **Stock:** off by default. When on, the storefront shows the quantity, a sold out product

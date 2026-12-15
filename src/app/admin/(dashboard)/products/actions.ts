@@ -131,6 +131,70 @@ function readProduct(formData: FormData, slugOverride?: string): { error: string
   };
 }
 
+type StagedImage = {
+  path: string;
+  width: number;
+  height: number;
+  isCover: boolean;
+};
+
+/** Photos uploaded on the create screen, passed as JSON in the hidden "images" field. */
+function readStagedImages(formData: FormData): StagedImage[] {
+  const raw = text(formData, "images");
+  if (!raw) return [];
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return [];
+  }
+  if (!Array.isArray(parsed)) return [];
+
+  const images: StagedImage[] = [];
+  for (const item of parsed.slice(0, 12)) {
+    if (!item || typeof item !== "object") continue;
+    const record = item as Record<string, unknown>;
+    const path = typeof record.path === "string" ? record.path.trim() : "";
+    const width = Math.round(Number(record.width));
+    const height = Math.round(Number(record.height));
+
+    if (!/^[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9._-]+$/.test(path)) continue;
+    if (!Number.isFinite(width) || width < 1 || !Number.isFinite(height) || height < 1) continue;
+
+    images.push({ path, width, height, isCover: record.isCover === true });
+  }
+  return images;
+}
+
+async function attachStagedImages(
+  supabase: Awaited<ReturnType<typeof createServerSupabase>>,
+  productId: string,
+  productName: string,
+  formData: FormData,
+) {
+  const staged = readStagedImages(formData);
+  if (!staged.length) return;
+
+  const coverIndex = Math.max(0, staged.findIndex((image) => image.isCover));
+  const now = new Date().toISOString();
+  const rows = staged.map((image, index) => ({
+    product_id: productId,
+    storage_path: image.path,
+    kind: "original" as const,
+    alt_text: `${productName} photo`.slice(0, 200),
+    width: image.width,
+    height: image.height,
+    approval_status: "approved" as const,
+    approved_at: now,
+    sort_order: index,
+    is_cover: index === coverIndex,
+  }));
+
+  const { error } = await supabase.from("product_images").insert(rows);
+  if (error) console.error("[admin] attach new product photos failed", error.message);
+}
+
 function revalidateCatalogue(slug: string, category: string) {
   revalidatePath("/");
   revalidatePath("/shop");
@@ -167,15 +231,21 @@ export async function createProductAction(
 
   if (!categoryRow?.id) return { error: "The category could not be found." };
 
-  const { error } = await supabase.from("products").insert({
-    ...productFields,
-    category_id: categoryRow.id,
-  });
+  const { data: created, error } = await supabase
+    .from("products")
+    .insert({
+      ...productFields,
+      category_id: categoryRow.id,
+    })
+    .select("id")
+    .single();
 
-  if (error) {
-    console.error("[admin] create product failed", error.message);
-    return { error: friendlyDatabaseError(error.message) };
+  if (error || !created?.id) {
+    console.error("[admin] create product failed", error?.message);
+    return { error: friendlyDatabaseError(error?.message ?? "") };
   }
+
+  await attachStagedImages(supabase, created.id, values.name, formData);
 
   revalidateCatalogue(values.slug, categorySlug);
   redirect(`/admin/products/${values.slug}?created=1`);

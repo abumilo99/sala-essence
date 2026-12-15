@@ -15,6 +15,7 @@ import {
 } from "@/components/admin/form-styles";
 import type { AdminProduct, AdminProductImage } from "@/lib/admin/products";
 import { publicStorageUrl } from "@/lib/image-url";
+import { slugify } from "@/lib/slug";
 import { createBrowserSupabase } from "@/lib/supabase/client";
 import {
   registerImageAction,
@@ -73,7 +74,9 @@ export function ProductEditor({
         ) : null}
         {state.ok || created ? (
           <p role="status" className="rounded-md border border-green-300 bg-green-50 px-4 py-3 text-sm text-green-900">
-            {state.ok ? "Product saved. The storefront has been refreshed." : "Product created. Add photos below if you have them."}
+            {state.ok
+              ? "Product saved. The storefront has been refreshed."
+              : "Product created. Add more photos below if you need them."}
           </p>
         ) : null}
 
@@ -264,6 +267,8 @@ export function ProductEditor({
           </div>
         </section>
 
+        {!isEdit ? <NewImages /> : null}
+
         <div className="flex flex-wrap items-center gap-3">
           <SubmitButton pendingText="Saving...">{isEdit ? "Save changes" : "Create product"}</SubmitButton>
           <span className="text-xs text-muted">
@@ -274,6 +279,199 @@ export function ProductEditor({
 
       {isEdit && product ? <ImageManager product={product} /> : null}
     </div>
+  );
+}
+
+const categorySlugs = ["hair-care", "perfume", "skincare"] as const;
+
+type StagedImage = {
+  path: string;
+  width: number;
+  height: number;
+  isCover: boolean;
+};
+
+/**
+ * Photos while a product is being created. Each photo is uploaded to storage right away and
+ * listed in a hidden field; the create action attaches them to the new product in one step.
+ */
+function NewImages() {
+  const fileInput = useRef<HTMLInputElement>(null);
+  const [images, setImages] = useState<StagedImage[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleUpload(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    const form = event.currentTarget.form;
+    if (!file || !form) return;
+
+    setError(null);
+
+    const data = new FormData(form);
+    const category = String(data.get("category") ?? "");
+    const name = String(data.get("name") ?? "").trim();
+    const slug = slugify(String(data.get("slug") ?? "") || name);
+
+    if (!categorySlugs.includes(category as (typeof categorySlugs)[number])) {
+      setError("Choose a category first, then add photos.");
+      return;
+    }
+    if (!slug) {
+      setError("Type the product name first, then add photos.");
+      return;
+    }
+    if (!ALLOWED_TYPES.includes(file.type)) {
+      setError("Use a JPG, PNG or WebP photo.");
+      return;
+    }
+    if (file.size > MAX_UPLOAD_BYTES) {
+      setError("That photo is larger than 8 MB. Resize it and try again.");
+      return;
+    }
+
+    setBusy(true);
+    try {
+      const dims = await readDimensions(file);
+      const extension =
+        file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+      const path = `${category}/${slug}/${crypto.randomUUID()}.${extension}`;
+
+      const supabase = createBrowserSupabase();
+      const { error: uploadError } = await supabase.storage
+        .from("product-images")
+        .upload(path, file, { contentType: file.type, upsert: false });
+
+      if (uploadError) {
+        setError(
+          uploadError.message.toLowerCase().includes("policy") ||
+            uploadError.message.toLowerCase().includes("row-level")
+            ? "The upload was refused. Sign in again with your authenticator code and retry."
+            : "Could not upload the photo. Check your connection and try again.",
+        );
+        return;
+      }
+
+      setImages((current) => [
+        ...current,
+        { path, width: dims.width, height: dims.height, isCover: current.length === 0 },
+      ]);
+      if (fileInput.current) fileInput.current.value = "";
+    } catch (uploadFailure) {
+      setError(
+        uploadFailure instanceof Error ? uploadFailure.message : "Could not upload the photo.",
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function makeCover(index: number) {
+    setImages((current) =>
+      current.map((image, position) => ({ ...image, isCover: position === index })),
+    );
+  }
+
+  function remove(index: number) {
+    setImages((current) => {
+      const next = current.filter((_, position) => position !== index);
+      if (next.some((image) => image.isCover)) return next;
+      return next.map((image, position) =>
+        position === 0 ? { ...image, isCover: true } : image,
+      );
+    });
+  }
+
+  return (
+    <section className={panelClass}>
+      <h2 className="font-display text-2xl">Photos</h2>
+      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+        Add photos now and they are attached when you create the product. The first photo becomes
+        the cover shown on the shop and home page. Original files are never overwritten.
+      </p>
+
+      <input
+        type="hidden"
+        name="images"
+        value={JSON.stringify(
+          images.map(({ path, width, height, isCover }) => ({ path, width, height, isCover })),
+        )}
+      />
+
+      <div className="mt-5 rounded-xl border border-dashed border-line bg-white/60 p-5">
+        <label htmlFor="new-photo-upload" className={labelClass}>
+          Add a photo
+        </label>
+        <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <input
+            ref={fileInput}
+            id="new-photo-upload"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            onChange={handleUpload}
+            disabled={busy}
+            className="block w-full text-sm text-muted file:mr-4 file:rounded-sm file:border-0 file:bg-black file:px-4 file:py-2.5 file:text-xs file:font-semibold file:uppercase file:tracking-wide file:text-cream hover:file:bg-brand hover:file:text-black"
+          />
+          {busy ? <span className="text-xs text-muted">Uploading...</span> : null}
+        </div>
+        <p className={helpClass}>
+          JPG, PNG or WebP, up to 8 MB. You can add more photos after saving.
+        </p>
+      </div>
+
+      {error ? (
+        <p
+          role="alert"
+          className="mt-4 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800"
+        >
+          {error}
+        </p>
+      ) : null}
+
+      {images.length ? (
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {images.map((image, index) => (
+            <div key={image.path} className="rounded-xl border border-line bg-white p-3">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-sand">
+                <Image
+                  src={publicStorageUrl(image.path)}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 200px, 40vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                {image.isCover ? (
+                  <span className="rounded-full bg-brand px-2.5 py-1 text-[0.5625rem] font-semibold uppercase tracking-[0.1em] text-black">
+                    Cover photo
+                  </span>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => makeCover(index)}
+                    className="rounded-sm border border-black/25 px-2.5 py-1 text-[0.625rem] font-semibold uppercase tracking-wide hover:border-black"
+                  >
+                    Make cover
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => remove(index)}
+                  className="text-[0.625rem] font-semibold uppercase tracking-wide text-muted underline underline-offset-4 hover:text-black"
+                >
+                  Remove
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p className="mt-5 text-sm text-muted">
+          No photos yet. The product stays hidden from the storefront until it has a cover photo.
+        </p>
+      )}
+    </section>
   );
 }
 

@@ -5,9 +5,45 @@ remains open.
 
 ---
 
+## 2026-12-15 — Phase 5 step 3b: real order list and photos while adding a product
+
+**State:** CODE COMPLETE AND BUILT LOCALLY, WAITING ON THE CLEANUP SQL AND DEPLOY
+
+### Completed
+
+- Found and fixed a launch bug: `create_order()` stored every order with `is_preview = true`, so
+  real customer orders would have shown a "Test order" badge. New orders are now stored as real.
+- Added `supabase/migrations/20261215100000_admin_test_orders.sql` and
+  `supabase/apply/phase5_step3b_test_orders.sql`: it removes the five sample orders
+  (`SE-261124-3020`, `-4169`, `-8371`, `-9533`, `-4776`), marks any remaining row as real, and
+  replaces `create_order()` with the corrected version. Safe to re-run.
+- The New product screen now has a Photos section: upload up to twelve photos, choose the cover
+  and remove a staged photo before creating. The photos are attached to the product in the same
+  save, so the new product appears with its image immediately.
+- Photos uploaded on the create screen go to the same `product-images` bucket and are approved
+  on creation, like photos added after saving.
+
+### Verified
+
+- `npm run typecheck`, `npm run lint` and `npm run build` pass.
+- The cleanup SQL is the existing, tested `create_order()` body with only the preview flag
+  changed, plus a delete by explicit reference, so no other order can be matched.
+- Deployed step 3 verified live: all storefront routes return 200, every admin route redirects
+  to sign in, the catalogue still serves 23 products, and the home page keeps the approved copy
+  with no long dashes.
+
+### Open
+
+- The owner must run `supabase/apply/phase5_step3b_test_orders.sql`, then reload the dashboard;
+  the order list should be empty.
+- Test creating a product with a photo, and check that the image appears on the shop and the
+  product page.
+
+---
+
 ## 2026-12-15 — Phase 5 step 3: product, stock, order and website content screens
 
-**State:** CODE COMPLETE AND BUILT LOCALLY, WAITING ON THE STEP 3 SQL BEFORE DEPLOY
+**State:** APPLIED TO SUPABASE AND DEPLOYED; OWNER SCREEN CHECK IN PROGRESS
 
 ### Completed
 
@@ -47,11 +83,10 @@ remains open.
 
 ### Open
 
-- The owner must run `supabase/apply/phase5_step3.sql` before the product, stock and order
-  screens can load (the public catalogue keeps working because the loader tolerates the new
-  columns being absent).
-- After the SQL: verify a product edit, a photo upload, a stock change, an order confirmation
-  and the stock reduction end to end, then deploy.
+- The step 3 SQL was applied on 2026-12-15 and the code deployed; the owner is checking the
+  product, stock, order and content screens in production.
+- Still to verify end to end: a product edit, a photo upload, a stock change, an order
+  confirmation and the stock reduction.
 
 ---
 

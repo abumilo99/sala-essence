@@ -5,6 +5,35 @@ remains open.
 
 ---
 
+## 2026-12-15 — Second administrator without an authenticator
+
+**State:** CODE AND SQL COMPLETE; WAITING ON THE OWNER TO RUN STEP 4 AND ADD THE AUTH USER
+
+### Completed
+
+- Owner request: give `taiyeabubakar11@gmail.com` dashboard access without MFA. The old rule was
+  hardcoded, so `public.is_admin()` and `getAdminSession()` now read a per-account
+  `admin_users.mfa_required` switch instead of assuming every admin needs `aal2`.
+- `supabase/apply/phase5_step4_admin_mfa_exempt.sql`: adds the column (default true), allowlists
+  the new email with `mfa_required = false`, keeps the owner on the authenticator, and replaces
+  `is_admin()` with `is_active and (not mfa_required or aal = 'aal2')`. Safe to re-run.
+- `getAdminSession()` tolerates the column being absent, so sign-in keeps working until the SQL
+  runs, and the sign-in copy no longer claims every account needs a code.
+- Documented the exemption, its full-access consequence and the one-line way to turn it back on.
+
+### Verified
+
+- `npm run typecheck`, `npm run lint` and `npm run build` pass.
+
+### Open
+
+- Owner runs step 4 SQL, then creates the Supabase Auth user for `taiyeabubakar11@gmail.com`
+  (Authentication > Users > Add user, auto confirm) and signs in with that password only.
+- The exemption means a password alone controls prices, orders and customer details on that
+  account; the owner accepted this on 2026-12-15.
+
+---
+
 ## 2026-12-15 — Social icons on the contact section and footer
 
 **State:** DEPLOYED AND VERIFIED LIVE

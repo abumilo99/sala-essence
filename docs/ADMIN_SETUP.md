@@ -1,6 +1,7 @@
 # Admin dashboard setup
 
-The dashboard is for the store owner only: `Orelopesalamat@gmail.com`. Customers never sign in.
+The dashboard is for the store owner, `Orelopesalamat@gmail.com`, and the one administrator the
+owner approved. Customers never sign in.
 
 ## One-time setup
 
@@ -14,13 +15,18 @@ The dashboard is for the store owner only: `Orelopesalamat@gmail.com`. Customers
    adds admin write access to the catalogue, the `product-images` and `site-images` buckets,
    stock tracking, order events and the order status function. It is safe to re-run and must run
    after step 2.
-4. **Apply the order cleanup SQL before launch.** Run
+4. **Add the second administrator (optional).** Run
+   `supabase/apply/phase5_step4_admin_mfa_exempt.sql` after step 3. It adds a per-account
+   `mfa_required` switch and allowlists `taiyeabubakar11@gmail.com` with the authenticator off.
+   The matching Supabase Auth user must exist, created in Dashboard > Authentication > Users.
+   Safe to re-run.
+5. **Apply the order cleanup SQL before launch.** Run
    `supabase/apply/phase5_step3b_test_orders.sql`. It removes the five sample orders used to
    test the WhatsApp flow and stores every new order as a real order. It is safe to re-run.
-5. **Sign in once and turn on two-step verification.** Open `/admin`, sign in, then scan the
+6. **Sign in once and turn on two-step verification.** Open `/admin`, sign in, then scan the
    QR code with an authenticator app (Google Authenticator, Authy or similar) and enter the six
    digit code. The QR code and key are shown only during setup.
-6. **Keep the authenticator enrolled.** Each new sign-in asks for the email, password and a
+7. **Keep the authenticator enrolled.** Each new sign-in asks for the email, password and a
    fresh six digit code.
 
 ## What you can manage
@@ -43,10 +49,32 @@ The dashboard is for the store owner only: `Orelopesalamat@gmail.com`. Customers
 ## How access is protected
 
 - The email must be on the `admin_users` allowlist (seeded with the owner email).
-- The session must be at `aal2`, which means a verified TOTP factor.
+- Each account has an `mfa_required` switch, on by default. When it is on, the session must be
+  at `aal2`, which means a verified TOTP factor. When it is off, the email and password alone
+  are enough. The owner account stays on the authenticator.
 - Every write is checked twice: first in the dashboard layout, and again by the database
   through `public.is_admin()`. A signed-in user without both conditions cannot read or change
   admin data even if they call the database directly.
+
+### Administrators
+
+| Email | Role | Authenticator |
+| --- | --- | --- |
+| `Orelopesalamat@gmail.com` | owner | required |
+| `taiyeabubakar11@gmail.com` | staff | not required (owner request) |
+
+The second address was added at the owner's request on 2026-12-15 with the authenticator
+switched off. It has the same full access as the owner: prices, stock, orders, customer phone
+numbers and addresses, and website content. Because a password is then the only barrier, use a
+long unique password for it and change it if it is ever shared. Turning the authenticator back
+on is one line:
+
+```sql
+update public.admin_users set mfa_required = true
+ where lower(email) = lower('taiyeabubakar11@gmail.com');
+```
+
+Then that person signs in, sees the QR code and enrols an app.
 - The dashboard uses the publishable Supabase key plus the signed-in user's session. No
   service-role key is needed.
 - `/admin` is excluded from robots, and the admin pages ask search engines not to index them.

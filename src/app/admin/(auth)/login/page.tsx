@@ -22,8 +22,8 @@ export default async function AdminLoginPage() {
           <p className="eyebrow text-muted">SÀLÀ ESSENCE</p>
           <h1 className="mt-3 font-display text-4xl leading-[1.05]">Admin sign in</h1>
           <p className="mt-3 text-sm leading-relaxed text-muted">
-            For the store owner only. Sign in with your dashboard email and password, then
-            confirm the code from your authenticator app.
+            For the store owner and her administrators. Sign in with your dashboard email and
+            password. Accounts protected by an authenticator app then ask for the six digit code.
           </p>
           <LoginForm />
         </div>

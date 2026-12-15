@@ -10,7 +10,8 @@ type CookieToSet = { name: string; value: string; options: CookieOptions };
  *
  * Uses the publishable (anon) key plus the signed-in user's cookies. Row Level Security
  * decides what the user may read or write; dashboard writes require public.is_admin(),
- * which is true only for an allowlisted email with a verified TOTP factor (aal2).
+ * which is true for an allowlisted email, plus a verified TOTP factor unless that account is
+ * exempt from the authenticator.
  */
 export async function createServerSupabase() {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;

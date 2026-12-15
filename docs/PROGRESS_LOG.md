@@ -7,7 +7,7 @@ remains open.
 
 ## 2026-12-15 — Second administrator without an authenticator
 
-**State:** CODE AND SQL COMPLETE; WAITING ON THE OWNER TO RUN STEP 4 AND ADD THE AUTH USER
+**State:** APPLIED, DEPLOYED AND CONFIRMED WORKING BY THE OWNER
 
 ### Completed
 
@@ -24,13 +24,16 @@ remains open.
 ### Verified
 
 - `npm run typecheck`, `npm run lint` and `npm run build` pass.
+- Owner ran step 4, created the auth user and signed in at `/admin` as
+  `taiyeabubakar11@gmail.com` with the password only; reported "IT work" (no QR, no code).
+- `is_admin()` still returns false for an anonymous request after the change.
+- Owner's account kept `mfa_required = true`, so her authenticator flow is unchanged.
 
 ### Open
 
-- Owner runs step 4 SQL, then creates the Supabase Auth user for `taiyeabubakar11@gmail.com`
-  (Authentication > Users > Add user, auto confirm) and signs in with that password only.
 - The exemption means a password alone controls prices, orders and customer details on that
-  account; the owner accepted this on 2026-12-15.
+  account; the owner accepted this on 2026-12-15. Turning it back on is documented in
+  `docs/ADMIN_SETUP.md`.
 
 ---
 
